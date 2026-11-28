@@ -117,8 +117,8 @@
         const d = document.createElement('div'); d.className = 'ln'; d.style.top = y + 'px'; if (col) d.style.marginLeft = col + 'ch';
         let html = '';
         for (let c = 0; c < str.length; c++) {
-          const k = base + c, j2 = hash(k), r = (j2 - .5) * 2.4, dy = (hash(k + 91) - .5) * 1.4, o = .74 + hash(k + 7) * .22;
-          html += '<span class="ch' + (c === freshAt ? ' fresh' : '') + '" style="transform:translateY(' + dy.toFixed(2) + 'px) rotate(' + r.toFixed(2) + 'deg);opacity:' + o.toFixed(2) + '">' + (str[c] === ' ' ? '&nbsp;' : str[c].replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>';
+          const k = base + c, o = .78 + hash(k + 7) * .2;
+          html += '<span class="ch' + (c === freshAt ? ' fresh' : '') + '" style="opacity:' + o.toFixed(2) + '">' + (str[c] === ' ' ? '&nbsp;' : str[c].replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>';
         }
         d.innerHTML = html; linesEl.appendChild(d);
       }
