@@ -120,6 +120,8 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 .hero__title { position: absolute; font-family: Impact, 'Anton', sans-serif; font-weight: 400; letter-spacing: 0; font-size: 18.6cqw; line-height: normal; color: var(--text); white-space: nowrap; }   /* Impact at the original 67.1px (= 18.6% of the portrait width) */
 .hero__title--a { right: 71.5%; text-align: right; top: 7.83%; }   /* both first words end at the same spot, just before the hair so the last letter stays readable */
 .hero__title--b { left: 84.59%; top: 33.09%; }
+.hero__frame { opacity: 0; animation: none !important; }
+.hero__frame.is-on { opacity: 1; }
 .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* flat 2D cutout: no glow or shadow */
 /* Arrows: outer box from Figma insets; inner box is the rotated vector (Figma's rotation math, precomputed) */
 .hero__arrow { position: absolute; }

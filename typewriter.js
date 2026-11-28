@@ -36,28 +36,6 @@
       tw.style.transform = 'scale(' + TS + ')'; scale = bs * TS;
     }
     fit(); addEventListener('resize', fit);
-    // coffee: plays ONCE per page load, when the Contact section comes into view (pour, look, sip, smile), then stays on the smiling frame
-    (function () {
-      const ph = document.getElementById('c-photo'); if (!ph) return;
-      const fr = [...ph.querySelectorAll('.c-frame')], HOLD = [450, 450, 520, 450, 650];
-      const show = n => fr.forEach((f, k) => f.classList.toggle('is-on', k === n));
-      let played = false;
-      function play() {
-        if (played) return; played = true;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(fr.length - 1); return; }
-        let n = 0; const step = () => { n++; show(n); if (n < fr.length - 1) setTimeout(step, HOLD[n]); };
-        setTimeout(step, HOLD[0]);
-      }
-      // the other frames are fetched only after the page has finished loading, so they never slow the first view
-      function loadFrames() {
-        fr.forEach(f => { if (f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; } });
-        Promise.all(fr.map(f => f.decode ? f.decode().catch(() => {}) : 0)).then(() => {
-          new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); play(); } }, { threshold: .6 }).observe(ph);
-        });
-      }
-      const go = () => ('requestIdleCallback' in window ? requestIdleCallback(loadFrames, { timeout: 2000 }) : setTimeout(loadFrames, 300));
-      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
-    })();
     const cp = document.getElementById('c-copy');
     if (cp) cp.addEventListener('click', () => {
       const addr = 'kgkirti222@gmail.com';
