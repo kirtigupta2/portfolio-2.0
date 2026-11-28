@@ -5,13 +5,15 @@
     // Direct delivery: paste your free Web3Forms access key here (web3forms.com, enter kgkirti222@gmail.com, they email you the key).
     // With a key, Send posts the letter straight to your inbox and nothing opens. With no key, it falls back to opening Gmail.
     const WEB3FORMS_KEY = '0ab5f36b-1060-42b5-b2ad-a1b598ba6fcf';
-    const COLS = 28, MAXLINES = 15, LH = 22, LINE0 = 169, K = 0.445, PX = 220, PY = 330, MX = 160, MY = 230;  // photo crop starts at (220,330); it is drawn at 0.445 scale at (160,230)
+    const COLS = 28, MAXLINES = 11, LH = 22, LINE0 = 169, K = 0.445, PX = 220, PY = 330, MX = 160, MY = 230;  // photo crop starts at (220,330); it is drawn at 0.445 scale at (160,230)
 
     const wrap = document.getElementById('tw-wrap'), tw = document.getElementById('tw');
     const sheet = document.getElementById('sheet'), linesEl = document.getElementById('lines'), loose = document.getElementById('loose');
     const hit = document.getElementById('hit'), tin = document.getElementById('tin'), keysEl = document.getElementById('keys');
     const sendBtn = document.getElementById('send'), againBtn = document.getElementById('again'), sndBtn = document.getElementById('snd');
     const env = document.getElementById('env'), live = document.getElementById('live');
+    const hintEl = document.getElementById('c-hint');
+    const HINTS = { name: 'first, your name (a nickname is fine), then press Enter', email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
     const typebars = [0, 1, 2].map(i => document.getElementById('tb' + i));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
@@ -84,7 +86,13 @@
     sndBtn.addEventListener('click', e => { e.stopPropagation(); soundOn = !soundOn; sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.textContent = soundOn ? '🔊 sound on' : '🔇 sound off'; });
 
     /* ---------- the letter ---------- */
-    let text = '', state = 'idle', bellLine = -1;
+    // The letter has three parts, typed in this order (Enter moves on): your name, your email, then the message.
+    let text = '', nameTxt = '', emailTxt = '', field = 'name', state = 'idle', bellLine = -1;
+    const DATE = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const R_NAME = 0, R_EMAIL = 2, R_DATE = 4, R_DEAR = 6, R_MSG = 8;      // row numbers (a row = one typed line), counted from the first line at the platen
+    const NAME_COL = 6, NAME_MAX = 22, EMAIL_COL = 0, EMAIL_MAX = 28;
+    const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+    const complete = () => text.trim() !== '' && nameTxt.trim() !== '' && validEmail(emailTxt);
     function wrapText(t) {
       const out = [];
       t.split('\n').forEach(par => {
@@ -102,24 +110,38 @@
     let chPx = 8.2;
     function measure() { const s = document.createElement('span'); s.className = 'ch'; s.style.cssText = 'position:absolute;visibility:hidden'; s.textContent = 'M'; linesEl.appendChild(s); const w = s.getBoundingClientRect().width / scale; s.remove(); if (w > 3) chPx = w; }
     function render(markLast) {
-      const lines = wrapText(text); let idx = 0; const freshIdx = markLast ? lines.join('').length - 1 : -1;
+      const lines = wrapText(text); let idx = 0;
+      const fresh = !!markLast;
       linesEl.innerHTML = '';
-      lines.forEach((ln, i) => {
-        const d = document.createElement('div'); d.className = 'ln'; d.style.top = (LINE0 + i * LH) + 'px';
+      function row(y, col, str, base, freshAt) {
+        const d = document.createElement('div'); d.className = 'ln'; d.style.top = y + 'px'; if (col) d.style.marginLeft = col + 'ch';
         let html = '';
-        for (let c = 0; c < ln.length; c++, idx++) {
-          const j = hash(idx), r = (j - .5) * 2.4, dy = (hash(idx + 91) - .5) * 1.4, o = .74 + hash(idx + 7) * .22;
-          html += '<span class="ch' + (idx === freshIdx ? ' fresh' : '') + '" style="transform:translateY(' + dy.toFixed(2) + 'px) rotate(' + r.toFixed(2) + 'deg);opacity:' + o.toFixed(2) + '">' + (ln[c] === ' ' ? '&nbsp;' : ln[c].replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>';
+        for (let c = 0; c < str.length; c++) {
+          const k = base + c, j2 = hash(k), r = (j2 - .5) * 2.4, dy = (hash(k + 91) - .5) * 1.4, o = .74 + hash(k + 7) * .22;
+          html += '<span class="ch' + (c === freshAt ? ' fresh' : '') + '" style="transform:translateY(' + dy.toFixed(2) + 'px) rotate(' + r.toFixed(2) + 'deg);opacity:' + o.toFixed(2) + '">' + (str[c] === ' ' ? '&nbsp;' : str[c].replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>';
         }
         d.innerHTML = html; linesEl.appendChild(d);
-      });
-      const n = Math.max(0, lines.length - 1), col = lines[n] ? lines[n].length : 0;
-      sheet.style.setProperty('--feed', (-n * LH) + 'px');
-      tw.classList.toggle('has-text', text.length > 0);
-      sendBtn.disabled = text.trim() === '';
+      }
+      // already printed on the sheet: the labels, the date and "Dear Kirti," at the top left
+      row(LINE0 + R_NAME * LH, 0, 'from:', 5000, -1);
+      row(LINE0 + (R_NAME + 1) * LH, 0, 'email:', 5100, -1);
+      row(LINE0 + R_DATE * LH, 0, DATE, 5200, -1);
+      row(LINE0 + R_DEAR * LH, 0, 'Dear Kirti,', 5300, -1);
+      row(LINE0 + R_NAME * LH, NAME_COL, nameTxt, 8000, fresh && field === 'name' ? nameTxt.length - 1 : -1);
+      row(LINE0 + R_EMAIL * LH, EMAIL_COL, emailTxt, 9000, fresh && field === 'email' ? emailTxt.length - 1 : -1);
+      // the message
+      let n = 0, col = 0, feed = 0;
+      const totalMsg = lines.join('').length;
+      lines.forEach((ln, i) => { row(LINE0 + (R_MSG + i) * LH, 0, ln, idx, (fresh && field === 'msg' && idx + ln.length === totalMsg) ? ln.length - 1 : -1); idx += ln.length; });
+      if (field === 'name') { col = NAME_COL + nameTxt.length; feed = -R_NAME * LH; }
+      else if (field === 'email') { col = EMAIL_COL + emailTxt.length; feed = -R_EMAIL * LH; }
+      else { n = Math.max(0, lines.length - 1); col = lines[n] ? lines[n].length : 0; feed = -(R_MSG + n) * LH; }
+      sheet.style.setProperty('--feed', feed + 'px');
+      tw.classList.toggle('has-text', text.length > 0 || nameTxt.length > 0 || emailTxt.length > 0);
+      sendBtn.disabled = !complete();
+      hintEl.textContent = HINTS[field];
       return { lines, n, col };
     }
-
     // the bars fan out from the type basket (pivot below the centre of the basket) up to the letter position on the paper
     const PIV = { x: 440, y: 494 }, HIT_Y = 399;
     function strike(col) {
@@ -138,25 +160,48 @@
     }
 
     let lastBell = -1;
+    function goField(f, quiet) {
+      field = f; render(); if (!quiet) { sfx.ret(); pressKeyEnter(); }
+      const label = { msg: 'your letter', name: 'your name', email: 'your email' }[f]; say('Now typing ' + label + '.');
+    }
+    function nextField() {          // Enter on the name or the email
+      if (field === 'name') { if (nameTxt.trim() === '') { sfx.bell(); shakeSheet(); hintEl.textContent = 'please type your name first (a nickname is fine)'; return; } goField('email'); }
+      else if (field === 'email') { if (!validEmail(emailTxt)) { sfx.bell(); shakeSheet(); hintEl.textContent = emailTxt ? 'that email does not look right, can you check it?' : 'please type your email so I can write back'; return; } goField('msg'); }
+    }
+    function prevField() { if (field === 'msg') goField('email', true); else if (field === 'email') goField('name', true); }
     function typeChar(ch) {
-      const lines0 = wrapText(text);
-      if (ch === '\n') {
-        if (lines0.length >= MAXLINES) { sfx.bell(); return; }
-        text += '\n'; render(); pressKeyEnter(); sfx.ret(); lastBell = -1; return;
+      if (field === 'msg') {
+        const lines0 = wrapText(text);
+        if (ch === '\n') {
+          if (lines0.length >= MAXLINES) { sfx.bell(); return; }
+          text += '\n'; render(); pressKeyEnter(); sfx.ret(); lastBell = -1; return;
+        }
+        const next = text + ch, ln = wrapText(next);
+        if (ln.length > MAXLINES) { sfx.bell(); shakeSheet(); return; }      // the page is full
+        text = next;
+        const info = render(true);
+        pressKey(ch); strike(Math.max(0, info.col - 1));
+        ch === ' ' ? sfx.space() : sfx.key();
+        if (info.col === COLS - 6 && info.n !== lastBell) { lastBell = info.n; setTimeout(() => sfx.bell(), 60); }
+        if (info.n !== lastBell && info.col < COLS - 6) lastBell = -1;
+        return;
       }
-      const next = text + ch, ln = wrapText(next);
-      if (ln.length > MAXLINES) { sfx.bell(); shakeSheet(); return; }      // the page is full
-      text = next;
-      const info = render(true);
-      pressKey(ch); strike(Math.max(0, info.col - 1));
-      ch === ' ' ? sfx.space() : sfx.key();
-      if (info.col === COLS - 6 && info.n !== lastBell) { lastBell = info.n; setTimeout(() => sfx.bell(), 60); }
-      if (info.n !== lastBell && info.col < COLS - 6) lastBell = -1;
+      if (ch === '\n') { nextField(); return; }
+      if (field === 'name') {
+        if (nameTxt.length >= NAME_MAX) { sfx.bell(); shakeSheet(); return; }
+        nameTxt += ch; const info = render(true); pressKey(ch); strike(info.col - 1); ch === ' ' ? sfx.space() : sfx.key();
+      } else {
+        if (ch === ' ') { sfx.bell(); return; }                               // no spaces in an email address
+        if (emailTxt.length >= EMAIL_MAX) { sfx.bell(); shakeSheet(); return; }
+        emailTxt += ch; const info = render(true); pressKey(ch); strike(info.col - 1); sfx.key();
+      }
     }
     function pressKeyEnter() { tw.classList.remove('nudge'); void tw.offsetWidth; tw.classList.add('nudge'); }
     function backspace() {
-      if (!text) return;
-      text = text.slice(0, -1); render(); pressKey('\b'); sfx.key();
+      if (field === 'msg') { if (!text) { prevField(); return; } text = text.slice(0, -1); }
+      else if (field === 'name') { if (!nameTxt) { prevField(); return; } nameTxt = nameTxt.slice(0, -1); }
+      else { if (!emailTxt) { prevField(); return; } emailTxt = emailTxt.slice(0, -1); }
+      render(); pressKey('\b'); sfx.key();
     }
     function shakeSheet() { if (reduce) return; sheet.animate([{ marginLeft: '0px' }, { marginLeft: '-4px' }, { marginLeft: '4px' }, { marginLeft: '0px' }], { duration: 180 }); }
 
@@ -173,7 +218,7 @@
     }
     // landed = the sheet has already been lowered into place; otherwise a fresh sheet slides down into the machine from above
     function feedNewSheet(landed) {
-      text = ''; render();
+      text = ''; nameTxt = ''; emailTxt = ''; field = 'name'; render();
       sheet.classList.add('no-anim'); sheet.style.setProperty('--feed', landed ? '0px' : '-880px'); sheet.classList.remove('is-gone'); void sheet.offsetWidth;
       sheet.classList.remove('no-anim');
       if (!landed) requestAnimationFrame(() => { sheet.style.setProperty('--feed', '0px'); sfx.feed(); });
@@ -192,28 +237,15 @@
       setTimeout(() => { env.classList.remove('go'); loose.classList.remove('is-hidden', 'is-feeding'); void loose.offsetWidth; loose.classList.add('is-feeding'); sfx.feed(); setTimeout(() => { loose.classList.add('is-hidden'); feedNewSheet(true); }, reduce ? 0 : 1720); }, reduce ? 0 : 560);
     });
 
-    // Send first asks who the letter is from (so you can reply), then posts it
-    const dlg = document.getElementById('tw-dlg'), dForm = document.getElementById('tw-dlg-form'), dName = document.getElementById('tw-dlg-name'), dEmail = document.getElementById('tw-dlg-email'), dErr = document.getElementById('tw-dlg-err');
-    function openDlg() { dErr.textContent = ''; dlg.hidden = false; (dName.value ? dEmail : dName).focus(); }
-    function closeDlg() { dlg.hidden = true; }
     sendBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (state !== 'ready') return;
-      if (text.trim() === '') { sendBtn.classList.remove('shake'); void sendBtn.offsetWidth; sendBtn.classList.add('shake'); return; }
-      openDlg();
-    });
-    document.getElementById('tw-dlg-cancel').addEventListener('click', closeDlg);
-    dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeDlg(); });
-    dForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const name = dName.value.trim(), email = dEmail.value.trim();
-      if (!name) { dErr.textContent = 'Please tell me your name.'; dName.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { dErr.textContent = 'Please enter an email address I can reply to.'; dEmail.focus(); return; }
-      closeDlg(); doSend({ name, email });
+      if (!complete()) { sendBtn.classList.remove('shake'); void sendBtn.offsetWidth; sendBtn.classList.add('shake'); hintEl.textContent = nameTxt.trim() === '' ? 'please type your name first' : (!validEmail(emailTxt) ? 'please add a valid email so I can reply' : 'write your letter first'); return; }
+      doSend({ name: nameTxt.trim(), email: emailTxt.trim() });
     });
     function doSend(sender) {
       if (state !== 'ready') return;
+      const body = 'From: ' + sender.name + '\nEmail: ' + sender.email + '\n\nDear Kirti,\n\n' + text.trim();
       setState('loading'); sfx.feed(); say('Sending your letter.');
       sheet.style.setProperty('--feed', '-700px');       // the sheet is rolled out of the machine
       setTimeout(() => {
@@ -224,12 +256,12 @@
         if (WEB3FORMS_KEY) {
           note.textContent = ''; 
           fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'A letter from ' + sender.name + ' (portfolio typewriter)', from_name: sender.name, name: sender.name, email: sender.email, message: text + '\n\n— ' + sender.name + ' <' + sender.email + '>' }) })
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'A letter from ' + sender.name + ' (portfolio typewriter)', from_name: sender.name, name: sender.name, email: sender.email, message: body }) })
             .then(r => r.json()).then(d => finish(!!d.success, d.success ? 'Your letter is on its way to Kirti.' : 'Sorry, the letter could not be sent. Please try again.'))
             .catch(() => finish(false, 'Sorry, the letter could not be sent. Please check your connection and try again.'));
         } else {
-          const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SEND_TO) + '&su=' + encodeURIComponent('A letter from ' + sender.name) + '&body=' + encodeURIComponent(text + '\n\n— ' + sender.name + ' <' + sender.email + '>');
-          const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
+          const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SEND_TO) + '&su=' + encodeURIComponent('A letter from ' + sender.name) + '&body=' + encodeURIComponent(body);
+          const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(body);
           finish(true, 'Gmail opened in a new tab with your letter. Press Send there to deliver it.');
         }
       }, reduce ? 0 : 600);
@@ -241,25 +273,29 @@
     function editable(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
     addEventListener('keydown', e => {
       if (state !== 'ready' || !inView || document.querySelector('.resume-modal:not([hidden])') || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-      if (e.target === tin) return;                       // phones: handled by the input event below
+      if (e.target === tin) return;                       // phones: handled by the beforeinput / input events below
       if (editable(e.target)) return;
       if (e.target.closest && e.target.closest('.tw-actions')) return;      // Enter / Space on Send, Write again or sound activate that button
       if (e.key === 'Enter') { e.preventDefault(); typeChar('\n'); }
       else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
       else if (e.key.length === 1) { e.preventDefault(); typeChar(e.key); }
     });
-    let prev = '';
+    // phones: the hidden textarea receives the characters; they are typed onto the paper and the textarea is emptied again
+    tin.addEventListener('beforeinput', e => {
+      if (state !== 'ready') return;
+      if (e.inputType === 'deleteContentBackward') { e.preventDefault(); backspace(); }
+      else if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') { e.preventDefault(); typeChar('\n'); }
+      else if (e.inputType === 'insertText' && e.data && !e.isComposing) { e.preventDefault(); e.data.split('').forEach(typeChar); }
+    });
     tin.addEventListener('input', () => {
-      if (state !== 'ready') { tin.value = ''; prev = ''; return; }
-      const v = tin.value;
-      if (v.length > prev.length && v.startsWith(prev)) v.slice(prev.length).split('').forEach(c => typeChar(c === '\r' ? '\n' : c));
-      else if (v.length < prev.length) for (let i = 0; i < prev.length - v.length; i++) backspace();
-      prev = tin.value = v; if (v.length > 4000) { tin.value = prev = ''; }
+      const v = tin.value; tin.value = '';
+      if (state !== 'ready' || !v) return;
+      v.split('').forEach(c => typeChar(c === '\r' ? '\n' : c));
     });
     tin.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); typeChar('\n'); } });
     wrap.addEventListener('click', () => { if (coarse && (state === 'ready')) tin.focus({ preventScroll: true }); });
 
     setState('idle'); render();
     document.fonts && document.fonts.ready.then(() => { measure(); render(); });
-    window.__tw = { get text() { return text; }, get state() { return state; }, type: typeChar };   // handy for testing
+    window.__tw = { get text() { return text; }, get name() { return nameTxt; }, get email() { return emailTxt; }, get field() { return field; }, get state() { return state; }, type: typeChar };   // handy for testing
   })();
