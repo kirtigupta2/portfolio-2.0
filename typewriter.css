@@ -78,8 +78,19 @@
 #contact .c-left { text-align: center; }
 #contact .c-title { margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; }
 #contact .c-sub { margin: 12px auto 0; max-width: 600px; font-size: 19px; line-height: 27px; font-weight: 400; }
-#contact .c-icons { margin: 28px 0 0; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
-#contact .c-icons img { display: block; height: 48px; width: auto; transition: transform .2s; }
+#contact .c-mail { margin: 22px auto 0; display: flex; align-items: stretch; width: 100%; max-width: 382px; height: 43px; border: 1px dashed rgba(255,255,255,.35); }
+#contact .c-mail__addr { flex: 1; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; font: 400 18px/1 Roboto, sans-serif; min-width: 0; }
+#contact .c-mail__addr:hover { text-decoration: underline; }
+#contact .c-copy { flex: none; width: 90px; background: none; border: 0; border-left: 1px dashed rgba(255,255,255,.35); padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#contact .c-copy img { display: block; width: 78px; height: auto; transition: transform .15s; }
+#contact .c-copy:hover img { transform: rotate(-4deg) scale(1.05); }
+#contact .c-copy.is-done img { transform: scale(.92); filter: brightness(.8); }
+#contact .c-photo { display: block; width: min(334px, 78%); height: auto; margin: 26px auto 0; }
+#contact .c-connect { margin: 22px 0 0; text-align: center; }
+#contact .c-connect__t { margin: 0; font: 400 16px/22px Roboto, sans-serif; color: #fff; }
+#contact .c-arrow { display: none; }
+#contact .c-icons { margin: 12px 0 0; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+#contact .c-icons img { display: block; height: 40px; width: auto; transition: transform .2s; }
 #contact .c-icons img:hover { transform: translateY(-3px) rotate(-3deg); }
 #contact .tw-wrap { position: relative; width: 880px; max-width: 100%; margin: 8px auto 0; }
 #contact .c-note { margin: 18px auto 0; text-align: center; }
@@ -89,33 +100,39 @@
 #contact.is-typing .c-note__a { display: none; }
 #contact.is-typing .c-note__b { display: block; }
 
-/* desktop: the layout from the Figma frame (1280 x 494); the whole board scales down together on narrower screens */
+/* desktop: the layout from the Figma frame (1280 x 482); the whole board scales down together on narrower screens */
 @media (min-width: 900px) {
-  #contact { --stk-left: -159px; --stk-top: 460px; --stk-w: 254px; --f0: translate(-417px, 315px) scale(.699, .756); padding: 0; }
+  #contact { --stk-left: -147px; --stk-top: 457px; --stk-w: 235px; --f0: translate(-407px, 310px) scale(.647, .699); padding: 0; }
   #contact .c-boardwrap { position: relative; width: 100%; max-width: 1280px; padding: 0; }
-  #contact .c-board { position: absolute; left: 0; top: -1px; width: 1280px; height: 444px; transform-origin: 0 0; }
-  #contact .c-left { position: absolute; left: 20px; top: 76px; width: 560px; text-align: left; }
-  #contact .c-title { font-size: 24px; line-height: 34px; }
-  #contact .c-sub { margin: 16px 0 0; max-width: 500px; font-size: 24px; line-height: 31px; }
-  #contact .c-icons { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
-  #contact .c-icons img { position: absolute; height: auto; pointer-events: auto; }
-  #contact .c-icons .ic-gmail { left: 20px; top: 257px; width: 106.6px; }
-  #contact .c-icons .ic-in { left: 151.6px; top: 266.4px; width: 93.5px; }
-  #contact .c-icons .ic-be { left: 270px; top: 268.1px; width: 88.4px; }
-  #contact .c-icons .ic-x { left: 383.4px; top: 266.7px; width: 61.7px; }
-  #contact .c-icons .ic-gh { left: 470.1px; top: 268px; width: 59.2px; }
+  #contact .c-board { position: absolute; left: 0; top: -1px; width: 1280px; height: 482px; transform-origin: 0 0; }
+  #contact .c-left { position: absolute; left: 27px; top: 138px; width: 450px; text-align: left; }
+  #contact .c-title { font-size: 22px; line-height: 27px; max-width: 400px; }
+  #contact .c-sub { margin: 16px 0 0; max-width: 450px; font-size: 20px; line-height: 24px; }
+  #contact .c-mail { position: absolute; left: 0; top: 162px; margin: 0; width: 382px; max-width: none; }
+  #contact .c-mail__addr { flex: none; width: 291px; font-size: 20px; }
+  #contact .c-copy { flex: 1; width: auto; }
+  #contact .c-photo { position: absolute; left: 504px; top: 27px; width: 334px; margin: 0; }
+  #contact .c-connect { position: absolute; left: 852px; top: 349px; margin: 0; text-align: left; width: 203px; }
+  #contact .c-icons { display: block; position: relative; margin: 0; height: 37px; }
+  #contact .c-icons img { position: absolute; height: auto; }
+  #contact .c-icons .ic-in { left: 0; top: 7px; width: 50.4px; }
+  #contact .c-icons .ic-be { left: 60.4px; top: 8px; width: 51.8px; }
+  #contact .c-icons .ic-x { left: 122.1px; top: 7px; width: 36.2px; }
+  #contact .c-icons .ic-gh { left: 168.3px; top: 8px; width: 34.7px; }
+  #contact .c-connect__t { font-size: 16px; }
+  #contact .c-arrow--connect { display: block; position: absolute; left: 831px; top: 294px; width: 68px; height: auto; pointer-events: none; }
   #contact .tw { width: 724px; }
-  #contact .tw-wrap { position: absolute; left: 880px; top: -35px; width: 0; height: 0; margin: 0; max-width: none; }
-  #contact .c-note { position: absolute; left: 626px; top: 367px; width: 267px; margin: 0; }
-  #contact .c-note p { font-size: 15px; line-height: 23px; }
-  #contact .c-note__arrow { display: block; position: absolute; left: 126px; top: -76px; width: 55px; height: auto; }
+  #contact .tw-wrap { position: absolute; left: 975px; top: -13px; width: 0; height: 0; margin: 0; max-width: none; }
+  #contact .c-note { position: absolute; left: 810px; top: 95px; width: 186px; margin: 0; }
+  #contact .c-note p { font-size: 13px; line-height: 16.5px; }
+  #contact .c-note__arrow { display: block; position: absolute; left: -7px; top: 46px; width: 57px; height: auto; }
   /* send / write again / sound sit under the machine at normal size (the stage is scaled, so they are scaled back up) */
-  #contact .tw-actions { left: 69px; top: 905px; width: max-content; flex-direction: row; align-items: center; gap: 24px; transform: scale(var(--inv, 2.11)) !important; transform-origin: 0 0; }
-  #contact .act { font-size: 15px; padding: 3px 2px; }
-  #contact .act svg { width: 18px; height: 18px; }
-  #contact .snd { margin: 0; font-size: 13px; }
-  #contact .sent-note { left: 69px; top: 957px; width: 330px; white-space: nowrap; transform: scale(var(--inv, 2.11)); transform-origin: 0 0; font-size: 15px; line-height: 21px; }
-  #contact .preview-flag { left: 69px; top: 996px; width: 330px; transform: scale(var(--inv, 2.11)); transform-origin: 0 0; font-size: 12px; }
+  #contact .tw-actions { left: 40px; top: 835px; width: max-content; flex-direction: row; align-items: center; gap: 24px; transform: scale(var(--inv, 2.9)) !important; transform-origin: 0 0; }
+  #contact .act { font-size: 14px; padding: 3px 2px; }
+  #contact .act svg { width: 16px; height: 16px; }
+  #contact .snd { margin: 0; font-size: 12px; }
+  #contact .sent-note { left: 40px; top: 905px; width: 330px; white-space: nowrap; transform: scale(var(--inv, 2.9)); transform-origin: 0 0; font-size: 14px; line-height: 20px; }
+  #contact .preview-flag { left: 40px; top: 950px; width: 330px; transform: scale(var(--inv, 2.9)); transform-origin: 0 0; font-size: 11px; }
 }
 /* phones: the old stacked layout, actions on the right of the stage */
 @media (max-width: 899px) {

@@ -21,12 +21,12 @@
     /* ---------- scale the 880 x 712 stage to the container ---------- */
     let scale = 1;
     const sec = document.getElementById('contact'), board = document.getElementById('c-board'), boardWrap = document.getElementById('c-boardwrap');
-    const DESK_S = 0.4732;                // desktop: the whole machine is drawn 265px wide, as in the Figma frame
+    const DESK_S = 0.343;                 // desktop: the machine is drawn about 190px wide, as in the Figma frame
     function fit() {
       const desk = innerWidth >= 900;
       if (desk) {
         const bs = Math.min(1, boardWrap.clientWidth / 1280);          // the 1280 x 494 board scales down together on narrower screens
-        board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (444 * bs) + 'px';
+        board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (482 * bs) + 'px';
         scale = bs * DESK_S; tw.style.transform = 'scale(' + DESK_S + ')'; tw.style.setProperty('--inv', (1 / DESK_S).toFixed(4)); wrap.style.height = '';
       } else {
         board.style.transform = ''; boardWrap.style.height = '';
@@ -34,6 +34,13 @@
       }
     }
     fit(); addEventListener('resize', fit);
+    const cp = document.getElementById('c-copy');
+    if (cp) cp.addEventListener('click', () => {
+      const addr = 'kgkirti222@gmail.com';
+      const done = () => { cp.classList.add('is-done'); cp.setAttribute('aria-label', 'Email address copied'); setTimeout(() => { cp.classList.remove('is-done'); cp.setAttribute('aria-label', 'Copy email address'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, done);
+      else { const t = document.createElement('textarea'); t.value = addr; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
+    });
 
     /* ---------- keyboard: the keys are in the photo; pressing one draws a darkened, nudged copy of it on top ---------- */
     // [characters on the key, centre x, centre y, width, height] in photo pixels
