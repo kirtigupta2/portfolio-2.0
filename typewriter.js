@@ -1,7 +1,7 @@
 // "Write me a letter" typewriter (Contact section). Set SEND_TO to an email address to make Send open the visitor's mail app with the letter filled in.
   (function () {
-    const SEND_TO = '';          // set an address here (or hook up a form service) to make "Send" really deliver the letter
-    const PREVIEW = true;        // shows the "delivery is not switched on yet" note after Send
+    const SEND_TO = 'kgkirti222@gmail.com';   // the letter opens in a Gmail compose window addressed here
+    const PREVIEW = true;                     // shows the "press Send in Gmail" note after Send
     const COLS = 28, MAXLINES = 15, LH = 22, LINE0 = 169, K = 0.445, PX = 220, PY = 330, MX = 160, MY = 230;  // photo crop starts at (220,330); it is drawn at 0.445 scale at (160,230)
 
     const wrap = document.getElementById('tw-wrap'), tw = document.getElementById('tw');
@@ -198,7 +198,10 @@
       setTimeout(() => {
         sheet.classList.add('is-gone');
         env.classList.remove('go'); void env.getBoundingClientRect(); env.classList.add('go'); setTimeout(() => sfx.whoosh(), 1100);
-        if (SEND_TO) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
+        if (SEND_TO) {
+          const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SEND_TO) + '&su=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
+          const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);   // pop-up blocked: use the mail app instead
+        }
         setTimeout(() => { setState('sent'); document.getElementById('pflag').style.display = PREVIEW ? '' : 'none'; say('Letter sent.'); }, reduce ? 0 : 1500);
       }, reduce ? 0 : 600);
     });

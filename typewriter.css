@@ -124,3 +124,6 @@
 #contact .sent-note, #contact .preview-flag { opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 9; position: absolute; font-family: var(--hand); color: var(--note); }
 #contact .preview-flag { font-family: Roboto, sans-serif; color: var(--muted); }
 #contact .tw.is-sent .sent-note, #contact .tw.is-sent .preview-flag { opacity: 1; }
+
+#contact .ic-link { display: contents; }
+#contact .ic-link:focus-visible img { outline: 2px solid #fff; outline-offset: 4px; border-radius: 8px; }
