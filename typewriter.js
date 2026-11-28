@@ -1,7 +1,10 @@
-// "Write me a letter" typewriter (Contact section). Set SEND_TO to an email address to make Send open the visitor's mail app with the letter filled in.
+// "Write me a letter" typewriter (Contact section). See WEB3FORMS_KEY below to make Send deliver the letter straight to your inbox.
   (function () {
     const SEND_TO = 'kgkirti222@gmail.com';   // the letter opens in a Gmail compose window addressed here
-    const PREVIEW = true;                     // shows the "press Send in Gmail" note after Send
+    const PREVIEW = true;                     // shows the small note under the typewriter after Send
+    // Direct delivery: paste your free Web3Forms access key here (web3forms.com, enter kgkirti222@gmail.com, they email you the key).
+    // With a key, Send posts the letter straight to your inbox and nothing opens. With no key, it falls back to opening Gmail.
+    const WEB3FORMS_KEY = '';
     const COLS = 28, MAXLINES = 15, LH = 22, LINE0 = 169, K = 0.445, PX = 220, PY = 330, MX = 160, MY = 230;  // photo crop starts at (220,330); it is drawn at 0.445 scale at (160,230)
 
     const wrap = document.getElementById('tw-wrap'), tw = document.getElementById('tw');
@@ -174,7 +177,7 @@
       sheet.classList.add('no-anim'); sheet.style.setProperty('--feed', landed ? '0px' : '-880px'); sheet.classList.remove('is-gone'); void sheet.offsetWidth;
       sheet.classList.remove('no-anim');
       if (!landed) requestAnimationFrame(() => { sheet.style.setProperty('--feed', '0px'); sfx.feed(); });
-      setTimeout(() => { setState('ready'); hit.blur(); hit.tabIndex = -1; measure(); render(); say('Ready. Start typing on your keyboard.'); if (coarse) tin.focus({ preventScroll: true }); }, reduce || landed ? 0 : 750);
+      setTimeout(() => { setState('ready'); hit.blur(); hit.tabIndex = -1; if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.tw-actions')) document.activeElement.blur(); measure(); render(); say('Ready. Start typing on your keyboard.'); if (coarse) tin.focus({ preventScroll: true }); }, reduce || landed ? 0 : 750);
     }
     hit.addEventListener('click', () => { loadPaper(); });
     document.getElementById('stack').addEventListener('click', () => { loadPaper(); });
@@ -198,11 +201,19 @@
       setTimeout(() => {
         sheet.classList.add('is-gone');
         env.classList.remove('go'); void env.getBoundingClientRect(); env.classList.add('go'); setTimeout(() => sfx.whoosh(), 1100);
-        if (SEND_TO) {
+        const note = document.getElementById('pflag');
+        const finish = (ok, msg) => { setTimeout(() => { setState(ok ? 'sent' : 'ready'); note.textContent = msg; note.style.display = ''; say(ok ? 'Letter sent.' : 'The letter could not be sent.'); if (!ok) { sheet.classList.remove('is-gone'); sheet.style.setProperty('--feed', '0px'); } }, reduce ? 0 : 1500); };
+        if (WEB3FORMS_KEY) {
+          note.textContent = ''; 
+          fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'A letter from your portfolio', from_name: 'Portfolio typewriter', message: text }) })
+            .then(r => r.json()).then(d => finish(!!d.success, d.success ? 'Your letter is on its way to Kirti.' : 'Sorry, the letter could not be sent. Please try again.'))
+            .catch(() => finish(false, 'Sorry, the letter could not be sent. Please check your connection and try again.'));
+        } else {
           const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SEND_TO) + '&su=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
-          const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);   // pop-up blocked: use the mail app instead
+          const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
+          finish(true, 'Gmail opened in a new tab with your letter. Press Send there to deliver it.');
         }
-        setTimeout(() => { setState('sent'); document.getElementById('pflag').style.display = PREVIEW ? '' : 'none'; say('Letter sent.'); }, reduce ? 0 : 1500);
       }, reduce ? 0 : 600);
     });
 
