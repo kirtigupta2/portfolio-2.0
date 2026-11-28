@@ -213,7 +213,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 
 /* Figma spacing: gap above "About my process" and trailing space below it */
 #about { margin-top: 42px; }
-.column { padding-bottom: 251px; }
+.column { padding-bottom: 0; }
 
 /* ---- Highlighter marker ---- */
 .hand--right { isolation: isolate; }
@@ -252,7 +252,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
   .hand--right { position: relative; left: auto; top: auto; text-align: left; font-size: 19px; line-height: 27px; max-width: 540px; padding: 0 6px; margin-top: 14px; }
 }
 @media (max-width: 800px) {
-  .column { padding-bottom: 90px; }
+  .column { padding-bottom: 0; }
   #about { margin-top: 0; }
   .projects__header { padding: 0 16px; }
   .projects__header h2 { font-size: 24px; }
@@ -286,7 +286,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 @media (max-width: 600px) { .resume-modal { padding: 8px; } .resume-modal__panel { height: calc(100vh - 74px - 16px); } }
 
 /* Thank-you note at the bottom of the home page */
-.thanks { border-top: 1px dashed var(--border); padding: 28px 20px 32px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.thanks { border-top: 1px dashed var(--border); padding: 28px 20px 56px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
 .thanks p { margin: 0; font-family: Roboto, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: var(--muted); }
 .thanks p strong { color: var(--text); font-weight: 600; }
 
