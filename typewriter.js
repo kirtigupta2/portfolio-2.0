@@ -26,7 +26,7 @@
       const desk = innerWidth >= 900;
       if (desk) {
         const bs = Math.min(1, boardWrap.clientWidth / 1280);          // the 1280 x 494 board scales down together on narrower screens
-        board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (494 * bs) + 'px';
+        board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (444 * bs) + 'px';
         scale = bs * DESK_S; tw.style.transform = 'scale(' + DESK_S + ')'; tw.style.setProperty('--inv', (1 / DESK_S).toFixed(4)); wrap.style.height = '';
       } else {
         board.style.transform = ''; boardWrap.style.height = '';

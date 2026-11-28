@@ -72,7 +72,8 @@
   #contact .ch.fresh, #contact .lever.swing { animation: none; }
 }
 /* ================= layout of the Contact section ================= */
-#contact { --stk-left: 2px; --stk-top: 546px; --stk-w: 158px; --f0: translate(-265px, 392px) scale(.456, .49); position: relative; width: 100%; border: 0; border-top: 1px dashed var(--border); padding: 40px 16px 48px; }
+#contact { --stk-left: 2px; --stk-top: 546px; --stk-w: 158px; --f0: translate(-265px, 392px) scale(.456, .49); position: relative; width: 100%; border: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+#contact .c-boardwrap { border-top: 1px dashed var(--border); padding: 32px 16px 40px; }
 #contact .c-board { position: static; width: 100%; }
 #contact .c-left { text-align: center; }
 #contact .c-title { margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; }
@@ -90,22 +91,22 @@
 
 /* desktop: the layout from the Figma frame (1280 x 494); the whole board scales down together on narrower screens */
 @media (min-width: 900px) {
-  #contact { --stk-left: -178px; --stk-top: 460px; --stk-w: 254px; --f0: translate(-436px, 315px) scale(.699, .756); padding: 0; }
-  #contact .c-boardwrap { position: relative; width: 100%; max-width: 1280px; }
-  #contact .c-board { position: absolute; left: 0; top: 0; width: 1280px; height: 494px; transform-origin: 0 0; }
-  #contact .c-left { position: absolute; left: 20px; top: 93px; width: 600px; text-align: left; }
+  #contact { --stk-left: -159px; --stk-top: 460px; --stk-w: 254px; --f0: translate(-417px, 315px) scale(.699, .756); padding: 0; }
+  #contact .c-boardwrap { position: relative; width: 100%; max-width: 1280px; padding: 0; }
+  #contact .c-board { position: absolute; left: 0; top: -1px; width: 1280px; height: 444px; transform-origin: 0 0; }
+  #contact .c-left { position: absolute; left: 20px; top: 76px; width: 560px; text-align: left; }
   #contact .c-title { font-size: 24px; line-height: 34px; }
-  #contact .c-sub { margin: 7px 0 0; max-width: 599px; font-size: 24px; line-height: 30px; }
+  #contact .c-sub { margin: 16px 0 0; max-width: 500px; font-size: 24px; line-height: 31px; }
   #contact .c-icons { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
   #contact .c-icons img { position: absolute; height: auto; pointer-events: auto; }
-  #contact .ic-gmail { left: 0; top: 270px; width: 107px; }
-  #contact .ic-in { left: 132px; top: 279px; width: 93px; }
-  #contact .ic-be { left: 250px; top: 283px; width: 88px; }
-  #contact .ic-x { left: 364px; top: 283px; width: 62px; }
-  #contact .ic-gh { left: 451px; top: 283px; width: 59px; }
+  #contact .c-icons .ic-gmail { left: 20px; top: 257px; width: 106.6px; }
+  #contact .c-icons .ic-in { left: 151.6px; top: 266.4px; width: 93.5px; }
+  #contact .c-icons .ic-be { left: 270px; top: 268.1px; width: 88.4px; }
+  #contact .c-icons .ic-x { left: 383.4px; top: 266.7px; width: 61.7px; }
+  #contact .c-icons .ic-gh { left: 470.1px; top: 268px; width: 59.2px; }
   #contact .tw { width: 724px; }
-  #contact .tw-wrap { position: absolute; left: 892px; top: -11px; width: 0; height: 0; margin: 0; max-width: none; }
-  #contact .c-note { position: absolute; left: 629px; top: 390px; width: 267px; margin: 0; }
+  #contact .tw-wrap { position: absolute; left: 880px; top: -35px; width: 0; height: 0; margin: 0; max-width: none; }
+  #contact .c-note { position: absolute; left: 626px; top: 367px; width: 267px; margin: 0; }
   #contact .c-note p { font-size: 15px; line-height: 23px; }
   #contact .c-note__arrow { display: block; position: absolute; left: 126px; top: -76px; width: 55px; height: auto; }
   /* send / write again / sound sit under the machine at normal size (the stage is scaled, so they are scaled back up) */

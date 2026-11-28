@@ -143,7 +143,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 .hand--right { left: 668.58px; top: 441.55px; width: 580px; font-size: 20.973px; line-height: 29.362px; }
 
 /* Projects */
-.projects { border-top: 1px dashed var(--border); padding: 16px 0 24px; display: flex; flex-direction: column; gap: 16px; }
+.projects { padding: 16px 0 24px; display: flex; flex-direction: column; gap: 16px; }
 .projects[hidden] { display: none; }
 .projects__header { padding: 0 28px 0 20px; }
 .projects__header h2 { font-size: 28px; white-space: nowrap; flex-shrink: 0; }
@@ -154,17 +154,20 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 .card__link:focus-visible { outline: 1px dashed #8f8f8f; outline-offset: -6px; }
 .projects__body { border-top: 1px dashed var(--border); padding-bottom: 24px; }
 .projects__grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; row-gap: 30px; }   /* Figma: 30px between the two rows */
-.projects__grid .card:nth-child(n+3) { border-top: 1px dashed var(--border); }                       /* second row cards have a top border */
 /* About: just the notebook image in a bordered card (no divider above, no text) */
-.about-board { display: flex; }
-.about-board__card { flex: 1; min-width: 0; display: flex; justify-content: center; padding: 16px; border-right: 1px dashed var(--border); border-bottom: 1px dashed var(--border); }
+.about-board { display: flex; border-top: 1px dashed var(--border); }   /* the line under the heading (as in the Figma frame) */
+.about-board__card { flex: 1; min-width: 0; display: flex; justify-content: center; padding: 0 0 14px; }
 /* The notebook scene is laid out in a 1166 x 700 box (the Figma size); everything inside is a percentage of it, so it scales as one piece */
 .about-scene { position: relative; width: 1166px; max-width: 100%; aspect-ratio: 1166 / 700; }
+@media (min-width: 1180px) { .about-scene { transform: translate(-3.52%, .29%); } }   /* the notebook is centred in the page column, as in the Figma frame (the sleeve sticks out to the left) */
 .about-scene__book { position: absolute; left: 13.7%; top: 3.1%; width: 79.8%; height: auto; display: block; z-index: 2; }
-.about-scene__pencil { position: absolute; left: 71.1%; top: 1.4%; width: 27.7%; height: auto; z-index: 3; pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }   /* lies across the top-right corner of the notebook, as in the design */
-.pouch { position: absolute; left: .7%; top: 43.7%; width: 31.3%; z-index: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+.about-scene__pencil { position: absolute; left: 71.1%; top: 1.7%; width: 27.7%; height: auto; z-index: 3; pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }   /* lies across the top-right corner of the notebook, as in the design */
+.pouch { position: absolute; left: 1.64%; top: 39.4%; width: 31.3%; z-index: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
   transition: left .6s cubic-bezier(.2,.8,.2,1), top .6s cubic-bezier(.2,.8,.2,1), width .6s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1), filter .35s; }
 .pouch__sheet { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+/* when the sleeve is open it shows the empty one (no printed title), the notes lie on it */
+.pouch__sheet--blank { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .45s ease; }
+.pouch.is-open .pouch__sheet--blank { opacity: 1; }
 .pouch:hover, .pouch:focus-visible { z-index: 5; transform: translate(5%, -4%); }                 /* hover: it slides out over the notebook */
 .pouch:focus-visible .pouch__sheet { outline: 2px solid #fff; outline-offset: 4px; }
 .pouch.is-open { left: 27.6%; top: 7%; width: 44.8%; z-index: 6; cursor: pointer; transform: none; }  /* click: it comes to the middle, the notes spread out on it */
@@ -177,7 +180,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 
 .card {
   display: flex; flex-direction: column; gap: 16px; padding: 18px; min-width: 0;
-  border-right: 1px dashed var(--border); border-bottom: 1px dashed var(--border);
+  border-right: 1px dashed var(--border);
 }
 .card__media { position: relative; width: 566px; max-width: 100%; align-self: center; }
 .card__image { display: block; width: 100%; height: 417px; object-fit: cover; }
@@ -212,7 +215,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 }
 
 /* Figma spacing: gap above "About my process" and trailing space below it */
-#about { margin-top: 42px; }
+#about { margin-top: 20px; padding-bottom: 0; }
 .column { padding-bottom: 0; }
 
 /* ---- Highlighter marker ---- */
@@ -268,7 +271,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
   .card__tags { flex-wrap: wrap; gap: 6px; }
   .card__tags li { font-size: 13px; padding: 5px 7px; }
   .card__tab { display: none; }          /* the hover tab only makes sense with a mouse */
-  .about-board__card { padding: 10px; border-right: 0; }
+  .about-board__card { padding: 0 0 10px; }
 }
 @media (hover: none) { .card__tab { display: none; } }
 
@@ -286,8 +289,8 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 @media (max-width: 600px) { .resume-modal { padding: 8px; } .resume-modal__panel { height: calc(100vh - 74px - 16px); } }
 
 /* Thank-you note at the bottom of the home page */
-.thanks { border-top: 1px dashed var(--border); padding: 28px 20px 56px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
-.thanks p { margin: 0; font-family: Roboto, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: var(--muted); }
+.thanks { border-top: 1px dashed var(--border); padding: 37px 20px 39px; text-align: center; display: flex; flex-direction: column; gap: 0; }
+.thanks p { margin: 0; font-family: Roboto, system-ui, sans-serif; font-size: 13px; line-height: 17px; color: var(--muted); }
 .thanks p strong { color: var(--text); font-weight: 600; }
 
 /* ===== Page-by-page scrolling: each section settles in the view, and the notebook fits the screen ===== */
@@ -295,8 +298,9 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .hero, #work .projects__header--work, #about { scroll-snap-align: start; scroll-margin-top: 74px; }
 .projects__grid .card:nth-child(3) { scroll-snap-align: start; scroll-margin-top: 90px; }   /* second row of projects */
 .thanks { scroll-snap-align: end; }
+.contact__head { margin: 44px 0 0; padding-top: 0; }
 /* the process section fills one screen; the notebook keeps its original size */
-#about { min-height: calc(100svh - 74px); box-sizing: border-box; }
+#about { box-sizing: border-box; }
 @media (max-width: 1180px) {
   .projects__grid .card { scroll-snap-align: start; scroll-margin-top: 90px; }   /* one project per screen on tablets and phones */
   #about { min-height: 0; }
@@ -305,4 +309,4 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
 
 /* project cards: the picture starts at the exact offset from the Figma frame (28.5 / 18 / 19 / 29 px from the top of the card) */
-@media (min-width: 801px) { .card { padding-top: var(--img-top, 18px); } .projects__grid .card:nth-child(n+3) { padding-top: calc(var(--img-top, 18px) - 1px); } }   /* second row has a 1px top border */
+@media (min-width: 801px) { .card { padding-top: var(--img-top, 18px); padding-bottom: 19px; } .projects__grid .card:nth-child(even) { border-right: 0; } }
