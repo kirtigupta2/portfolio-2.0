@@ -6,8 +6,9 @@
   <title>Kirti’s Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Short+Stack&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261128i">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Short+Stack&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261128j">
+  <link rel="stylesheet" href="typewriter.css?v=20261128j">
   <script>
     // Apply the saved theme before the page paints (no flash). Default is the dark theme.
     // Theme switching is switched OFF for now (THEME_SWITCH = false): the site always uses the dark theme.
@@ -77,6 +78,68 @@
         </div>
       </div>
     </section>
+
+    <section id="contact" class="contact" aria-labelledby="c-title">
+    <h2 class="c-title" id="c-title">I hope you had fun looking through my work.</h2>
+    <p class="c-sub">If you want the story behind a design decision? Or a second pair of eyes on something you’re building? Drop me a message.</p>
+    <div class="c-icons">
+      <img src="assets/typewriter/icon-gmail.png" alt="Gmail" width="110" height="74">
+      <img src="assets/typewriter/icon-linkedin.png" alt="LinkedIn" width="126" height="96">
+      <img src="assets/typewriter/icon-behance.png" alt="Behance" width="104" height="70">
+      <img src="assets/typewriter/icon-x.png" alt="X" width="73" height="73">
+      <img src="assets/typewriter/icon-github.png" alt="GitHub" width="70" height="70">
+    </div>
+    <p class="c-or">Or</p>
+    <h3 class="c-letter">Write me a letter. I will reply back</h3>
+
+    <div class="tw-wrap" id="tw-wrap">
+      <div class="tw is-idle" id="tw">
+
+        <div class="hint hint--load">click the typewriter to put the paper in
+          <svg width="120" height="50" style="left:64px; top:128px" viewBox="0 0 120 50" fill="none" stroke="#ececec" stroke-width="2.4" stroke-linecap="round"><path d="M4 8C40 -2 92 10 114 40"/><path d="M98 38l17 4 1-17"/></svg>
+        </div>
+        <div class="hint hint--type">now type on your keyboard<br>(it types for you)</div>
+
+        <!-- stack of paper beside the machine; the top sheet lifts off, goes over the machine and is lowered into it from above -->
+        <img class="stack" id="stack" src="assets/typewriter/stack.webp" width="511" height="685" alt="A stack of blank paper">
+        <div class="loose" id="loose" aria-hidden="true"></div>
+
+        <!-- the sheet in the machine -->
+        <div class="tw-win" id="win">
+          <div class="sheet is-gone" id="sheet"><div class="lines" id="lines"></div></div>
+        </div>
+
+        <!-- top view of the machine (photo, with its paper removed) -->
+        <img class="tw-machine" id="machine" src="assets/typewriter/machine.webp" width="1258" height="1238" alt="">
+        <img class="tw-bail" src="assets/typewriter/bail.webp" width="714" height="42" alt="">
+
+        <div class="typebar" id="tb0"></div><div class="typebar" id="tb1"></div><div class="typebar" id="tb2"></div>
+        <!-- keys are added by script -->
+        <div id="keys"></div>
+
+        <button class="tw-hit" id="hit" type="button" aria-label="Load a sheet of paper into the typewriter and start writing"></button>
+        <textarea class="tw-input" id="tin" aria-label="Type your letter here" autocapitalize="sentences" autocomplete="off" spellcheck="false"></textarea>
+
+        <svg class="env" id="env" viewBox="0 0 220 150" aria-hidden="true">
+          <defs><radialGradient id="wax" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0384f"/><stop offset=".6" stop-color="#a1122a"/><stop offset="1" stop-color="#6d0a1c"/></radialGradient></defs>
+          <rect x="4" y="14" width="212" height="130" rx="6" fill="#f0dcb2" stroke="#cdb787"/>
+          <path d="M4 20L110 94L216 20" fill="#e7cf9f" stroke="#cdb787" stroke-linejoin="round"/>
+          <path d="M4 142L92 76M216 142L128 76" stroke="#d7c18f" fill="none"/>
+          <circle cx="110" cy="94" r="17" fill="url(#wax)"/><circle cx="110" cy="94" r="11" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <text x="110" y="99" text-anchor="middle" font-family="Special Elite, serif" font-size="14" fill="rgba(255,255,255,.5)">K</text>
+        </svg>
+
+        <div class="tw-actions" id="actions">
+          <button class="act" id="send" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Send</button>
+          <button class="act" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Write again</button>
+          <button class="snd" id="snd" type="button" aria-pressed="true">🔊 sound on</button>
+        </div>
+        <div class="sent-note" id="sentnote">sent!<br>thank you for the letter.</div>
+        <div class="preview-flag" id="pflag">Delivery is not switched on yet, so this letter was not sent.</div>
+        <div class="sr" id="live" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 
     <footer class="thanks">
       <p>Thank you for visiting.</p>
@@ -328,7 +391,8 @@
     });
     fitTabs();
   </script>
-  <script src="resume.js?v=20261128i"></script>
-  <script src="about-scene.js?v=20261128i"></script>
+  <script src="resume.js?v=20261128j"></script>
+  <script src="about-scene.js?v=20261128j"></script>
+  <script src="typewriter.js?v=20261128j" defer></script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+/* Contact section: "Write me a letter" typewriter (typewriter.js). Everything is scoped under #contact so it cannot affect the rest of the page. */
+#contact { --red:#D20328; --type:'Special Elite','Courier New',monospace; --hand:'Short Stack','Segoe Print','Comic Sans MS',cursive; }
+#contact * { box-sizing: border-box; }
+#contact { width: 1280px; max-width: 100%; border: 1px dashed var(--border); margin: 24px 0 48px; padding: 56px 20px 40px; text-align: center; overflow: hidden; }
+#contact .c-title { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; }
+#contact .c-sub { margin: 18px auto 0; max-width: 840px; font-size: 26px; line-height: 34px; font-weight: 400; }
+#contact .c-icons { margin: 52px 0 0; display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
+#contact .c-icons img { display: block; height: 70px; width: auto; transition: transform .2s; }
+#contact .c-icons img:hover { transform: translateY(-3px) rotate(-3deg); }
+#contact .c-or { margin: 56px 0 0; font-size: 28px; line-height: 39px; }
+#contact .c-letter { margin: 26px 0 0; font-size: 28px; line-height: 36px; font-weight: 700; }
+/* ======== typewriter: one 880 x 712 stage, scaled as a whole ======== */
+#contact .tw-wrap { position: relative; width: 880px; max-width: 100%; margin: 28px auto 0; }
+#contact .tw { position: absolute; left: 0; top: 0; width: 880px; height: 790px; transform-origin: 0 0; text-align: left; user-select: none; -webkit-user-select: none; }
+#contact .tw-machine { position: absolute; left: 160px; top: 230px; width: 560px; height: auto; z-index: 2; pointer-events: none; filter: drop-shadow(0 24px 22px rgba(0,0,0,.55)); }
+#contact .tw-hit { position: absolute; left: 160px; top: 230px; width: 560px; height: 551px; z-index: 8; background: none; border: 0; padding: 0; cursor: pointer; outline: none; border-radius: 24px; }
+#contact .tw-hit:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+#contact .tw.is-typing .tw-hit { pointer-events: none; cursor: default; }
+#contact .tw-bail { position: absolute; left: 281px; top: 362px; width: 318px; height: auto; z-index: 4; pointer-events: none; }
+/* paper */
+#contact .tw-win { position: absolute; left: 262px; top: 0; width: 356px; height: 395px; z-index: 3; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 46px); mask-image: linear-gradient(transparent 0, #000 46px); }
+#contact .sheet { position: absolute; left: 20px; top: 165px; width: 316px; height: 700px; background:
+        radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.7), transparent 60%),
+        repeating-linear-gradient(90deg, rgba(120,110,90,.018) 0 2px, transparent 2px 5px),
+        linear-gradient(#f8f6f0, #efece3); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 6px 0 14px rgba(0,0,0,.22), -6px 0 14px rgba(0,0,0,.18);
+      will-change: transform; transform: translateY(var(--feed, 260px)); transition: transform .55s cubic-bezier(.3,.8,.3,1); }
+#contact .sheet.is-gone { opacity: 0; }
+#contact .tw-win::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: linear-gradient(transparent, rgba(0,0,0,.5)); pointer-events: none; }
+#contact .sheet.no-anim { transition: none; }
+#contact .lines { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 28ch; font: 14px/22px var(--type); color: #26231f; }
+#contact .ln { position: absolute; left: 0; white-space: pre; height: 22px; }
+#contact .ch { display: inline-block; width: 1ch; text-align: center; opacity: .9; text-shadow: 0 0 .6px rgba(0,0,0,.45); }
+#contact .ch.fresh { animation: tw-ink .16s ease-out; }
+@keyframes tw-ink { from { opacity: 0; transform: scale(1.25); } to { opacity: .9; transform: none; } }
+/* stack of paper on the left of the machine; the top sheet (.loose) starts exactly on top of it */
+#contact .stack { position: absolute; left: 2px; top: 546px; width: 158px; height: auto; z-index: 1; cursor: pointer; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); transition: transform .25s; }
+#contact .tw.is-idle .stack:hover { transform: translateY(-3px) rotate(-1deg); }
+#contact .loose { position: absolute; left: 282px; top: 165px; width: 316px; height: 410px; z-index: 3; border-radius: 2px; pointer-events: none;
+      background: linear-gradient(#f8f6f0, #ebe7dc); box-shadow: 0 10px 22px rgba(0,0,0,.55); transform-origin: 0 0;
+      transform: translate(-265px, 392px) scale(.456, .49); clip-path: inset(0); opacity: 0; }
+#contact .loose::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 21px, rgba(60,70,90,.06) 21px 22px); }
+#contact .loose::after { content: ""; position: absolute; inset: 0; background: #dcd5bd; opacity: 0; }
+/* starts the colour of the top sheet in the stack, fades to clean paper as it lifts off */
+#contact .loose.is-feeding { animation: tw-fromstack 1.7s cubic-bezier(.45,.05,.3,1) forwards; opacity: 1; }
+#contact .loose.is-feeding::after { animation: tw-tint 1.7s ease forwards; }
+@keyframes tw-tint { 0% { opacity: .95; } 42% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes tw-fromstack {
+      0%   { transform: translate(-265px, 392px) scale(.456, .49) rotate(0deg); clip-path: inset(0); }
+      30%  { transform: translate(-150px, 110px) scale(.5, .5) rotate(-9deg); clip-path: inset(0); }
+      58%  { transform: translate(60px, -148px) scale(.62, .62) rotate(-3deg); clip-path: inset(0); }
+      100% { transform: translate(0, 0) scale(1, 1) rotate(0deg); clip-path: inset(0 0 180px 0); }
+    }
+#contact .loose.is-hidden { opacity: 0; animation: none; }
+/* typebar: a steel arm that swings up out of the type basket to the paper and falls back, like the video (no marks left behind) */
+#contact .typebar { position: absolute; z-index: 5; width: 6px; left: 0; top: 0; margin-left: -3px; pointer-events: none; opacity: 0; transform-origin: 50% 100%;
+      background: linear-gradient(90deg, #2c2c2c, #8e8e8e 40%, #3a3a3a); border-radius: 3px 3px 1px 1px; box-shadow: 0 2px 4px rgba(0,0,0,.55); }
+#contact .typebar::before { content: ""; position: absolute; left: -2.5px; top: -12px; width: 11px; height: 13px; border-radius: 2px; background: linear-gradient(#cfcfcf, #6a6a6a 40%, #262626); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
+/* key press: a copy of the key from the photo, nudged down and darkened */
+#contact .keycap { position: absolute; z-index: 6; pointer-events: none; opacity: 0; background-image: url(assets/typewriter/machine.webp); background-repeat: no-repeat; border-radius: 12px; box-shadow: 0 0 0 2px rgba(0,0,0,.55); }
+#contact .keycap.down { opacity: 1; transform: translateY(2.5px) scale(.9); filter: brightness(.72) contrast(1.15); }
+#contact .tw.nudge .sheet { animation: tw-nudge .3s ease; }
+@keyframes tw-nudge { 40% { margin-left: -7px; } 100% { margin-left: 0; } }
+/* side options: Send / Write again */
+#contact .tw-actions { position: absolute; z-index: 9; left: 742px; top: 360px; width: 138px; display: flex; flex-direction: column; gap: 22px; opacity: 0; transform: translateX(-10px); pointer-events: none; transition: opacity .4s, transform .4s; }
+#contact .tw.is-typing .tw-actions { opacity: 1; transform: none; pointer-events: auto; }
+#contact .act { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px 2px; color: #fff; font: 500 20px/1.2 Roboto, sans-serif; cursor: pointer; text-align: left; border-bottom: 1px solid transparent; transition: border-color .2s, opacity .2s; }
+#contact .act:hover, #contact .act:focus-visible { border-color: rgba(255,255,255,.6); outline: none; }
+#contact .act svg { flex: none; width: 22px; height: 22px; }
+#contact .act[disabled] { opacity: .4; cursor: default; }
+#contact .act.shake { animation: tw-shake .35s; }
+@keyframes tw-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+#contact .snd { margin-top: 6px; background: none; border: 0; color: var(--muted); font: 400 14px/1 Roboto, sans-serif; cursor: pointer; padding: 4px 2px; text-align: left; }
+#contact .snd:hover { color: #fff; }
+/* handwritten hints */
+#contact .hint { position: absolute; z-index: 7; font: 400 20px/27px var(--hand); color: var(--note); pointer-events: none; transition: opacity .4s; }
+#contact .hint--load { left: 4px; top: 300px; width: 150px; }
+#contact .hint--type { left: 4px; top: 300px; width: 150px; opacity: 0; }
+#contact .tw.is-typing:not(.has-text) .hint--type { opacity: 1; }
+#contact .tw:not(.is-idle) .hint--load { opacity: 0; }
+#contact .hint svg { position: absolute; overflow: visible; }
+#contact .hint { z-index: 9; }
+#contact .sent-note { position: absolute; z-index: 9; left: 742px; top: 530px; width: 138px; font: 400 18px/25px var(--hand); color: var(--note); opacity: 0; transition: opacity .4s; pointer-events: none; }
+#contact .tw.is-sent .sent-note { opacity: 1; }
+#contact .preview-flag { position: absolute; z-index: 9; left: 742px; top: 590px; width: 138px; font: 400 12px/16px Roboto, sans-serif; color: var(--muted); opacity: 0; transition: opacity .4s; pointer-events: none; }
+#contact .tw.is-sent .preview-flag { opacity: 1; }
+/* envelope that carries the letter away */
+#contact .env { position: absolute; z-index: 10; left: 330px; top: 90px; width: 220px; height: 150px; opacity: 0; pointer-events: none; transform: scale(.6); }
+#contact .env.go { animation: tw-envgo 1.9s cubic-bezier(.3,.7,.3,1) forwards; }
+@keyframes tw-envgo { 0% { opacity: 0; transform: translateY(30px) scale(.6); } 18% { opacity: 1; transform: none; } 55% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-300px) rotate(8deg) scale(.9); } }
+#contact .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#contact .tw-input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; z-index: -1; }
+@media (prefers-reduced-motion: reduce) {
+  #contact .sheet, #contact .loose, #contact .tw-actions { transition: none !important; }
+  #contact .env.go { animation-duration: .01s; }
+  #contact .ch.fresh, #contact .lever.swing { animation: none; }
+}
+/* fit into the page column */
+#contact { width: 100%; max-width: 100%; margin: 0; border: 0; border-top: 1px dashed var(--border); padding: 64px 20px 56px; }
+@media (max-width: 800px) {
+  #contact { padding: 40px 12px 40px; }
+  #contact .c-title { font-size: 22px; line-height: 30px; }
+  #contact .c-sub { font-size: 19px; line-height: 27px; }
+  #contact .c-icons { gap: 14px; margin-top: 32px; }
+  #contact .c-icons img { height: 48px; }
+  #contact .c-or, #contact .c-letter { font-size: 22px; }
+}
+
+#contact .tw-wrap { margin-top: -50px; }
+@media (max-width: 800px) { #contact .tw-wrap { margin-top: -20px; } }
