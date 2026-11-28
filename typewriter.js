@@ -12,32 +12,35 @@
     const hit = document.getElementById('hit'), tin = document.getElementById('tin'), keysEl = document.getElementById('keys');
     const sendBtn = document.getElementById('send'), againBtn = document.getElementById('again'), sndBtn = document.getElementById('snd');
     const env = document.getElementById('env'), live = document.getElementById('live');
+    const modal = document.getElementById('tw-modal'), stagebox = document.getElementById('tw-stagebox'), tboard = document.getElementById('tw-board'), openBtn = document.getElementById('tw-open'), closeBtn = document.getElementById('tw-close'), ballsEl = document.getElementById('balls');
     const hintEl = document.getElementById('c-hint');
-    const HINTS = { name: 'first, your name (a nickname is fine), then press Enter', email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
+    const HINTS = { idle: 'click the stack of paper to load a sheet', loading: 'loading a sheet of paper...', sent: 'sent! thank you for the letter.', name: 'first, your name (a nickname is fine), then press Enter', email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
     const typebars = [0, 1, 2].map(i => document.getElementById('tb' + i));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
 
-    /* ---------- scale the 880 x 712 stage to the container ---------- */
+    /* ---------- scale: the section board (desktop) and the typewriter window ---------- */
     let scale = 1;
     const sec = document.getElementById('contact'), board = document.getElementById('c-board'), boardWrap = document.getElementById('c-boardwrap');
-    const DESK_S = 0.343;                 // desktop: the machine is drawn about 190px wide, as in the Figma frame
+    const NARROW = matchMedia('(max-width: 700px)');
     function fit() {
-      const desk = innerWidth >= 900;
-      if (desk) {
-        const bs = Math.min(1, boardWrap.clientWidth / 1280);          // the 1280 x 494 board scales down together on narrower screens
+      if (innerWidth >= 900) {
+        const bs = Math.min(1, boardWrap.clientWidth / 1280);          // the 1280 x 482 board scales down together on narrower screens
         board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (482 * bs) + 'px';
-        scale = bs * DESK_S; tw.style.transform = 'scale(' + DESK_S + ')'; tw.style.setProperty('--inv', (1 / DESK_S).toFixed(4)); wrap.style.height = '';
-      } else {
-        board.style.transform = ''; boardWrap.style.height = '';
-        scale = Math.min(1, wrap.clientWidth / 880); tw.style.transform = 'scale(' + scale + ')'; tw.style.setProperty('--inv', 1); wrap.style.height = (790 * scale) + 'px';
-      }
+      } else { board.style.transform = ''; boardWrap.style.height = ''; }
+      if (modal.hidden) return;
+      const nar = NARROW.matches, BW = nar ? 420 : 972, BH = nar ? 780 : 567, TS = nar ? 0.7 : 0.621;
+      const bs = Math.min((modal.clientWidth - 32) / BW, (modal.clientHeight - 32) / BH, 1.4);
+      stagebox.style.width = BW * bs + 'px'; stagebox.style.height = BH * bs + 'px';
+      tboard.style.transform = 'scale(' + bs + ')';
+      tw.style.transform = 'scale(' + TS + ')'; scale = bs * TS;
     }
     fit(); addEventListener('resize', fit);
     const cp = document.getElementById('c-copy');
     if (cp) cp.addEventListener('click', () => {
       const addr = 'kgkirti222@gmail.com';
-      const done = () => { cp.classList.add('is-done'); cp.setAttribute('aria-label', 'Email address copied'); setTimeout(() => { cp.classList.remove('is-done'); cp.setAttribute('aria-label', 'Copy email address'); }, 1600); };
+      const cm = document.getElementById('c-copied');
+      const done = () => { cp.classList.add('is-done'); cp.setAttribute('aria-label', 'Email address copied'); if (cm) { cm.textContent = 'email copied! ✓'; cm.classList.add('is-on'); } clearTimeout(cp._t); cp._t = setTimeout(() => { cp.classList.remove('is-done'); cp.setAttribute('aria-label', 'Copy email address'); if (cm) cm.classList.remove('is-on'); }, 2200); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, done);
       else { const t = document.createElement('textarea'); t.value = addr; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
     });
@@ -88,9 +91,17 @@
       bell() { tone(2349, 1.1, .16); tone(3520, .8, .06); },
       ret() { noise(.28, 1400, .6, .35); noise(.12, 3000, 1.5, .2, .24); tone(110, .1, .25, .02, 'triangle'); },
       feed() { for (let i = 0; i < 9; i++) noise(.025, 3400, 2, .18, i * .055); },
-      whoosh() { noise(.7, 1100, .4, .3); }
+      whoosh() { noise(.7, 1100, .4, .3); },
+      crunch() { for (let i = 0; i < 7; i++) noise(.05 + Math.random() * .05, 700 + Math.random() * 2500, .8, .4, i * .07); }
     };
-    sndBtn.addEventListener('click', e => { e.stopPropagation(); soundOn = !soundOn; sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.textContent = soundOn ? '🔊 sound on' : '🔇 sound off'; });
+    const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#1b2a5a"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#a1122a" stroke-width="2" stroke-linecap="round"/></svg>';
+    const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#1b2a5a"/><path d="M16 9l5 6M21 9l-5 6" stroke="#a1122a" stroke-width="2" stroke-linecap="round"/></svg>';
+    function sndIcon() { sndBtn.innerHTML = soundOn ? ICON_ON : ICON_OFF; sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.setAttribute('aria-label', soundOn ? 'Sound on' : 'Sound off'); }
+    sndIcon();
+    sndBtn.addEventListener('click', e => { e.stopPropagation(); soundOn = !soundOn; sndIcon(); });
+    // "send" and "write again" are drawn as cut-out letters, like a ransom note
+    function ransom(btn, word) { btn.innerHTML = ''; word.split('').forEach(ch => { const s = document.createElement('span'); s.className = 'rl' + (ch === ' ' ? ' rl--sp' : ''); s.textContent = ch === ' ' ? '\u00a0' : ch; btn.appendChild(s); }); }
+    ransom(sendBtn, 'send'); ransom(againBtn, 'write again');
 
     /* ---------- the letter ---------- */
     // The letter has three parts, typed in this order (Enter moves on): your name, your email, then the message.
@@ -213,7 +224,12 @@
     function shakeSheet() { if (reduce) return; sheet.animate([{ marginLeft: '0px' }, { marginLeft: '-4px' }, { marginLeft: '4px' }, { marginLeft: '0px' }], { duration: 180 }); }
 
     /* ---------- states ---------- */
-    function setState(s) { state = s; sec.classList.toggle('is-idle', s === 'idle'); sec.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tw.classList.toggle('is-idle', s === 'idle'); tw.classList.toggle('is-loading', s === 'loading'); tw.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tw.classList.toggle('is-sent', s === 'sent'); }
+    function setState(s) {
+      state = s;
+      tw.classList.toggle('is-idle', s === 'idle'); tw.classList.toggle('is-loading', s === 'loading'); tw.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tw.classList.toggle('is-sent', s === 'sent');
+      tboard.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tboard.classList.toggle('is-sent', s === 'sent');
+      hintEl.textContent = HINTS[s === 'ready' ? field : s] || '';
+    }
     function say(msg) { live.textContent = msg; }
 
     function loadPaper() {
@@ -229,19 +245,51 @@
       sheet.classList.add('no-anim'); sheet.style.setProperty('--feed', landed ? '0px' : '-880px'); sheet.classList.remove('is-gone'); void sheet.offsetWidth;
       sheet.classList.remove('no-anim');
       if (!landed) requestAnimationFrame(() => { sheet.style.setProperty('--feed', '0px'); sfx.feed(); });
-      setTimeout(() => { setState('ready'); hit.blur(); hit.tabIndex = -1; if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.tw-actions')) document.activeElement.blur(); measure(); render(); say('Ready. Start typing on your keyboard.'); if (coarse) tin.focus({ preventScroll: true }); }, reduce || landed ? 0 : 750);
+      setTimeout(() => { setState('ready'); hit.blur(); hit.tabIndex = -1; if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.tm-actions, .snd')) document.activeElement.blur(); measure(); render(); say('Ready. Start typing on your keyboard.'); if (coarse) tin.focus({ preventScroll: true }); }, reduce || landed ? 0 : 750);
     }
     hit.addEventListener('click', () => { loadPaper(); });
     document.getElementById('stack').addEventListener('click', () => { loadPaper(); });
     // keyboard users: the button is focusable; Enter / Space loads the paper
     sendBtn.disabled = true;
 
+    // the sheet is scrunched into a ball and thrown into the empty space of the window
+    function crumple(done) {
+      if (reduce) { sheet.classList.add('is-gone'); done(); return; }
+      const tb = tboard.getBoundingClientRect(), bs = tb.width / tboard.offsetWidth, ws = document.getElementById('win').getBoundingClientRect(), sh = sheet.getBoundingClientRect();
+      const x = (sh.left - tb.left) / bs, w = sh.width / bs, y = (ws.top - tb.top) / bs + 158 * scale / bs, h = (237 * scale) / bs;
+      const c = document.createElement('div'); c.className = 'crumple'; c.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px';
+      ballsEl.appendChild(c); sheet.classList.add('is-gone'); sfx.crunch();
+      const cx = x + w / 2, cy = y + h / 2, nar = NARROW.matches;
+      c.animate([
+        { transform: 'none', borderRadius: '0' },
+        { transform: 'scale(.62,.5) rotate(14deg)', borderRadius: '28%', offset: .5 },
+        { transform: 'scale(.2) rotate(120deg)', borderRadius: '50%' }
+      ], { duration: 620, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+        c.remove();
+        const ball = document.createElement('div'); ball.className = 'ball'; ball.style.left = cx + 'px'; ball.style.top = cy + 'px'; ballsEl.appendChild(ball);
+        while (ballsEl.querySelectorAll('.ball').length > 7) ballsEl.querySelector('.ball').remove();
+        const tx = nar ? 170 + Math.random() * 70 : 60 + Math.random() * 120, ty = nar ? 585 + Math.random() * 30 : 430 + Math.random() * 60;
+        const dx = tx - cx, dy = ty - cy, spin = 360 + Math.random() * 200;
+        const fly = ball.animate([
+          { transform: 'translate(0,0) rotate(0deg)' },
+          { transform: 'translate(' + dx * .55 + 'px,' + (dy * .55 - 130) + 'px) rotate(' + spin * .5 + 'deg)', offset: .55 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + spin + 'deg)' }
+        ], { duration: 720, easing: 'cubic-bezier(.4,.1,.6,1)', fill: 'forwards' });
+        setTimeout(() => sfx.key(), 660);
+        fly.onfinish = () => {
+          ball.style.left = tx + 'px'; ball.style.top = ty + 'px'; fly.cancel(); ball.style.transform = 'rotate(' + spin + 'deg)';
+          ball.animate([{ translate: '0 0' }, { translate: '0 -16px', offset: .4 }, { translate: '0 0' }, { translate: '0 -5px', offset: .8 }, { translate: '0 0' }], { duration: 480 });
+          done();
+        };
+      };
+    }
     againBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (state !== 'ready' && state !== 'sent') return;
-      setState('loading'); sfx.feed();
-      sheet.style.setProperty('--feed', '-700px');
-      setTimeout(() => { env.classList.remove('go'); loose.classList.remove('is-hidden', 'is-feeding'); void loose.offsetWidth; loose.classList.add('is-feeding'); sfx.feed(); setTimeout(() => { loose.classList.add('is-hidden'); feedNewSheet(true); }, reduce ? 0 : 1720); }, reduce ? 0 : 560);
+      const hadSheet = state === 'ready';
+      setState('loading'); env.classList.remove('go');
+      const next = () => { loose.classList.remove('is-hidden', 'is-feeding'); void loose.offsetWidth; loose.classList.add('is-feeding'); sfx.feed(); setTimeout(() => { loose.classList.add('is-hidden'); feedNewSheet(true); }, reduce ? 0 : 1720); };
+      if (hadSheet) crumple(() => setTimeout(next, 150)); else next();
     });
 
     sendBtn.addEventListener('click', e => {
@@ -253,13 +301,13 @@
     function doSend(sender) {
       if (state !== 'ready') return;
       const body = 'From: ' + sender.name + '\nEmail: ' + sender.email + '\n\nDear Kirti,\n\n' + text.trim();
-      setState('loading'); sfx.feed(); say('Sending your letter.');
+      setState('loading'); hintEl.textContent = 'sealing your letter in an envelope...'; sfx.feed(); say('Sending your letter.');
       sheet.style.setProperty('--feed', '-700px');       // the sheet is rolled out of the machine
       setTimeout(() => {
         sheet.classList.add('is-gone');
         env.classList.remove('go'); void env.getBoundingClientRect(); env.classList.add('go'); setTimeout(() => sfx.whoosh(), 1100);
         const note = document.getElementById('pflag');
-        const finish = (ok, msg) => { setTimeout(() => { setState(ok ? 'sent' : 'ready'); note.textContent = msg; note.style.display = ''; say(ok ? 'Letter sent.' : 'The letter could not be sent.'); if (!ok) { sheet.classList.remove('is-gone'); sheet.style.setProperty('--feed', '0px'); } }, reduce ? 0 : 1500); };
+        const finish = (ok, msg) => { setTimeout(() => { setState(ok ? 'sent' : 'ready'); note.textContent = msg; say(ok ? 'Letter sent.' : 'The letter could not be sent.'); if (!ok) { sheet.classList.remove('is-gone'); sheet.style.setProperty('--feed', '0px'); } }, reduce ? 0 : 1700); };
         if (WEB3FORMS_KEY) {
           note.textContent = ''; 
           fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -275,14 +323,30 @@
     }
 
     /* ---------- typing input ---------- */
-    let inView = false;
-    new IntersectionObserver(es => { inView = es.some(e => e.isIntersecting); }, { threshold: .15 }).observe(sec);
+    /* ---------- the typewriter window ---------- */
+    function resetIdle() {
+      text = ''; nameTxt = ''; emailTxt = ''; field = 'name';
+      sheet.classList.add('is-gone'); loose.classList.add('is-hidden'); loose.classList.remove('is-feeding'); env.classList.remove('go'); render(); setState('idle');
+    }
+    function openModal() {
+      modal.hidden = false; document.documentElement.style.overflow = 'hidden'; fit();
+      if (state === 'sent') resetIdle();
+      if (state === 'idle') setTimeout(() => { if (!modal.hidden && state === 'idle') loadPaper(); }, reduce ? 0 : 450);
+      else if (state === 'ready' && coarse) tin.focus({ preventScroll: true });
+    }
+    function closeModal() { modal.hidden = true; document.documentElement.style.overflow = ''; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); openBtn.focus({ preventScroll: true }); }
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.querySelectorAll('.nav a, .nav button').forEach(el => el.addEventListener('click', () => { if (!modal.hidden) closeModal(); }));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    document.addEventListener('resume:open', () => { if (!modal.hidden) closeModal(); });
     function editable(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
     addEventListener('keydown', e => {
-      if (state !== 'ready' || !inView || document.querySelector('.resume-modal:not([hidden])') || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (state !== 'ready' || modal.hidden || document.querySelector('.resume-modal:not([hidden])') || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       if (e.target === tin) return;                       // phones: handled by the beforeinput / input events below
       if (editable(e.target)) return;
-      if (e.target.closest && e.target.closest('.tw-actions')) return;      // Enter / Space on Send, Write again or sound activate that button
+      if (e.target.closest && e.target.closest('.tm-actions, .snd, .tw-modal__close') && (e.key === 'Enter' || e.key === ' ')) return;      // Enter / Space on Send, Write again or sound activate that button
       if (e.key === 'Enter') { e.preventDefault(); typeChar('\n'); }
       else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
       else if (e.key.length === 1) { e.preventDefault(); typeChar(e.key); }
