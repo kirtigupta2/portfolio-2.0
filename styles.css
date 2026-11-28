@@ -286,8 +286,9 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 @media (max-width: 600px) { .resume-modal { padding: 8px; } .resume-modal__panel { height: calc(100vh - 74px - 16px); } }
 
 /* Thank-you note at the bottom of the home page */
-.thanks { border-top: 1px dashed var(--border); padding: 48px 20px 64px; text-align: center; }
-.thanks p { margin: 0; font-family: Roboto, system-ui, sans-serif; font-size: 20.973px; line-height: 29.362px; color: var(--note); }
+.thanks { border-top: 1px dashed var(--border); padding: 28px 20px 32px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.thanks p { margin: 0; font-family: Roboto, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: var(--muted); }
+.thanks p strong { color: var(--text); font-weight: 600; }
 
 /* ===== Page-by-page scrolling: each section settles in the view, and the notebook fits the screen ===== */
 html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop near a section, never traps you in a tall one */
