@@ -48,9 +48,15 @@
         let n = 0; const step = () => { n++; show(n); if (n < fr.length - 1) setTimeout(step, HOLD[n]); };
         setTimeout(step, HOLD[0]);
       }
-      Promise.all(fr.map(f => f.decode ? f.decode().catch(() => {}) : 0)).then(() => {
-        new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); play(); } }, { threshold: .6 }).observe(ph);
-      });
+      // the other frames are fetched only after the page has finished loading, so they never slow the first view
+      function loadFrames() {
+        fr.forEach(f => { if (f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; } });
+        Promise.all(fr.map(f => f.decode ? f.decode().catch(() => {}) : 0)).then(() => {
+          new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); play(); } }, { threshold: .6 }).observe(ph);
+        });
+      }
+      const go = () => ('requestIdleCallback' in window ? requestIdleCallback(loadFrames, { timeout: 2000 }) : setTimeout(loadFrames, 300));
+      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
     })();
     const cp = document.getElementById('c-copy');
     if (cp) cp.addEventListener('click', () => {
