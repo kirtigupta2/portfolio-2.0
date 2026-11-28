@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Short+Stack&family=Special+Elite&display=swap">
   <link rel="preload" as="image" href="assets/image5.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261128o">
-  <link rel="stylesheet" href="typewriter.css?v=20261128o">
+  <link rel="stylesheet" href="styles.css?v=20261128p">
+  <link rel="stylesheet" href="typewriter.css?v=20261128p">
   <script>
     // Apply the saved theme before the page paints (no flash). Default is the dark theme.
     // Theme switching is switched OFF for now (THEME_SWITCH = false): the site always uses the dark theme.
@@ -63,16 +63,16 @@
       <div class="about-board">
         <div class="about-board__card">
           <div class="about-scene" id="about-scene">
-            <img loading="lazy" class="about-scene__book" src="assets/about/notebook.webp" width="1981" height="1307" alt="Open notebook page titled How I work things out: I break the problem down by asking what is happening in the domain and where the flow is breaking down, I sketch a few ways through, and I bring ideas to life in Figma, work through every interaction and use AI to turn designs into working prototypes that I test with users, learn from and improve. The right page has photos of me presenting and the note: this is my carefully crafted process, presented time and again, classic yet remarkably effective.">
-            <img loading="lazy" class="about-scene__pencil" src="assets/about/pencil.webp" width="324" height="124" alt="">
+            <img class="about-scene__book" src="assets/about/notebook.webp" width="1981" height="1307" alt="Open notebook page titled How I work things out: I break the problem down by asking what is happening in the domain and where the flow is breaking down, I sketch a few ways through, and I bring ideas to life in Figma, work through every interaction and use AI to turn designs into working prototypes that I test with users, learn from and improve. The right page has photos of me presenting and the note: this is my carefully crafted process, presented time and again, classic yet remarkably effective.">
+            <img class="about-scene__pencil" src="assets/about/pencil.webp" width="324" height="124" alt="">
             <!-- Plastic sleeve: hover lifts it over the notebook, click lets the three notes slide out; click anywhere else and they go back in -->
             <div class="pouch" id="pouch" role="button" tabindex="0" aria-expanded="false" aria-controls="pouch-notes" aria-label="3 things I strongly believe in. Open the sleeve to read them.">
-              <img loading="lazy" class="pouch__sheet" src="assets/about/pouch.webp" width="1100" height="1173" alt="">
+              <img class="pouch__sheet" src="assets/about/pouch.webp" width="1100" height="1173" alt="">
               <div class="pouch__notes" id="pouch-notes">
-                <img loading="lazy" class="pouch__note" src="assets/about/note-1.webp" width="1300" height="423" alt="Pursue the right flow relentlessly.">
-                <img loading="lazy" class="pouch__note" src="assets/about/note-2.webp" width="1300" height="463" alt="Solve the right problem.">
-                <img loading="lazy" class="pouch__note" src="assets/about/note-3.webp" width="1300" height="362" alt="Design for humans, put people at the heart of every decision.">
-                <img loading="lazy" class="pouch__note pouch__note--hint" src="assets/about/note-hint.webp" width="1100" height="301" alt="Click again to close the folder.">
+                <img class="pouch__note" src="assets/about/note-1.webp" width="1300" height="423" alt="Pursue the right flow relentlessly.">
+                <img class="pouch__note" src="assets/about/note-2.webp" width="1300" height="463" alt="Solve the right problem.">
+                <img class="pouch__note" src="assets/about/note-3.webp" width="1300" height="362" alt="Design for humans, put people at the heart of every decision.">
+                <img class="pouch__note pouch__note--hint" src="assets/about/note-hint.webp" width="1100" height="301" alt="Click again to close the folder.">
               </div>
             </div>
           </div>
@@ -88,11 +88,11 @@
           <p class="c-sub">If you want the story behind a design decision? Or a second pair of eyes on something you’re building? Drop me a message.</p>
         </div>
         <div class="c-icons">
-          <img loading="lazy" class="ic ic-gmail" src="assets/typewriter/icon-gmail.png" alt="Gmail" width="126" height="96">
-          <img loading="lazy" class="ic ic-in" src="assets/typewriter/icon-linkedin.png" alt="LinkedIn" width="110" height="74">
-          <img loading="lazy" class="ic ic-be" src="assets/typewriter/icon-behance.png" alt="Behance" width="104" height="70">
-          <img loading="lazy" class="ic ic-x" src="assets/typewriter/icon-x.png" alt="X" width="73" height="73">
-          <img loading="lazy" class="ic ic-gh" src="assets/typewriter/icon-github.png" alt="GitHub" width="70" height="70">
+          <img class="ic ic-gmail" src="assets/typewriter/icon-gmail.png" alt="Gmail" width="126" height="96">
+          <img class="ic ic-in" src="assets/typewriter/icon-linkedin.png" alt="LinkedIn" width="110" height="74">
+          <img class="ic ic-be" src="assets/typewriter/icon-behance.png" alt="Behance" width="104" height="70">
+          <img class="ic ic-x" src="assets/typewriter/icon-x.png" alt="X" width="73" height="73">
+          <img class="ic ic-gh" src="assets/typewriter/icon-github.png" alt="GitHub" width="70" height="70">
         </div>
 
         <!-- the typewriter stage (drawn at 880 x 790 and scaled as one piece) -->
@@ -100,7 +100,7 @@
           <div class="tw is-idle" id="tw">
 
         <!-- stack of paper beside the machine; the top sheet lifts off, goes over the machine and is lowered into it from above -->
-        <img loading="lazy" class="stack" id="stack" src="assets/typewriter/stack.webp" width="511" height="685" alt="A stack of blank paper">
+        <img class="stack" id="stack" src="assets/typewriter/stack.webp" width="511" height="685" alt="A stack of blank paper">
         <div class="loose" id="loose" aria-hidden="true"></div>
 
         <!-- the sheet in the machine -->
@@ -109,8 +109,8 @@
         </div>
 
         <!-- top view of the machine (photo, with its paper removed) -->
-        <img loading="lazy" class="tw-machine" id="machine" src="assets/typewriter/machine.webp" width="1258" height="1238" alt="">
-        <img loading="lazy" class="tw-bail" src="assets/typewriter/bail.webp" width="714" height="42" alt="">
+        <img class="tw-machine" id="machine" src="assets/typewriter/machine.webp" width="1258" height="1238" alt="">
+        <img class="tw-bail" src="assets/typewriter/bail.webp" width="714" height="42" alt="">
 
         <div class="typebar" id="tb0"></div><div class="typebar" id="tb1"></div><div class="typebar" id="tb2"></div>
         <!-- keys are added by script -->
@@ -140,7 +140,7 @@
         </div>
 
         <div class="c-note" aria-hidden="true">
-          <img loading="lazy" class="c-note__arrow" src="assets/typewriter/arrow.png" width="55" height="69" alt="">
+          <img class="c-note__arrow" src="assets/typewriter/arrow.png" width="55" height="69" alt="">
           <p class="c-note__a">Orr...write me a letter in the classic way :)</p>
           <p class="c-note__b">now type on your keyboard<br>(it types for you)</p>
         </div>
@@ -376,7 +376,7 @@
         else { a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', 'Open ' + p.name + ' on Behance (opens in a new tab)'); }
         card.append(a);
       }
-      const img = el.querySelector('.card__image'); if (p.wip) { const w = document.createElement('div'); w.className = 'card__wip'; w.setAttribute('role', 'progressbar'); w.setAttribute('aria-label', 'Work in progress'); w.setAttribute('aria-valuenow', '60'); w.setAttribute('aria-valuemin', '0'); w.setAttribute('aria-valuemax', '100'); w.innerHTML = '<span>Work in progress</span><i></i>'; img.parentElement.append(w); } img.loading = 'lazy'; img.decoding = 'async'; img.src = p.image; img.alt = p.name + ' project preview'; img.style.height = p.height + 'px';
+      const img = el.querySelector('.card__image'); if (p.wip) { const w = document.createElement('div'); w.className = 'card__wip'; w.setAttribute('role', 'progressbar'); w.setAttribute('aria-label', 'Work in progress'); w.setAttribute('aria-valuenow', '60'); w.setAttribute('aria-valuemin', '0'); w.setAttribute('aria-valuemax', '100'); w.innerHTML = '<span>Work in progress</span><i></i>'; img.parentElement.append(w); } img.src = p.image; img.alt = p.name + ' project preview'; img.style.height = p.height + 'px';
       if (p.tab) {
         // Only the tab moves: it rises ~10px over the (static) folder image and shows live text
         const t = p.tab, tab = document.createElement('div');
@@ -399,8 +399,8 @@
     });
     fitTabs();
   </script>
-  <script src="resume.js?v=20261128o"></script>
-  <script src="about-scene.js?v=20261128o"></script>
-  <script src="typewriter.js?v=20261128o" defer></script>
+  <script src="resume.js?v=20261128p"></script>
+  <script src="about-scene.js?v=20261128p"></script>
+  <script src="typewriter.js?v=20261128p" defer></script>
 </body>
 </html>
