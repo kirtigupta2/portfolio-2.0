@@ -127,3 +127,19 @@
 
 #contact .ic-link { display: contents; }
 #contact .ic-link:focus-visible img { outline: 2px solid #fff; outline-offset: 4px; border-radius: 8px; }
+
+/* "Who is this letter from?" dialog */
+.tw-dlg { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.72); }
+.tw-dlg[hidden] { display: none; }
+.tw-dlg__card { width: min(380px, 100%); background: #0b0b0b; border: 1px dashed var(--border); border-radius: 12px; padding: 26px 24px 22px; color: var(--text); font-family: Roboto, system-ui, sans-serif; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.tw-dlg__card h3 { margin: 0; font: 400 22px/28px 'Short Stack','Segoe Print',cursive; }
+.tw-dlg__card p { margin: 6px 0 14px; color: var(--muted); font-size: 14px; }
+.tw-dlg__card label { display: block; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.tw-dlg__card input { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; font: 400 16px/22px Roboto, sans-serif; color: #fff; background: #151515; border: 1px solid #333; border-radius: 8px; outline: none; }
+.tw-dlg__card input:focus { border-color: #fff; }
+.tw-dlg__card .tw-dlg__err { min-height: 18px; margin: 0 0 8px; color: #ff6b6b; font-size: 13px; }
+.tw-dlg__row { display: flex; gap: 10px; }
+.tw-dlg__go { flex: 1; padding: 10px 14px; font: 500 16px/22px Roboto, sans-serif; color: #000; background: #fff; border: 0; border-radius: 999px; cursor: pointer; }
+.tw-dlg__go:hover { background: #e8e8e8; }
+.tw-dlg__cancel { padding: 10px 16px; font: 500 16px/22px Roboto, sans-serif; color: var(--text); background: none; border: 1px solid #333; border-radius: 999px; cursor: pointer; }
+.tw-dlg__cancel:hover { border-color: #fff; }

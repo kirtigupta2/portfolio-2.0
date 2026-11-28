@@ -192,10 +192,28 @@
       setTimeout(() => { env.classList.remove('go'); loose.classList.remove('is-hidden', 'is-feeding'); void loose.offsetWidth; loose.classList.add('is-feeding'); sfx.feed(); setTimeout(() => { loose.classList.add('is-hidden'); feedNewSheet(true); }, reduce ? 0 : 1720); }, reduce ? 0 : 560);
     });
 
+    // Send first asks who the letter is from (so you can reply), then posts it
+    const dlg = document.getElementById('tw-dlg'), dForm = document.getElementById('tw-dlg-form'), dName = document.getElementById('tw-dlg-name'), dEmail = document.getElementById('tw-dlg-email'), dErr = document.getElementById('tw-dlg-err');
+    function openDlg() { dErr.textContent = ''; dlg.hidden = false; (dName.value ? dEmail : dName).focus(); }
+    function closeDlg() { dlg.hidden = true; }
     sendBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (state !== 'ready') return;
       if (text.trim() === '') { sendBtn.classList.remove('shake'); void sendBtn.offsetWidth; sendBtn.classList.add('shake'); return; }
+      openDlg();
+    });
+    document.getElementById('tw-dlg-cancel').addEventListener('click', closeDlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeDlg(); });
+    dForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = dName.value.trim(), email = dEmail.value.trim();
+      if (!name) { dErr.textContent = 'Please tell me your name.'; dName.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { dErr.textContent = 'Please enter an email address I can reply to.'; dEmail.focus(); return; }
+      closeDlg(); doSend({ name, email });
+    });
+    function doSend(sender) {
+      if (state !== 'ready') return;
       setState('loading'); sfx.feed(); say('Sending your letter.');
       sheet.style.setProperty('--feed', '-700px');       // the sheet is rolled out of the machine
       setTimeout(() => {
@@ -206,16 +224,16 @@
         if (WEB3FORMS_KEY) {
           note.textContent = ''; 
           fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'A letter from your portfolio', from_name: 'Portfolio typewriter', message: text }) })
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'A letter from ' + sender.name + ' (portfolio typewriter)', from_name: sender.name, name: sender.name, email: sender.email, message: text + '\n\n— ' + sender.name + ' <' + sender.email + '>' }) })
             .then(r => r.json()).then(d => finish(!!d.success, d.success ? 'Your letter is on its way to Kirti.' : 'Sorry, the letter could not be sent. Please try again.'))
             .catch(() => finish(false, 'Sorry, the letter could not be sent. Please check your connection and try again.'));
         } else {
-          const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SEND_TO) + '&su=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
+          const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SEND_TO) + '&su=' + encodeURIComponent('A letter from ' + sender.name) + '&body=' + encodeURIComponent(text + '\n\n— ' + sender.name + ' <' + sender.email + '>');
           const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
           finish(true, 'Gmail opened in a new tab with your letter. Press Send there to deliver it.');
         }
       }, reduce ? 0 : 600);
-    });
+    }
 
     /* ---------- typing input ---------- */
     let inView = false;
