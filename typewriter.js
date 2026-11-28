@@ -4,7 +4,7 @@
     const PREVIEW = true;                     // shows the small note under the typewriter after Send
     // Direct delivery: paste your free Web3Forms access key here (web3forms.com, enter kgkirti222@gmail.com, they email you the key).
     // With a key, Send posts the letter straight to your inbox and nothing opens. With no key, it falls back to opening Gmail.
-    const WEB3FORMS_KEY = '';
+    const WEB3FORMS_KEY = '0ab5f36b-1060-42b5-b2ad-a1b598ba6fcf';
     const COLS = 28, MAXLINES = 15, LH = 22, LINE0 = 169, K = 0.445, PX = 220, PY = 330, MX = 160, MY = 230;  // photo crop starts at (220,330); it is drawn at 0.445 scale at (160,230)
 
     const wrap = document.getElementById('tw-wrap'), tw = document.getElementById('tw');
