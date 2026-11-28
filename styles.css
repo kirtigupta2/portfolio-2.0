@@ -303,3 +303,6 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
   .pouch.is-open { left: 20%; top: -6%; width: 60%; }   /* on phones the open sleeve gets more of the scene so the notes stay readable */
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
+
+/* project cards: the picture starts at the exact offset from the Figma frame (28.5 / 18 / 19 / 29 px from the top of the card) */
+@media (min-width: 801px) { .card { padding-top: var(--img-top, 18px); } .projects__grid .card:nth-child(n+3) { padding-top: calc(var(--img-top, 18px) - 1px); } }   /* second row has a 1px top border */
