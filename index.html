@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Short+Stack&family=Special+Elite&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261128l">
-  <link rel="stylesheet" href="typewriter.css?v=20261128l">
+  <link rel="stylesheet" href="styles.css?v=20261128m">
+  <link rel="stylesheet" href="typewriter.css?v=20261128m">
   <script>
     // Apply the saved theme before the page paints (no flash). Default is the dark theme.
     // Theme switching is switched OFF for now (THEME_SWITCH = false): the site always uses the dark theme.
@@ -79,26 +79,24 @@
       </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="c-title">
-    <h2 class="c-title" id="c-title">I hope you had fun looking through my work.</h2>
-    <p class="c-sub">If you want the story behind a design decision? Or a second pair of eyes on something you’re building? Drop me a message.</p>
-    <div class="c-icons">
-      <img src="assets/typewriter/icon-gmail.png" alt="Gmail" width="110" height="74">
-      <img src="assets/typewriter/icon-linkedin.png" alt="LinkedIn" width="126" height="96">
-      <img src="assets/typewriter/icon-behance.png" alt="Behance" width="104" height="70">
-      <img src="assets/typewriter/icon-x.png" alt="X" width="73" height="73">
-      <img src="assets/typewriter/icon-github.png" alt="GitHub" width="70" height="70">
-    </div>
-    <p class="c-or">Or</p>
-    <h3 class="c-letter">Write me a letter. I will reply back</h3>
-
-    <div class="tw-wrap" id="tw-wrap">
-      <div class="tw is-idle" id="tw">
-
-        <div class="hint hint--load">click the typewriter to put the paper in
-          <svg width="120" height="50" style="left:64px; top:128px" viewBox="0 0 120 50" fill="none" stroke="#ececec" stroke-width="2.4" stroke-linecap="round"><path d="M4 8C40 -2 92 10 114 40"/><path d="M98 38l17 4 1-17"/></svg>
+    <section id="contact" class="contact is-idle" aria-labelledby="c-title">
+    <div class="c-boardwrap" id="c-boardwrap">
+      <div class="c-board" id="c-board">
+        <div class="c-left">
+          <h2 class="c-title" id="c-title">I hope you had fun looking through my work.</h2>
+          <p class="c-sub">If you want the story behind a design decision? Or a second pair of eyes on something you’re building? Drop me a message.</p>
         </div>
-        <div class="hint hint--type">now type on your keyboard<br>(it types for you)</div>
+        <div class="c-icons">
+          <img class="ic ic-gmail" src="assets/typewriter/icon-gmail.png" alt="Gmail" width="126" height="96">
+          <img class="ic ic-in" src="assets/typewriter/icon-linkedin.png" alt="LinkedIn" width="110" height="74">
+          <img class="ic ic-be" src="assets/typewriter/icon-behance.png" alt="Behance" width="104" height="70">
+          <img class="ic ic-x" src="assets/typewriter/icon-x.png" alt="X" width="73" height="73">
+          <img class="ic ic-gh" src="assets/typewriter/icon-github.png" alt="GitHub" width="70" height="70">
+        </div>
+
+        <!-- the typewriter stage (drawn at 880 x 790 and scaled as one piece) -->
+        <div class="tw-wrap" id="tw-wrap">
+          <div class="tw is-idle" id="tw">
 
         <!-- stack of paper beside the machine; the top sheet lifts off, goes over the machine and is lowered into it from above -->
         <img class="stack" id="stack" src="assets/typewriter/stack.webp" width="511" height="685" alt="A stack of blank paper">
@@ -134,9 +132,17 @@
           <button class="act" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Write again</button>
           <button class="snd" id="snd" type="button" aria-pressed="true">🔊 sound on</button>
         </div>
-        <div class="sent-note" id="sentnote">sent!<br>thank you for the letter.</div>
+        <div class="sent-note" id="sentnote">sent! thank you for the letter.</div>
         <div class="preview-flag" id="pflag">Delivery is not switched on yet, so this letter was not sent.</div>
-        <div class="sr" id="live" aria-live="polite"></div>
+          <div class="sr" id="live" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="c-note" aria-hidden="true">
+          <img class="c-note__arrow" src="assets/typewriter/arrow.png" width="55" height="69" alt="">
+          <p class="c-note__a">Orr...write me a letter in the classic way :)</p>
+          <p class="c-note__b">now type on your keyboard<br>(it types for you)</p>
+        </div>
       </div>
     </div>
   </section>
@@ -392,8 +398,8 @@
     });
     fitTabs();
   </script>
-  <script src="resume.js?v=20261128l"></script>
-  <script src="about-scene.js?v=20261128l"></script>
-  <script src="typewriter.js?v=20261128l" defer></script>
+  <script src="resume.js?v=20261128m"></script>
+  <script src="about-scene.js?v=20261128m"></script>
+  <script src="typewriter.js?v=20261128m" defer></script>
 </body>
 </html>

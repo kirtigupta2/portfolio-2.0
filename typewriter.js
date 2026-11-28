@@ -15,7 +15,19 @@
 
     /* ---------- scale the 880 x 712 stage to the container ---------- */
     let scale = 1;
-    function fit() { scale = Math.min(1, wrap.clientWidth / 880); tw.style.transform = 'scale(' + scale + ')'; wrap.style.height = (790 * scale) + 'px'; }
+    const sec = document.getElementById('contact'), board = document.getElementById('c-board'), boardWrap = document.getElementById('c-boardwrap');
+    const DESK_S = 0.4732;                // desktop: the whole machine is drawn 265px wide, as in the Figma frame
+    function fit() {
+      const desk = innerWidth >= 900;
+      if (desk) {
+        const bs = Math.min(1, boardWrap.clientWidth / 1280);          // the 1280 x 494 board scales down together on narrower screens
+        board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (494 * bs) + 'px';
+        scale = bs * DESK_S; tw.style.transform = 'scale(' + DESK_S + ')'; tw.style.setProperty('--inv', (1 / DESK_S).toFixed(4)); wrap.style.height = '';
+      } else {
+        board.style.transform = ''; boardWrap.style.height = '';
+        scale = Math.min(1, wrap.clientWidth / 880); tw.style.transform = 'scale(' + scale + ')'; tw.style.setProperty('--inv', 1); wrap.style.height = (790 * scale) + 'px';
+      }
+    }
     fit(); addEventListener('resize', fit);
 
     /* ---------- keyboard: the keys are in the photo; pressing one draws a darkened, nudged copy of it on top ---------- */
@@ -146,7 +158,7 @@
     function shakeSheet() { if (reduce) return; sheet.animate([{ marginLeft: '0px' }, { marginLeft: '-4px' }, { marginLeft: '4px' }, { marginLeft: '0px' }], { duration: 180 }); }
 
     /* ---------- states ---------- */
-    function setState(s) { state = s; tw.classList.toggle('is-idle', s === 'idle'); tw.classList.toggle('is-loading', s === 'loading'); tw.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tw.classList.toggle('is-sent', s === 'sent'); }
+    function setState(s) { state = s; sec.classList.toggle('is-idle', s === 'idle'); sec.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tw.classList.toggle('is-idle', s === 'idle'); tw.classList.toggle('is-loading', s === 'loading'); tw.classList.toggle('is-typing', s === 'ready' || s === 'sent'); tw.classList.toggle('is-sent', s === 'sent'); }
     function say(msg) { live.textContent = msg; }
 
     function loadPaper() {
@@ -184,6 +196,7 @@
       setState('loading'); sfx.feed(); say('Sending your letter.');
       sheet.style.setProperty('--feed', '-700px');       // the sheet is rolled out of the machine
       setTimeout(() => {
+        sheet.classList.add('is-gone');
         env.classList.remove('go'); void env.getBoundingClientRect(); env.classList.add('go'); setTimeout(() => sfx.whoosh(), 1100);
         if (SEND_TO) location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent('A letter from your portfolio') + '&body=' + encodeURIComponent(text);
         setTimeout(() => { setState('sent'); document.getElementById('pflag').style.display = PREVIEW ? '' : 'none'; say('Letter sent.'); }, reduce ? 0 : 1500);
@@ -192,7 +205,7 @@
 
     /* ---------- typing input ---------- */
     let inView = false;
-    new IntersectionObserver(es => { inView = es.some(e => e.isIntersecting); }, { threshold: .3 }).observe(wrap);
+    new IntersectionObserver(es => { inView = es.some(e => e.isIntersecting); }, { threshold: .15 }).observe(sec);
     function editable(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
     addEventListener('keydown', e => {
       if (state !== 'ready' || !inView || document.querySelector('.resume-modal:not([hidden])') || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;

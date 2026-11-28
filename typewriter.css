@@ -1,16 +1,7 @@
 /* Contact section: "Write me a letter" typewriter (typewriter.js). Everything is scoped under #contact so it cannot affect the rest of the page. */
 #contact { --red:#D20328; --type:'Special Elite','Courier New',monospace; --hand:'Short Stack','Segoe Print','Comic Sans MS',cursive; }
 #contact * { box-sizing: border-box; }
-#contact { width: 1280px; max-width: 100%; border: 1px dashed var(--border); margin: 24px 0 48px; padding: 56px 20px 40px; text-align: center; overflow: hidden; }
-#contact .c-title { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; }
-#contact .c-sub { margin: 18px auto 0; max-width: 840px; font-size: 26px; line-height: 34px; font-weight: 400; }
-#contact .c-icons { margin: 52px 0 0; display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
-#contact .c-icons img { display: block; height: 70px; width: auto; transition: transform .2s; }
-#contact .c-icons img:hover { transform: translateY(-3px) rotate(-3deg); }
-#contact .c-or { margin: 56px 0 0; font-size: 28px; line-height: 39px; }
-#contact .c-letter { margin: 26px 0 0; font-size: 28px; line-height: 36px; font-weight: 700; }
 /* ======== typewriter: one 880 x 712 stage, scaled as a whole ======== */
-#contact .tw-wrap { position: relative; width: 880px; max-width: 100%; margin: 28px auto 0; }
 #contact .tw { position: absolute; left: 0; top: 0; width: 880px; height: 790px; transform-origin: 0 0; text-align: left; user-select: none; -webkit-user-select: none; }
 #contact .tw-machine { position: absolute; left: 160px; top: 230px; width: 560px; height: auto; z-index: 2; pointer-events: none; filter: drop-shadow(0 24px 22px rgba(0,0,0,.55)); }
 #contact .tw-hit { position: absolute; left: 160px; top: 230px; width: 560px; height: 551px; z-index: 8; background: none; border: 0; padding: 0; cursor: pointer; outline: none; border-radius: 24px; }
@@ -24,17 +15,17 @@
 #contact .sheet.is-gone { opacity: 0; }
 #contact .tw-win::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: linear-gradient(transparent, rgba(0,0,0,.5)); pointer-events: none; }
 #contact .sheet.no-anim { transition: none; }
-#contact .lines { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 28ch; font: 14px/22px var(--type); color: #26231f; }
+#contact .lines { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 28ch; font: 16px/22px var(--type); color: #26231f; }
 #contact .ln { position: absolute; left: 0; white-space: pre; height: 22px; }
 #contact .ch { display: inline-block; width: 1ch; text-align: center; opacity: .9; text-shadow: 0 0 .6px rgba(0,0,0,.45); }
 #contact .ch.fresh { animation: tw-ink .16s ease-out; }
 @keyframes tw-ink { from { opacity: 0; transform: scale(1.25); } to { opacity: .9; transform: none; } }
 /* stack of paper on the left of the machine; the top sheet (.loose) starts exactly on top of it */
-#contact .stack { position: absolute; left: 2px; top: 546px; width: 158px; height: auto; z-index: 1; cursor: pointer; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); transition: transform .25s; }
+#contact .stack { position: absolute; left: var(--stk-left); top: var(--stk-top); width: var(--stk-w); height: auto; z-index: 1; cursor: pointer; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); transition: transform .25s; }
 #contact .tw.is-idle .stack:hover { transform: translateY(-3px) rotate(-1deg); }
 #contact .loose { position: absolute; left: 282px; top: 165px; width: 316px; height: 410px; z-index: 3; border-radius: 2px; pointer-events: none;
       background: url(assets/typewriter/paper.webp) 0 0 / 100% 100% no-repeat; box-shadow: 0 10px 22px rgba(0,0,0,.55); transform-origin: 0 0;
-      transform: translate(-265px, 392px) scale(.456, .49); clip-path: inset(0); opacity: 0; }
+      transform: var(--f0); clip-path: inset(0); opacity: 0; }
 #contact .loose::before { display: none; }
 #contact .loose::after { display: none; }
 /* starts the colour of the top sheet in the stack, fades to clean paper as it lifts off */
@@ -42,9 +33,9 @@
 
 @keyframes tw-tint { 0% { opacity: .95; } 42% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes tw-fromstack {
-      0%   { transform: translate(-265px, 392px) scale(.456, .49) rotate(0deg); clip-path: inset(0); }
-      30%  { transform: translate(-150px, 110px) scale(.5, .5) rotate(-9deg); clip-path: inset(0); }
-      58%  { transform: translate(60px, -148px) scale(.62, .62) rotate(-3deg); clip-path: inset(0); }
+      0%   { transform: var(--f0) rotate(0deg); clip-path: inset(0); }
+      30%  { transform: translate(-230px, 80px) scale(.55, .55) rotate(-9deg); clip-path: inset(0); }
+      58%  { transform: translate(60px, -112px) scale(.62, .62) rotate(-3deg); clip-path: inset(0); }
       100% { transform: translate(0, 0) scale(1, 1) rotate(0deg); clip-path: inset(0 0 180px 0); }
     }
 #contact .loose.is-hidden { opacity: 0; animation: none; }
@@ -69,17 +60,6 @@
 #contact .snd { margin-top: 6px; background: none; border: 0; color: var(--muted); font: 400 14px/1 Roboto, sans-serif; cursor: pointer; padding: 4px 2px; text-align: left; }
 #contact .snd:hover { color: #fff; }
 /* handwritten hints */
-#contact .hint { position: absolute; z-index: 7; font: 400 20px/27px var(--hand); color: var(--note); pointer-events: none; transition: opacity .4s; }
-#contact .hint--load { left: 4px; top: 300px; width: 150px; }
-#contact .hint--type { left: 4px; top: 300px; width: 150px; opacity: 0; }
-#contact .tw.is-typing:not(.has-text) .hint--type { opacity: 1; }
-#contact .tw:not(.is-idle) .hint--load { opacity: 0; }
-#contact .hint svg { position: absolute; overflow: visible; }
-#contact .hint { z-index: 9; }
-#contact .sent-note { position: absolute; z-index: 9; left: 742px; top: 530px; width: 138px; font: 400 18px/25px var(--hand); color: var(--note); opacity: 0; transition: opacity .4s; pointer-events: none; }
-#contact .tw.is-sent .sent-note { opacity: 1; }
-#contact .preview-flag { position: absolute; z-index: 9; left: 742px; top: 590px; width: 138px; font: 400 12px/16px Roboto, sans-serif; color: var(--muted); opacity: 0; transition: opacity .4s; pointer-events: none; }
-#contact .tw.is-sent .preview-flag { opacity: 1; }
 /* envelope that carries the letter away */
 #contact .env { position: absolute; z-index: 10; left: 330px; top: 90px; width: 220px; height: 150px; opacity: 0; pointer-events: none; transform: scale(.6); }
 #contact .env.go { animation: tw-envgo 1.9s cubic-bezier(.3,.7,.3,1) forwards; }
@@ -91,16 +71,56 @@
   #contact .env.go { animation-duration: .01s; }
   #contact .ch.fresh, #contact .lever.swing { animation: none; }
 }
-/* fit into the page column */
-#contact { width: 100%; max-width: 100%; margin: 0; border: 0; border-top: 1px dashed var(--border); padding: 64px 20px 56px; }
-@media (max-width: 800px) {
-  #contact { padding: 40px 12px 40px; }
-  #contact .c-title { font-size: 22px; line-height: 30px; }
-  #contact .c-sub { font-size: 19px; line-height: 27px; }
-  #contact .c-icons { gap: 14px; margin-top: 32px; }
-  #contact .c-icons img { height: 48px; }
-  #contact .c-or, #contact .c-letter { font-size: 22px; }
-}
+/* ================= layout of the Contact section ================= */
+#contact { --stk-left: 2px; --stk-top: 546px; --stk-w: 158px; --f0: translate(-265px, 392px) scale(.456, .49); position: relative; width: 100%; border: 0; border-top: 1px dashed var(--border); padding: 40px 16px 48px; }
+#contact .c-board { position: static; width: 100%; }
+#contact .c-left { text-align: center; }
+#contact .c-title { margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; }
+#contact .c-sub { margin: 12px auto 0; max-width: 600px; font-size: 19px; line-height: 27px; font-weight: 400; }
+#contact .c-icons { margin: 28px 0 0; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+#contact .c-icons img { display: block; height: 48px; width: auto; transition: transform .2s; }
+#contact .c-icons img:hover { transform: translateY(-3px) rotate(-3deg); }
+#contact .tw-wrap { position: relative; width: 880px; max-width: 100%; margin: 8px auto 0; }
+#contact .c-note { margin: 18px auto 0; text-align: center; }
+#contact .c-note p { margin: 0; font: 400 16px/23px var(--hand); color: var(--note); }
+#contact .c-note__arrow { display: none; }
+#contact .c-note__b { display: none; }
+#contact.is-typing .c-note__a { display: none; }
+#contact.is-typing .c-note__b { display: block; }
 
-#contact .tw-wrap { margin-top: -50px; }
-@media (max-width: 800px) { #contact .tw-wrap { margin-top: -20px; } }
+/* desktop: the layout from the Figma frame (1280 x 494); the whole board scales down together on narrower screens */
+@media (min-width: 900px) {
+  #contact { --stk-left: -178px; --stk-top: 460px; --stk-w: 254px; --f0: translate(-436px, 315px) scale(.699, .756); padding: 0; }
+  #contact .c-boardwrap { position: relative; width: 100%; max-width: 1280px; }
+  #contact .c-board { position: absolute; left: 0; top: 0; width: 1280px; height: 494px; transform-origin: 0 0; }
+  #contact .c-left { position: absolute; left: 20px; top: 93px; width: 600px; text-align: left; }
+  #contact .c-title { font-size: 24px; line-height: 34px; }
+  #contact .c-sub { margin: 7px 0 0; max-width: 599px; font-size: 24px; line-height: 30px; }
+  #contact .c-icons { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
+  #contact .c-icons img { position: absolute; height: auto; pointer-events: auto; }
+  #contact .ic-gmail { left: 0; top: 270px; width: 107px; }
+  #contact .ic-in { left: 132px; top: 279px; width: 93px; }
+  #contact .ic-be { left: 250px; top: 283px; width: 88px; }
+  #contact .ic-x { left: 364px; top: 283px; width: 62px; }
+  #contact .ic-gh { left: 451px; top: 283px; width: 59px; }
+  #contact .tw { width: 724px; }
+  #contact .tw-wrap { position: absolute; left: 892px; top: -11px; width: 0; height: 0; margin: 0; max-width: none; }
+  #contact .c-note { position: absolute; left: 629px; top: 390px; width: 267px; margin: 0; }
+  #contact .c-note p { font-size: 15px; line-height: 23px; }
+  #contact .c-note__arrow { display: block; position: absolute; left: 126px; top: -76px; width: 55px; height: auto; }
+  /* send / write again / sound sit under the machine at normal size (the stage is scaled, so they are scaled back up) */
+  #contact .tw-actions { left: 69px; top: 905px; width: max-content; flex-direction: row; align-items: center; gap: 24px; transform: scale(var(--inv, 2.11)) !important; transform-origin: 0 0; }
+  #contact .act { font-size: 15px; padding: 3px 2px; }
+  #contact .act svg { width: 18px; height: 18px; }
+  #contact .snd { margin: 0; font-size: 13px; }
+  #contact .sent-note { left: 69px; top: 957px; width: 330px; white-space: nowrap; transform: scale(var(--inv, 2.11)); transform-origin: 0 0; font-size: 15px; line-height: 21px; }
+  #contact .preview-flag { left: 69px; top: 996px; width: 330px; transform: scale(var(--inv, 2.11)); transform-origin: 0 0; font-size: 12px; }
+}
+/* phones: the old stacked layout, actions on the right of the stage */
+@media (max-width: 899px) {
+  #contact .sent-note { position: absolute; z-index: 9; left: 742px; top: 530px; width: 138px; font: 400 18px/25px var(--hand); color: var(--note); }
+  #contact .preview-flag { position: absolute; z-index: 9; left: 742px; top: 590px; width: 138px; font: 400 12px/16px Roboto, sans-serif; color: var(--muted); }
+}
+#contact .sent-note, #contact .preview-flag { opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 9; position: absolute; font-family: var(--hand); color: var(--note); }
+#contact .preview-flag { font-family: Roboto, sans-serif; color: var(--muted); }
+#contact .tw.is-sent .sent-note, #contact .tw.is-sent .preview-flag { opacity: 1; }
