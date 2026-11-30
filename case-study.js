@@ -35,3 +35,17 @@
   spy();
   if (location.hash && document.querySelector(location.hash)) setTimeout(() => document.querySelector(location.hash).scrollIntoView(), 50);
 })();
+
+// Nav: the pen circles "Work" when a case study opens (same hand-drawn circle as on the home page)
+(function () {
+  const links = document.querySelector('.nav__links'), item = links && links.querySelector('.nav__item--active'); if (!item) return;
+  const circle = document.createElement('span'); circle.className = 'nav__circle'; circle.setAttribute('aria-hidden', 'true'); links.insertBefore(circle, links.firstChild);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place() {
+    const lr = links.getBoundingClientRect(), r = item.getBoundingClientRect();
+    Object.assign(circle.style, { left: (r.left - lr.left - 17) + 'px', top: (r.top - lr.top - 12) + 'px', width: (r.width + 34) + 'px', height: (r.height + 26) + 'px', opacity: 1 });
+  }
+  place(); addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  if (!reduce && circle.animate) circle.animate([{ '--p': '0deg' }, { '--p': '372deg' }], { duration: 650, delay: 150, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+})();
