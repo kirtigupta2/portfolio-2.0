@@ -312,3 +312,18 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 
 /* project cards: the picture starts at the exact offset from the Figma frame (28.5 / 18 / 19 / 29 px from the top of the card) */
 @media (min-width: 801px) { .card { padding-top: var(--img-top, 18px); padding-bottom: 19px; } .projects__grid .card:nth-child(even) { border-right: 0; } }
+
+/* ===== About my process on screens smaller than a laptop: scroll-driven zoom over the notebook (about-scene.js) ===== */
+@media (max-width: 1179px) {
+  #about.is-cinema { scroll-snap-align: none; }
+  #about.is-cinema .about-board { position: sticky; top: 74px; display: block; height: calc(100vh - 74px); height: calc(100svh - 74px); overflow: hidden; }
+  #about.is-cinema .about-board__card { display: block; height: 100%; padding: 0; }
+  #about.is-cinema .about-scene { position: absolute; left: 0; top: 0; width: 1166px; height: 700px; max-width: none; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; }
+  #about.is-cinema .pouch, #about.is-cinema .pouch:hover { cursor: default; }
+  #about.is-cinema .pouch:hover:not(.is-open) { transform: none; }
+  #about.is-cinema .pouch.is-open { left: 27.6%; top: 7%; width: 44.8%; }
+  .about-dots { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 8; pointer-events: none; }
+  .about-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s; }
+  .about-dots span.is-on { background: #fff; transform: scale(1.5); }
+  .about-hint { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font: 400 16px/22px 'Short Stack', cursive; color: #fff; text-shadow: 0 1px 6px #000; z-index: 8; pointer-events: none; transition: opacity .3s; }
+}
