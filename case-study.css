@@ -32,10 +32,12 @@
 .cs-links a:hover { border-color: var(--nav-hover); }
 
 /* Sections: the case-study images, each group is one index entry */
-.cs-group { scroll-margin-top: 98px; display: grid; gap: 20px; padding-top: 28px; margin-top: 28px; border-top: 1px dashed var(--border); }
-#overview { margin-top: 0; }
-.cs-group::before { content: attr(data-title); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.cs-group img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--tag-bg); }
+/* the case study is one continuous piece: the images sit edge to edge, with no gaps or labels between them (the index just jumps to each group) */
+.cs-group { scroll-margin-top: 98px; display: block; margin-top: 0; }
+.cs-summary + .cs-group { margin-top: 32px; }
+.cs-group img { display: block; width: 100%; height: auto; border-radius: 0; border: 0; background: var(--tag-bg); }
+.cs-summary + .cs-group img:first-child { border-radius: 12px 12px 0 0; }
+.cs-group:last-of-type img:last-child { border-radius: 0 0 12px 12px; }
 .cs-back { margin: 56px 0 0; font-size: 17px; }
 .cs-back a { color: var(--nav); }
 .cs-back a:hover { color: var(--nav-hover); }
@@ -53,5 +55,6 @@
 @media (max-width: 560px) {
   .cs-meta { grid-template-columns: 1fr; gap: 18px; }
   .cs-summary { padding: 22px 18px; }
-  .cs-group img { border-radius: 8px; }
+  .cs-summary + .cs-group img:first-child { border-radius: 8px 8px 0 0; }
+  .cs-group:last-of-type img:last-child { border-radius: 0 0 8px 8px; }
 }
