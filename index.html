@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261201u">
+  <link rel="stylesheet" href="styles.css?v=20261201z">
   <link rel="stylesheet" href="typewriter.css?v=20261201a">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
@@ -77,11 +77,32 @@
         <div class="about-board__card">
           <div class="about-scene" id="about-scene">
             <img class="about-scene__book" src="assets/about/notebook.webp" width="1981" height="1307" alt="Open notebook page titled How I work things out: I break the problem down by asking what is happening in the domain and where the flow is breaking down, I sketch a few ways through, and I bring ideas to life in Figma, work through every interaction and use AI to turn designs into working prototypes that I test with users, learn from and improve. The right page has photos of me presenting and the note: this is my carefully crafted process, presented time and again, classic yet remarkably effective.">
+            <!-- Photos and stickers on the notebook: each sits exactly on top of its copy in the notebook picture and zooms a little when you point at it -->
+            <svg class="nb-layer" viewBox="0 0 1166 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g transform="matrix(0.10220 -0.01516 0.01512 0.10189 239.819 140.996)"><image class="nb-piece" href="assets/about/pieces/photo-senior.webp" width="1536" height="1024"/></g>
+      <g transform="matrix(0.10255 0.01595 -0.01605 0.10247 295.918 203.802)"><image class="nb-piece" href="assets/about/pieces/photo-cookalong.webp" width="1396" height="1127"/></g>
+      <g transform="matrix(0.27858 0.02537 -0.02497 0.28018 389.513 407.051)"><image class="nb-piece" href="assets/about/pieces/photo-sketch-1.webp" width="395" height="333"/></g>
+      <g transform="matrix(0.34533 -0.09756 0.09716 0.34327 479.136 436.306)"><image class="nb-piece" href="assets/about/pieces/photo-notes.webp" width="302" height="290"/></g>
+      <g transform="matrix(0.32557 0.07450 -0.07475 0.32579 409.108 486.918)"><image class="nb-piece" href="assets/about/pieces/photo-sketch-2.webp" width="306" height="306"/></g>
+      <g transform="matrix(0.06399 -0.00743 0.00794 0.06431 494.907 510.264)"><image class="nb-piece" href="assets/about/pieces/photo-mask.webp" width="1087" height="1447"/></g>
+      <g transform="matrix(0.08849 -0.01270 0.01273 0.08809 641.448 440.518)"><image class="nb-piece" href="assets/about/pieces/photo-final.webp" width="1283" height="1226"/></g>
+      <g transform="matrix(0.09134 0.00933 -0.00915 0.09213 734.219 485.653)"><image class="nb-piece" href="assets/about/pieces/photo-whiteboard.webp" width="1426" height="1103"/></g>
+      <g transform="matrix(0.20657 0.02229 -0.02229 0.20657 759.176 438.031)"><image class="nb-piece" href="assets/about/pieces/sticker-standgirl.webp" width="209" height="404"/></g>
+      <g transform="matrix(0.10852 -0.01834 0.01773 0.10600 641.928 419.781)"><image class="nb-piece" href="assets/about/pieces/sticker-dog.webp" width="475" height="240"/></g>
+      <g transform="matrix(0.23913 -0.05984 0.05991 0.23894 212.440 104.819)"><image class="nb-piece" href="assets/about/pieces/sticker-girl.webp" width="275" height="251"/></g>
+      <g transform="matrix(0.32059 -0.05356 0.05356 0.32059 435.663 257.220)"><image class="nb-piece" href="assets/about/pieces/sticker-problem.webp" width="389" height="219"/></g>
+      <g transform="matrix(0.28330 0.06108 -0.06108 0.28330 506.253 302.922)"><image class="nb-piece" href="assets/about/pieces/sticker-market.webp" width="372" height="215"/></g>
+      <g transform="matrix(0.31378 0.04558 -0.04558 0.31378 654.104 119.489)"><image class="nb-piece" href="assets/about/pieces/photo-figma-1.webp" width="599" height="305"/></g>
+      <g transform="matrix(0.35322 -0.08335 0.08335 0.35322 797.920 187.221)"><image class="nb-piece" href="assets/about/pieces/photo-figma-2.webp" width="504" height="258"/></g>
+      <g transform="matrix(0.13851 -0.06972 0.07003 0.13895 855.868 130.754)"><image class="nb-piece" href="assets/about/pieces/logo-figma.webp" width="262" height="257"/></g>
+      <g transform="matrix(0.10966 -0.00017 0.00005 0.10913 990.772 163.087)"><image class="nb-piece" href="assets/about/pieces/logo-chatgpt.webp" width="267" height="245"/></g>
+      <g transform="matrix(0.13930 -0.01613 0.01671 0.13909 699.882 237.246)"><image class="nb-piece" href="assets/about/pieces/sticker-asterisk.webp" width="189" height="172"/></g>
+            </svg>
             <img class="about-scene__pencil" src="assets/about/pencil.webp" width="324" height="124" alt="">
             <!-- Plastic sleeve: hover lifts it over the notebook, click lets the three notes slide out; click anywhere else and they go back in -->
             <div class="pouch" id="pouch" role="button" tabindex="0" aria-expanded="false" aria-controls="pouch-notes" aria-label="3 things I strongly believe in. Open the sleeve to read them.">
-              <img class="pouch__sheet" src="assets/about/pouch.webp" width="1100" height="1173" alt="">
-              <img class="pouch__sheet pouch__sheet--blank" src="assets/about/pouch-blank.webp" width="1100" height="1173" alt="">
+              <img class="pouch__sheet" src="assets/about/pouch.webp?v=2" width="743" height="830" alt="">
+              <img class="pouch__sheet pouch__sheet--blank" src="assets/about/pouch-blank.webp?v=2" width="743" height="830" alt="">
               <div class="pouch__notes" id="pouch-notes">
                 <img class="pouch__note" src="assets/about/note-1.webp" width="1300" height="423" alt="Pursue the right flow relentlessly.">
                 <img class="pouch__note" src="assets/about/note-2.webp" width="1300" height="463" alt="Solve the right problem.">

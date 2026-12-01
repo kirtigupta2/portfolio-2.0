@@ -175,16 +175,16 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 @media (min-width: 1180px) { .about-scene { transform: translate(-3.52%, .29%); } }   /* the notebook is centred in the page column, as in the Figma frame (the sleeve sticks out to the left) */
 .about-scene__book { position: absolute; left: 13.7%; top: 3.1%; width: 79.8%; height: auto; display: block; z-index: 2; }
 .about-scene__pencil { position: absolute; left: 71.1%; top: 1.7%; width: 27.7%; height: auto; z-index: 3; pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }   /* lies across the top-right corner of the notebook, as in the design */
-.pouch { position: absolute; left: 1.64%; top: 39.4%; width: 31.3%; z-index: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+.pouch { position: absolute; left: -1.1%; top: 30.5%; width: 39.66%; z-index: 1; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
   transition: left .6s cubic-bezier(.2,.8,.2,1), top .6s cubic-bezier(.2,.8,.2,1), width .6s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1), filter .35s; }
 .pouch__sheet { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
 /* when the sleeve is open it shows the empty one (no printed title), the notes lie on it */
 .pouch__sheet--blank { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .45s ease; }
 .pouch.is-open .pouch__sheet--blank { opacity: 1; }
-.pouch:hover, .pouch:focus-visible { z-index: 5; transform: translate(5%, -4%); }                 /* hover: it slides out over the notebook */
+.pouch:hover, .pouch:focus-visible { z-index: 5; transform: translate(3.95%, -3%); }                 /* hover: it slides out over the notebook */
 .pouch:focus-visible .pouch__sheet { outline: 2px solid #fff; outline-offset: 4px; }
-.pouch.is-open { left: 27.6%; top: 7%; width: 44.8%; z-index: 6; cursor: pointer; transform: none; }  /* click: it comes to the middle, the notes spread out on it */
-.pouch__notes { position: absolute; inset: 0; pointer-events: none; }
+.pouch.is-open { left: 23.68%; top: -5.76%; width: 56.77%; z-index: 6; cursor: pointer; transform: none; }  /* click: it comes to the middle, the notes spread out on it */
+.pouch__notes { position: absolute; inset: 12.5% 14.7% 13.1% 7.4%; pointer-events: none; }   /* the notes lie on the sleeve itself, not on the transparent margin of the picture */
 .pouch__note { position: absolute; width: var(--w, 78%); left: var(--x, 12%); top: var(--y, 40%); height: auto; z-index: 2; opacity: 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,.4));
   transform: translateY(18%) rotate(var(--r0, -20deg)) scale(.55); transform-origin: 50% 50%; -webkit-user-drag: none;
   transition: transform .5s cubic-bezier(.2,.9,.25,1.1) var(--d, 0s), opacity .3s ease var(--d, 0s), left .5s ease var(--d, 0s), top .5s ease var(--d, 0s); }
@@ -329,7 +329,7 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 @media (max-width: 1180px) {
   .projects__grid .card { scroll-snap-align: start; scroll-margin-top: 90px; }   /* one project per screen on tablets and phones */
   #about { min-height: 0; }
-  .pouch.is-open { left: 20%; top: -6%; width: 60%; }   /* on phones the open sleeve gets more of the scene so the notes stay readable */
+  .pouch.is-open { left: 14.76%; top: -23.1%; width: 76%; }   /* on phones the open sleeve gets more of the scene so the notes stay readable */
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
 
@@ -344,7 +344,7 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
   #about.is-cinema .about-scene { position: absolute; left: 0; top: 0; width: 1166px; height: 700px; max-width: none; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; }
   #about.is-cinema .pouch, #about.is-cinema .pouch:hover { cursor: default; }
   #about.is-cinema .pouch:hover:not(.is-open) { transform: none; }
-  #about.is-cinema .pouch.is-open { left: 27.6%; top: 7%; width: 44.8%; }
+  #about.is-cinema .pouch.is-open { left: 23.68%; top: -5.76%; width: 56.77%; }
   .about-dots { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 8; pointer-events: none; }
   .about-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s; }
   .about-dots span.is-on { background: #fff; transform: scale(1.5); }
@@ -396,3 +396,12 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .stack .sf:not(.is-front) .card__tab-inner span { opacity: 0 !important; }
 .stack .sf.is-front .card__tab-inner { transform: translateY(-10px); }
 .stack .sf.is-front .card__tab-inner span { opacity: 1; transition: opacity .2s ease .1s; }
+
+/* About my process: photos and stickers on the notebook zoom a little when pointed at (the svg sits over the notebook picture, under the pencil and the sleeve) */
+.nb-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.nb-piece { pointer-events: all; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .14s ease, transform .28s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 3px 5px rgba(0,0,0,.25)); }
+.nb-piece:hover { opacity: 1; transform: scale(1.07); }
+/* only on laptops and wider screens with a mouse: hidden on phones, tablets and narrow windows */
+.nb-layer { display: none; }
+@media (min-width: 1180px) and (hover: hover) and (pointer: fine) { .nb-layer { display: block; } }
+@media (prefers-reduced-motion: reduce) { .nb-piece { transition: opacity .14s ease; } .nb-piece:hover { transform: none; } }
