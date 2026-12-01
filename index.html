@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261201z">
+  <link rel="stylesheet" href="styles.css?v=20261202c">
   <link rel="stylesheet" href="typewriter.css?v=20261201a">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
@@ -520,9 +520,17 @@
       function measure() {
         stick = parseFloat(getComputedStyle(pin).top) || 74;                   // where the stage pins (right under the nav)
         const P = pin.getBoundingClientRect().height, PEEK = 96;               // PEEK = how much of the next folder shows at the bottom edge of the screen
-        const topPad = Math.min(120, Math.max(80, (P - PEEK - H) / 2));         // the front folder sits in the free space above the peek
+        const topPad = 89;                                                      // the folder tab sits 80px under the line below the "Featured Projects" heading
         scene.style.paddingTop = topPad + 'px';
         peekY = P - PEEK - topPad;
+        // the bottom of the last folder ends up 100px above the top of the words "About my process" (as you see them on screen):
+        // the picture has ~5px of margin under the folder and the heading text starts ~5px under its box, so the boxes are 90px apart
+        const aboutHead = document.querySelector('#about .projects__header h2');
+        if (aboutHead) {
+          root.style.marginBottom = '0px';
+          const extra = aboutHead.getBoundingClientRect().top - root.getBoundingClientRect().bottom;   // space that already sits between the end of the stage and the heading
+          root.style.marginBottom = (90 - (P - topPad - H) - extra).toFixed(1) + 'px';
+        }
         snaps.forEach((a, i) => { a.style.top = (i * per) + 'px'; a.style.scrollMarginTop = stick + 'px'; });
         H = fold.getBoundingClientRect().height; per = Math.max(300, innerHeight * 0.8);
         hid = P - topPad + 40;                                                  // far enough down to be out of sight below the screen
