@@ -3,6 +3,8 @@
 @font-face { font-family: 'Roboto'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/roboto-latin-500-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Roboto'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/roboto-latin-600-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/roboto-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-latin-500-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Short Stack'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/short-stack-latin-400-normal.woff2) format('woff2'); }
 
 :root {
@@ -349,3 +351,48 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
   .about-hint { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font: 400 16px/22px 'Short Stack', cursive; color: #fff; text-shadow: 0 1px 6px #000; z-index: 8; pointer-events: none; transition: opacity .3s; }
 }
 #contact { scroll-margin-top: 74px; }
+
+
+/* ===== Featured projects: the folders stack as you scroll (screens wider than 800px, motion allowed; index.html buildStack) ===== */
+.stack { display: none; }
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .projects__grid { display: none; }
+  .stack { display: block; --pin-h: 540px; --per: 80vh; --dwell: 30vh;
+    height: calc(var(--pin-h) + (var(--n, 4) - 1) * var(--per) + var(--dwell)); }
+}
+.stack__pin { position: sticky; top: max(74px, calc((100vh + 74px - var(--pin-h)) / 2)); height: var(--pin-h); overflow: hidden; }   /* the stage sits centred in the space under the nav while it is pinned; it clips the folder that peeks in from below */
+.stack__scene { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 80px 20px 0; }   /* 80px above the folder leaves room for the older folders' tabs as they step up */
+.stack__folders { position: relative; flex: 0 1 514px; min-width: 0; aspect-ratio: 566 / 379; }
+.stack__texts { position: relative; flex: 0 1 432px; min-width: 0; align-self: stretch; }
+.stack .sf { position: absolute; left: 0; top: 0; width: 100%; padding: 0; margin: 0; gap: 0; border: 0; will-change: transform; }
+.stack .sf .card__media { width: 100%; align-self: auto; }
+.stack .sf .card__image { height: auto !important; }
+.stack__text { position: absolute; inset: 0; padding-bottom: 4px; display: flex; flex-direction: column; justify-content: center; font-family: Inter, system-ui, sans-serif; will-change: transform, opacity; }
+.stack__text .card__titles { gap: 4px; }
+.stack__text .card__name { font-family: Roboto, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 24px; }
+.stack__text .card__live { display: none; }
+.stack__text .card__tagline { font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; line-height: 20px; }
+.stack__text .card__desc { font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; margin-top: 14px; }
+.stack__text .card__footer { margin-top: 12px; }
+.stack__text .card__tags li { font-family: Inter, system-ui, sans-serif; }
+.stack { position: relative; }
+.stack__snap { position: absolute; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; scroll-snap-align: start; }   /* one resting point per project (positioned by buildStack) */
+.stack__text .card__tags { flex-wrap: wrap; }
+.stack__text .card__tags li { white-space: nowrap; }
+/* project B (Vitta): one pixel more space between the lines of its description */
+.stack__text:nth-child(2) .card__desc { line-height: 17px; }
+.card.is-hover .card__tab-inner { transform: translateY(-10px); }
+.card.is-hover .card__tab-inner span { opacity: 1; transition: opacity .2s ease .1s; }
+
+/* Wooden stick that follows the cursor over Svaroots (index.html attachStick) */
+.stick { position: fixed; left: 0; top: 0; width: 200px; z-index: 20; pointer-events: none; }
+.stick img { display: block; width: 100%; height: auto; opacity: 0; transform: scale(.6); transform-origin: 0 0;
+  transition: opacity .15s ease, transform .22s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+.stick.is-on img { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .stick img { transition: none; } }
+
+/* Stacked layout: the tab with the project number follows the front project as you scroll (not the cursor) */
+.stack .sf:not(.is-front) .card__tab-inner { transform: none !important; }
+.stack .sf:not(.is-front) .card__tab-inner span { opacity: 0 !important; }
+.stack .sf.is-front .card__tab-inner { transform: translateY(-10px); }
+.stack .sf.is-front .card__tab-inner span { opacity: 1; transition: opacity .2s ease .1s; }
