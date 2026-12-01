@@ -58,7 +58,7 @@
   const back = document.createElement('a'); back.className = 'cs-backicon'; back.href = 'index.html#work'; back.setAttribute('aria-label', 'Back to all work');
   back.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   cs.insertBefore(back, cs.firstChild);
-  // 2) back to top: appears once you are past the middle of the case study
+  // 2) back to top: appears once the first two sections are done
   const up = document.createElement('button'); up.className = 'cs-top'; up.type = 'button'; up.setAttribute('aria-label', 'Back to top'); up.hidden = true;
   up.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 12l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.appendChild(up);
@@ -66,8 +66,8 @@
   let tick = false;
   function check() {
     tick = false;
-    const top = main.getBoundingClientRect().top + scrollY, span = Math.max(1, main.offsetHeight - innerHeight);
-    up.hidden = (scrollY - top) / span < .5;
+    const groups = main.querySelectorAll('.cs-group'), third = groups[2] || groups[groups.length - 1];
+    up.hidden = !(third && third.getBoundingClientRect().top <= 110);   // shows once the first two sections are done
   }
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true }); addEventListener('resize', check); check();
   // 3) explore the other two projects (the same folders as on the home page)
