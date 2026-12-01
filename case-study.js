@@ -89,11 +89,13 @@
     tab.innerHTML = '<div class="card__tab-inner"><img src="' + t.src + '" alt=""><span></span></div>';
     const span = tab.querySelector('span'); span.textContent = t.text; span.style.color = t.color;
     if (t.clip) { Object.assign(tab.style, { left: '345px', top: t.top + 'px', width: '205px', height: (14 + t.h) + 'px', clipPath: t.clip }); Object.assign(tab.firstChild.style, { width: '205px', height: t.h + 'px' }); }
-    card.querySelector('.card__media').appendChild(tab);
+    const media = card.querySelector('.card__media'); media.appendChild(tab);
+    // the Breezy folder is taller than the others, so it is squashed a touch (and its tab text kept upright) to match their size
+    if (p.name === 'Breezy') { media.dataset.k = '0.9115'; media.style.transformOrigin = 'top center'; media.style.transform = 'scaleY(0.9115)'; span.style.transform = 'scaleY(1.097)'; }
     grid.appendChild(card);
   });
   const backLink = main.querySelector('.cs-back'); main.insertBefore(sec, backLink);
-  const fitTabs = () => sec.querySelectorAll('.card__media').forEach(m => m.style.setProperty('--z', Math.min(1, m.clientWidth / 566)));
+  const fitTabs = () => sec.querySelectorAll('.card__media').forEach(m => { m.style.setProperty('--z', Math.min(1, m.clientWidth / 566)); if (m.dataset.k) m.style.marginBottom = (-m.offsetHeight * (1 - m.dataset.k)) + 'px'; });
   if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(grid); else addEventListener('resize', fitTabs);
   fitTabs();
 })();
