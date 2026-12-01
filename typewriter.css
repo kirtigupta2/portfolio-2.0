@@ -1,3 +1,6 @@
+/* Self-hosted font (was loaded from Google Fonts). */
+@font-face { font-family: 'Special Elite'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/special-elite-latin-400-normal.woff2) format('woff2'); }
+
 /* Contact section: "Write me a letter" typewriter (typewriter.js). Everything is scoped under #contact so it cannot affect the rest of the page. */
 #contact { --red:#D20328; --type:'Special Elite','Courier New',monospace; --hand:'Short Stack','Segoe Print','Comic Sans MS',cursive; }
 #contact * { box-sizing: border-box; }

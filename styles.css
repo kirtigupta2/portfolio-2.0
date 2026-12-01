@@ -1,3 +1,10 @@
+/* Self-hosted fonts (were loaded from Google Fonts). Latin subset only. */
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/roboto-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/roboto-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/roboto-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/roboto-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Short Stack'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/short-stack-latin-400-normal.woff2) format('woff2'); }
+
 :root {
   --col: 1280px;
   /* Dark theme (Figma "Home - Dark background") */
