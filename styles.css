@@ -357,10 +357,10 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .stack { display: none; }
 @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
   .projects__grid { display: none; }
-  .stack { display: block; --pin-h: 540px; --per: 80vh; --dwell: 30vh;
+  .stack { display: block; --pin-h: max(560px, calc(100vh - 74px)); --per: 80vh; --dwell: 30vh;
     height: calc(var(--pin-h) + (var(--n, 4) - 1) * var(--per) + var(--dwell)); }
 }
-.stack__pin { position: sticky; top: max(74px, calc((100vh + 74px - var(--pin-h)) / 2)); height: var(--pin-h); overflow: hidden; }   /* the stage sits centred in the space under the nav while it is pinned; it clips the folder that peeks in from below */
+.stack__pin { position: sticky; top: 74px; height: var(--pin-h); overflow: hidden; }   /* the stage fills the screen under the nav, so the next folder rises from the bottom edge of the screen */   /* the stage sits centred in the space under the nav while it is pinned; it clips the folder that peeks in from below */
 .stack__scene { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 80px 20px 0; }   /* 80px above the folder leaves room for the older folders' tabs as they step up */
 .stack__folders { position: relative; flex: 0 1 514px; min-width: 0; aspect-ratio: 566 / 379; }
 .stack__texts { position: relative; flex: 0 1 432px; min-width: 0; align-self: stretch; }

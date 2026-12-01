@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261201s">
+  <link rel="stylesheet" href="styles.css?v=20261201u">
   <link rel="stylesheet" href="typewriter.css?v=20261201a">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
@@ -374,7 +374,7 @@
     const TAGS = ['Data Visualization', 'Dashboard Design', 'E- commerce'];
     // top = space above the folder image. Svaroots/Vitta and Breezy/PromptKit are set so the drawn folders line up (top and bottom edges) in each row.
     const PROJECTS = [
-      { name: 'Svaroots',  stick: true, top: 17, image: 'assets/project-svaroots-clean.webp?v=20261130i',  height: 379, status: 'Live', tab: { src: 'assets/svaroots-tab.webp', text: 'Project 1', color: '#fff7f2' },  // tab: red card that rises on hover
+      { name: 'Svaroots',  top: 17, image: 'assets/project-svaroots-clean.webp?v=20261130i',  height: 379, status: 'Live', tab: { src: 'assets/svaroots-tab.webp', text: 'Project 1', color: '#fff7f2' },  // tab: red card that rises on hover
         href: 'svaroots.html', internal: true },   // opens the on-site case study (Behance version is linked from that page)
       { name: 'Vitta – An AI banking assistant', top: 18, tagline: 'Helping customers beyond a normal banking assistant',
         desc: 'From 12 fields to retype to 6 pre-filled fields to review. Vitta shows customers how a credit card’s benefits fit their spending & saves their progress, so they can return to your application right where you left off.',
@@ -396,11 +396,11 @@
     // Keep the hover tabs aligned when the card images shrink (cards narrower than 566px)
     function fitTabs() { document.querySelectorAll('.card__media').forEach(m => { m.style.setProperty('--z', Math.min(1, m.clientWidth / 566)); if (m.dataset.k) m.style.marginBottom = (-m.offsetHeight * (1 - m.dataset.k)) + 'px'; }); }
     if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(grid); else addEventListener('resize', fitTabs);
-    // ---- A small wooden stick follows the cursor while it is over a project (only Svaroots for now) ----
+    // ---- A small wooden stick follows the cursor while it is over a project ----
     // One shared element; attachStick(elements, projectIndex) turns it on over those elements. Skipped on touch screens.
-    // In the stacked layout it is only shown while that project is the front one (a still cursor over a folder that has scrolled behind others must not keep it on).
+    // In the stacked layout it only shows over the front project (a still cursor over a folder that has scrolled behind others must not keep it on).
     const stickMQ = matchMedia('(hover: hover) and (pointer: fine)'), stickCalm = matchMedia('(prefers-reduced-motion: reduce)');
-    const wand = { el: null, x: 0, y: 0, tx: 0, ty: 0, on: false, raf: 0, off: 0, inside: false, hold: false, idx: -1 };
+    const wand = { el: null, x: 0, y: 0, tx: 0, ty: 0, on: false, raf: 0, off: 0, inside: -1, front: -1 };   // inside = project under the pointer, front = project at the front of the stack (-1 = no stack)
     function stickFrame() {
       const k = stickCalm.matches ? 1 : 0.2;                // glides after the cursor (instant for reduced motion)
       wand.x += (wand.tx - wand.x) * k; wand.y += (wand.ty - wand.y) * k;
@@ -409,24 +409,23 @@
     }
     function stickAim(e) { wand.tx = e.clientX + 16; wand.ty = e.clientY + 14; }   // sits just below and right of the pointer
     function stickSync() {
-      const want = wand.inside && !wand.hold;
+      const want = wand.inside >= 0 && (wand.front < 0 || wand.inside === wand.front);
       if (want && !wand.on) { wand.x = wand.tx; wand.y = wand.ty; wand.on = true; wand.el.classList.add('is-on'); if (!wand.raf) wand.raf = requestAnimationFrame(stickFrame); }
       else if (!want && wand.on) { wand.on = false; wand.el.classList.remove('is-on'); }
     }
     function attachStick(els, idx) {
       if (!stickMQ.matches) return;
-      wand.idx = idx;
       if (!wand.el) {
         wand.el = document.createElement('div'); wand.el.className = 'stick'; wand.el.setAttribute('aria-hidden', 'true');
         wand.el.innerHTML = '<img src="assets/stick-label.webp" alt="" width="200" height="44">'; document.body.append(wand.el);
-        document.addEventListener('stack:front', e => { wand.hold = e.detail !== wand.idx; stickSync(); });
+        document.addEventListener('stack:front', e => { wand.front = e.detail; stickSync(); });
       }
       els.forEach(el => {
-        el.addEventListener('pointerenter', e => { clearTimeout(wand.off); stickAim(e); wand.inside = true; stickSync(); });
+        el.addEventListener('pointerenter', e => { clearTimeout(wand.off); stickAim(e); wand.inside = idx; stickSync(); });
         el.addEventListener('pointermove', stickAim);
-        el.addEventListener('pointerleave', () => {          // a short delay so moving from the folder onto its text does not blink
+        el.addEventListener('pointerleave', () => {          // a short delay so moving from the folder onto its text (or onto the next card) does not blink
           clearTimeout(wand.off);
-          wand.off = setTimeout(() => { wand.inside = false; stickSync(); }, 60);
+          wand.off = setTimeout(() => { if (wand.inside === idx) { wand.inside = -1; stickSync(); } }, 60);
         });
       });
     }
@@ -487,7 +486,7 @@
           text.addEventListener('pointerleave', () => card.classList.remove('is-hover'));
         }
         card.classList.add('sf'); fold.append(card); texts.append(text);
-        if (p.stick) attachStick([card, text], PROJECTS.indexOf(p));
+        attachStick([card, text], PROJECTS.indexOf(p));
         return { card, text };
       });
       const STEP = 22;                                      // px each older folder steps up when a new one lands on it
@@ -495,12 +494,17 @@
       const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
       const pin = root.querySelector('.stack__pin');
       const snaps = PROJECTS.map(() => { const a = document.createElement('span'); a.className = 'stack__snap'; a.setAttribute('aria-hidden', 'true'); root.append(a); return a; });
-      let H = 0, per = 1, hid = 0, stick = 74, queued = false, front = -1;
+      const scene = root.querySelector('.stack__scene');
+      let H = 0, per = 1, hid = 0, peekY = 0, stick = 74, queued = false, front = -1;
       function measure() {
-        stick = parseFloat(getComputedStyle(pin).top) || 74;                   // where the stage pins (centred under the nav)
+        stick = parseFloat(getComputedStyle(pin).top) || 74;                   // where the stage pins (right under the nav)
+        const P = pin.getBoundingClientRect().height, PEEK = 96;               // PEEK = how much of the next folder shows at the bottom edge of the screen
+        const topPad = Math.min(120, Math.max(80, (P - PEEK - H) / 2));         // the front folder sits in the free space above the peek
+        scene.style.paddingTop = topPad + 'px';
+        peekY = P - PEEK - topPad;
         snaps.forEach((a, i) => { a.style.top = (i * per) + 'px'; a.style.scrollMarginTop = stick + 'px'; });
         H = fold.getBoundingClientRect().height; per = Math.max(300, innerHeight * 0.8);
-        hid = pin.getBoundingClientRect().height - (fold.getBoundingClientRect().top - pin.getBoundingClientRect().top) + 40;   // far enough down to be out of sight below the stage
+        hid = P - topPad + 40;                                                  // far enough down to be out of sight below the screen
         render();
       }
       function render() {
@@ -515,7 +519,7 @@
         items.forEach((it, i) => {
           let y = 0;
           if (i > 0) {                                      // folder i: hidden below -> peeks under the folder above -> rises onto the pile
-            const u = tt - (i - 1), peek = H + 18;
+            const u = tt - (i - 1), peek = peekY;
             y = u <= -1 ? hid : u < 0 ? hid + (peek - hid) * (u + 1) : u < 1 ? peek * (1 - ease(u)) : 0;
           }
           let up = 0; for (let j = i + 1; j < N; j++) up += ease(clamp(tt - (j - 1), 0, 1));
@@ -538,7 +542,7 @@
     let gridBuilt = false, stackBuilt = false;
     function ensureLayout() {
       if (stackMQ.matches) { if (!stackBuilt) { stackBuilt = true; buildStack(); } }
-      else if (!gridBuilt) { gridBuilt = true; PROJECTS.forEach(p => { const frag = buildCard(p), card = frag.querySelector('.card'); grid.append(frag); if (p.stick) attachStick([card], PROJECTS.indexOf(p)); }); }
+      else if (!gridBuilt) { gridBuilt = true; PROJECTS.forEach(p => { const frag = buildCard(p), card = frag.querySelector('.card'); grid.append(frag); attachStick([card], PROJECTS.indexOf(p)); }); }
       fitTabs();
     }
     stackMQ.addEventListener('change', ensureLayout);
