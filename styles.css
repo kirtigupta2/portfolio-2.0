@@ -327,3 +327,4 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
   .about-dots span.is-on { background: #fff; transform: scale(1.5); }
   .about-hint { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font: 400 16px/22px 'Short Stack', cursive; color: #fff; text-shadow: 0 1px 6px #000; z-index: 8; pointer-events: none; transition: opacity .3s; }
 }
+#contact { scroll-margin-top: 74px; }
