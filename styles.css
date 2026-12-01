@@ -129,7 +129,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 .hero__title--b { left: 84.59%; top: 33.09%; }
 .hero__title--a.is-product { right: calc(71.5% - 6px); }
 .hero__title--b.is-designer { left: calc(84.59% - 1px); top: calc(33.09% - 6px); }   /* once the word reads "Designer" it sits 6px higher and 1px further left */   /* once the word reads "Product" it sits 6px further right */
-.hero__frame { opacity: 0; animation: none !important; }
+.hero__frame { opacity: 0; animation: none !important; will-change: opacity; }   /* keeps each frame ready on the GPU so switching frames never shows a blank flash */
 .hero__frame.is-on { opacity: 1; }
 .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* flat 2D cutout: no glow or shadow */
 /* Arrows: outer box from Figma insets; inner box is the rotated vector (Figma's rotation math, precomputed) */
