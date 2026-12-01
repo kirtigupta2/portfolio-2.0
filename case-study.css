@@ -75,6 +75,6 @@
 .cs-explore .card__name { margin: 0; }
 .cs-explore .card__tagline { margin: 0; }
 .cs-explore .card__media { width: 100%; }
-.cs-explore .card__image { height: auto !important; aspect-ratio: 566 / 417; }
+.cs-explore .card__image { height: auto !important; aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 1000px) { .cs-backicon { left: auto; right: 14px; top: 12px; } }
 @media (max-width: 800px) { .cs-explore__grid { grid-template-columns: 1fr; } .cs-explore h2 { font-size: 22px; line-height: 28px; } .cs-explore .card__tab { display: none; } }
