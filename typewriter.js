@@ -14,7 +14,7 @@
     const env = document.getElementById('env'), live = document.getElementById('live');
     const modal = document.getElementById('tw-modal'), stagebox = document.getElementById('tw-stagebox'), tboard = document.getElementById('tw-board'), openBtn = document.getElementById('tw-open'), closeBtn = document.getElementById('tw-close'), ballsEl = document.getElementById('balls');
     const hintEl = document.getElementById('c-hint');
-    const HINTS = { idle: 'click the stack of paper to load a sheet', loading: 'loading a sheet of paper...', sent: 'sent! thank you for the letter.', name: 'first, your name (a nickname is fine), then press Enter', email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
+    const HINTS = { idle: 'click the stack of paper to load a sheet', loading: 'loading a sheet of paper...', sent: 'sent! thank you for the letter.', name: 'use your keyboard to type: first, your name (a nickname is fine), then press Enter', email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
     const typebars = [0, 1, 2].map(i => document.getElementById('tb' + i));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
