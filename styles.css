@@ -240,15 +240,9 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 .marker-stroke {
   position: absolute;
   clip-path: inset(0 100% 0 0);           /* hidden until JS animates it */
-  transform: rotate(var(--tilt, 0deg));
-  transform-origin: left center;
 }
-/* The stroke itself: the real hand-drawn brush shapes (assets/stroke-1/2.png) used as a mask, filled with #C54100.
-   Each line gets one of the two strokes, stretched to the line, so the ragged ends and dry-brush streaks show. */
-.marker-stroke::before {
-  content: ""; position: absolute; inset: 0; background: #C54100; opacity: .4;
-  -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat; mask: var(--stroke) 0 0 / 100% 100% no-repeat;
-}
+/* Flat, square-edged highlight (one rectangle per rendered line) that wipes in left to right */
+.marker-stroke::before { content: ""; position: absolute; inset: 0; background: #708238; opacity: .4; }
 @media (prefers-reduced-motion: reduce) { .marker-stroke { clip-path: inset(0); } }
 
 

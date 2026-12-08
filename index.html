@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261209c">
+  <link rel="stylesheet" href="styles.css?v=20261209d">
   <link rel="stylesheet" href="typewriter.css?v=20261209c">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
@@ -230,7 +230,7 @@
       const START_DELAY = 900;   // ms after the page is ready
       const SPEED = 0.75;        // px per ms the marker travels
       const MIN_MS = 450, GAP_MS = 120;   // min stroke time / pause when "moving" to the next line
-      const EASE = 'cubic-bezier(.5,.05,.3,1)';
+      const EASE = 'cubic-bezier(.4,0,.2,1)';
 
       let layer = host.querySelector('.marker-layer');
       let animated = false;
@@ -247,15 +247,14 @@
           const wrap = document.createElement('span');
           wrap.className = 'marker-stroke';
           // slight overshoot past the text and a touch taller than the line, like a real marker pass
-          const padX = 12, padY = 7;
+          const lh = parseFloat(getComputedStyle(host).lineHeight) || r.height;
+          const padX = 2, padY = (lh - r.height) / 2;   // rectangles are exactly one line tall, so they touch but never overlap
           Object.assign(wrap.style, {
             left: (r.left - hb.left - padX) + 'px',
-            top: (r.top - hb.top - padY + (i % 2 ? 1 : -1)) + 'px',
+            top: (r.top - hb.top - padY) + 'px',
             width: (r.width + padX * 2) + 'px',
             height: (r.height + padY * 2) + 'px',
           });
-          wrap.style.setProperty('--tilt', ((i % 2 ? 0.5 : -0.4) + (i * 0.15)) + 'deg');
-          wrap.style.setProperty('--stroke', 'url(assets/stroke-' + (i % 2 ? 2 : 1) + '-level.png)');
           layer.append(wrap);
           const dur = Math.max(MIN_MS, r.width / SPEED);
           if (reduce || animated) {
