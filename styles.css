@@ -216,6 +216,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 .card__tagline { font-size: 16px; font-weight: 500; color: #b6b6b6; }
 .card__live { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; line-height: normal; color: var(--muted); }
 .card__desc { font-size: 16px; font-weight: 500; line-height: 20px; color: var(--body); }
+@media (min-width: 801px) { .card__desc { line-height: 23px; } }   /* project descriptions: 23px between lines on laptops and wider (phones keep 20px) */
 .card__footer { display: flex; align-items: center; justify-content: space-between; }
 .card__tags { list-style: none; padding: 0; display: flex; gap: 8px; }
 .card__tags li { background: var(--tag-bg); color: #f0f0f0; font-size: 14px; font-weight: 500; padding: 6px 8px; border-radius: 6px; }
@@ -372,15 +373,13 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .stack__text .card__name { font-family: Roboto, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 24px; }
 .stack__text .card__live { display: none; }
 .stack__text .card__tagline { font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; line-height: 20px; }
-.stack__text .card__desc { font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; margin-top: 14px; }
+.stack__text .card__desc { font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 23px; margin-top: 14px; }
 .stack__text .card__footer { margin-top: 12px; }
 .stack__text .card__tags li { font-family: Inter, system-ui, sans-serif; }
 .stack { position: relative; }
 .stack__snap { position: absolute; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; scroll-snap-align: start; }   /* one resting point per project (positioned by buildStack) */
 .stack__text .card__tags { flex-wrap: wrap; }
 .stack__text .card__tags li { white-space: nowrap; }
-/* project B (Vitta): one pixel more space between the lines of its description */
-.stack__text:nth-child(2) .card__desc { line-height: 17px; }
 .card.is-hover .card__tab-inner { transform: translateY(-10px); }
 .card.is-hover .card__tab-inner span { opacity: 1; transition: opacity .2s ease .1s; }
 
@@ -442,3 +441,6 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .stack__pin .work-all.is-shown { opacity: 1; pointer-events: auto; }
 .work-all--static { display: flex; width: max-content; margin: 10px auto 18px; }
 @media (prefers-reduced-motion: reduce) { .work-all:hover::after, .work-all:focus-visible::after { animation: none; } .stack__pin .work-all { transition: none; } }
+
+/* the Work page is a plain list: it opens at the very top and does not snap to sections */
+html.no-snap { scroll-snap-type: none; }

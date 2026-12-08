@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-snap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work · Kirti’s Portfolio</title>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261207c">
+  <link rel="stylesheet" href="styles.css?v=20261208d">
   <script>
     // dark theme only (the theme switch is off on the whole site)
   </script>
@@ -74,15 +74,23 @@
     (function () {
       const circle = document.getElementById('nav-circle'), links = circle.parentElement, item = document.getElementById('nav-work');
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function place() {
-        const lr = links.getBoundingClientRect(), r = item.getBoundingClientRect();
+      let anim = null, on = item;                                      // on = the nav item the circle is round right now
+      function place(it) {
+        if (it && it.nodeType === 1) on = it;
+        const lr = links.getBoundingClientRect(), r = on.getBoundingClientRect();
         const gap = parseFloat(getComputedStyle(links).columnGap) || 31;
         const px = gap >= 31 ? 17 : Math.max(4, Math.round(gap / 2 - 1)), py = Math.round(12 * px / 17);   // smaller ring when the items sit closer together
         Object.assign(circle.style, { left: (r.left - lr.left - px) + 'px', top: (r.top - lr.top - py) + 'px', width: (r.width + 2 * px) + 'px', height: (r.height + 2 * py + 2) + 'px', opacity: 1 });
       }
-      place(); addEventListener('resize', place);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-      if (!calm && circle.animate) circle.animate([{ '--p': '0deg' }, { '--p': '372deg' }], { duration: 650, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+      function draw(it) {
+        place(it); if (anim) anim.cancel();
+        if (!calm && circle.animate) anim = circle.animate([{ '--p': '0deg' }, { '--p': '372deg' }], { duration: 650, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+      }
+      draw(item); addEventListener('resize', () => place());
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place());
+      // Resume opens an overlay (resume.js): the circle goes round Resume while it is open, then back to Work
+      document.addEventListener('resume:open', e => { const l = e.detail && e.detail.link; if (l) draw(l); });
+      document.addEventListener('resume:close', () => { if (anim) anim.cancel(); place(item); });
     })();
   </script>
   <script src="resume.js?v=20261130i"></script>

@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261207c">
+  <link rel="stylesheet" href="styles.css?v=20261208d">
   <link rel="stylesheet" href="typewriter.css?v=20261202b">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
@@ -386,6 +386,9 @@
     // By default the circle sits on the active item (Home)
     const startItem = tabs.find(t => t.classList.contains('nav__item--active')) || tabs[0];
     placeCircle(startItem);
+    // Arriving from another page by a nav link (for example Contact from the Work page): that item is the highlighted one and gets the circle.
+    // The page then scrolls down from the very top, and the "back at the top" rule must not take the circle away in those first moments.
+    if (startItem !== tabs[0] && startItem.getAttribute('href') === location.hash) { lastClick = performance.now(); drawCircle(startItem); }
     const keep = () => placeCircle(circleItem || startItem);
     addEventListener('resize', keep);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(keep);
