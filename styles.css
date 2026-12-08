@@ -356,7 +356,7 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 /* ===== Featured projects: the folders stack as you scroll (screens wider than 800px, motion allowed; index.html buildStack) ===== */
 .stack { display: none; }
 @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
-  .projects__grid { display: none; }
+  .projects__body--stacked .projects__grid { display: none; }   /* only on the home page, where the folders stack instead of the card list */
   .stack { display: block; --pin-h: max(560px, calc(100vh - 74px)); --per: 80vh; --dwell: 30vh;
     height: calc(var(--pin-h) + (var(--n, 4) - 1) * var(--per) + var(--dwell)); }
 }
@@ -426,3 +426,19 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .pv__next { right: 28px; }
 .pv__count { position: absolute; left: 0; right: 0; bottom: 24px; margin: 0; text-align: center; font: 500 15px/1 Roboto, sans-serif; letter-spacing: .06em; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .pv, .pv__img { transition: none; } }
+
+/* "View all work" link under the featured projects (opens work.html); the same red hand-drawn circle as the nav, drawn on hover / keyboard focus */
+.work-all { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 22px; font: 500 16px/1 Roboto, system-ui, sans-serif; color: var(--text); text-decoration: none; }
+.work-all:hover { color: var(--nav-hover); }
+.work-all:focus-visible { outline: none; }
+.work-all::after { content: ""; position: absolute; left: -12px; right: -12px; top: -9px; bottom: -9px; pointer-events: none; opacity: 0; background: #D20328;
+  --p: 360deg;
+  -webkit-mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  -webkit-mask-composite: source-in;
+  mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  mask-composite: intersect; }
+.work-all:hover::after, .work-all:focus-visible::after { opacity: 1; animation: btn-pen .65s cubic-bezier(.45,.05,.3,1) both; }
+.stack__pin .work-all { position: absolute; left: 50%; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.stack__pin .work-all.is-shown { opacity: 1; pointer-events: auto; }
+.work-all--static { display: flex; width: max-content; margin: 10px auto 18px; }
+@media (prefers-reduced-motion: reduce) { .work-all:hover::after, .work-all:focus-visible::after { animation: none; } .stack__pin .work-all { transition: none; } }
