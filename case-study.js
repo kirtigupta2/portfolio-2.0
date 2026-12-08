@@ -55,7 +55,18 @@
   const cs = document.querySelector('.cs'), main = document.querySelector('.cs-main'); if (!cs || !main) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 1) back icon: sits at the top of the page, so it is only there when you are fully up
-  const back = document.createElement('a'); back.className = 'cs-backicon'; back.href = 'index.html#work'; back.setAttribute('aria-label', 'Back to all work');
+  // it goes back to the page the visitor came from: the Work page if they opened the case study there, the home page's projects if they opened it there
+  // (remembered for the visit, so it still works after moving on to another case study through "Explore other projects")
+  let origin = null;
+  try {
+    const ref = document.referrer ? new URL(document.referrer) : null;
+    if (ref && ref.origin === location.origin) {
+      const from = ref.pathname.split('/').pop().replace(/\.html$/, '');
+      if (from === 'work') origin = 'work.html'; else if (from === '' || from === 'index') origin = 'index.html#work';
+    }
+    if (origin) sessionStorage.setItem('csOrigin', origin); else origin = sessionStorage.getItem('csOrigin');
+  } catch (e) {}
+  const back = document.createElement('a'); back.className = 'cs-backicon'; back.href = origin || 'work.html'; back.setAttribute('aria-label', origin === 'index.html#work' ? 'Back to the home page' : 'Back to all work');
   back.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   cs.insertBefore(back, cs.firstChild);
   // 2) back to top: appears once the first two sections are done
