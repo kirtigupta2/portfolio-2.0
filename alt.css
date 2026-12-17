@@ -55,3 +55,6 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* the folder tab shows a two-line hint */
 .card__tab-inner span { white-space: pre; font-size: 11.5px; line-height: 15px; top: 9px; }
+
+/* the title, description and tags line up with the width of the drawn folder (it fills about 97% of its picture, from 1.4% to 98.5%) */
+.card__titles, .card__desc, .card__footer { align-self: center; width: calc(min(100%, 566px) * 0.9708); box-sizing: border-box; }

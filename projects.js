@@ -57,7 +57,12 @@
       // the "Live" label is not shown any more; only a project that is still coming soon keeps its status
       const live = el.querySelector('.card__live');
       live.hidden = true;   // no status label on any card (neither "Live" nor "Coming Soon")
-      el.querySelector('.card__desc').textContent = p.desc || DESC;
+      // hyphenated words (e.g. "drop-offs", "pre-filled") are kept in one piece so a line never breaks inside them
+      const descEl = el.querySelector('.card__desc');
+      (p.desc || DESC).split(/(\S+-\S+)/).forEach(part => {
+        if (/^\S+-\S+$/.test(part)) { const s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = part; descEl.append(s); }
+        else if (part) descEl.append(document.createTextNode(part));
+      });
       // the Breezy and PromptKit folders are taller than the first two: squash them a touch (text kept upright) so all four folders are the same size
       if (p.height > 400) { const m = card.querySelector('.card__media'); m.dataset.k = '0.9115'; m.style.transformOrigin = 'top center'; m.style.transform = 'scaleY(0.9115)'; m.querySelectorAll('.card__tab-inner span, .card__wip span').forEach(sp => { sp.style.display = 'inline-block'; sp.style.transform = 'scaleY(1.097)'; }); }
       (p.tags || TAGS).forEach(t => { const li = document.createElement('li'); li.textContent = t; el.querySelector('.card__tags').append(li); });
