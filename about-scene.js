@@ -68,12 +68,13 @@
   ];
   const N = K.length - 1;
   let vw = 0, vh = 0, cur = 0, on = false, dots = null, hint = null, prev = null, next = null, ui = null;
-  const fit = k => Math.min(vw / k.w, vh / k.h) * .97;
+  const R = 76;   // room kept free at the bottom for the hint and the dots, so they never touch the notebook
+  const fit = k => Math.min(vw / k.w, (vh - R) / k.h) * .97;
   function go(n, instant) {
     cur = Math.max(0, Math.min(N, n));
     const k = K[cur], s = fit(k);
     scene.style.transition = (instant || calm) ? 'none' : 'transform .75s cubic-bezier(.4,0,.2,1)';
-    scene.style.transform = 'translate(' + (vw / 2 - k.x * s).toFixed(1) + 'px,' + (vh / 2 - k.y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    scene.style.transform = 'translate(' + (vw / 2 - k.x * s).toFixed(1) + 'px,' + ((vh - R) / 2 - k.y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
     if (window.__pouch) (cur === N ? window.__pouch.open : window.__pouch.close)();
     dots.forEach((d, j) => { d.classList.toggle('is-on', j === cur); d.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
     prev.disabled = cur === 0; next.disabled = cur === N;
@@ -82,7 +83,7 @@
   // the frame is only as tall as the tallest view needs (plus room for the dots), so there is no big empty space above the notebook on phones
   function measure() {
     vw = board.clientWidth;
-    const need = Math.max(...K.map(k => k.h * vw / k.w)) * .97 + 64, avail = Math.max(300, innerHeight - 74 - 24);
+    const need = Math.max(...K.map(k => k.h * vw / k.w)) * .97 + R + 8, avail = Math.max(300, innerHeight - 74 - 24);
     board.style.height = Math.round(Math.min(avail, 760, Math.max(300, need))) + 'px';
     vh = board.clientHeight;
   }

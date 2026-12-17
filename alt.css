@@ -61,8 +61,10 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* no vertical dashed line between the projects */
 .card, .projects__grid .card { border-right: 0 !important; }
-/* descriptions never end on a single word: the lines are balanced */
-.card__desc { text-wrap: balance; }
+/* descriptions: three lines that run the full width of the folder and never end on a single word.
+   The text is sized from the card width (15px when the text is 549px wide) so it keeps the same shape at every screen width; phones stop at 13px. */
+.card { container-type: inline-size; }
+.card__desc { text-wrap: pretty; font-size: max(13px, calc(min(100cqw, 566px) * 0.9708 * 15 / 549)) !important; line-height: 1.45 !important; }
 
 /* resume overlay: Download and Close use the same 3px orange underline as the nav, not the hand-drawn circle */
 .resume-modal__btn::after { left: 17px !important; right: 17px !important; top: auto !important; bottom: 2px !important; height: 3px; border-radius: 2px;
@@ -83,10 +85,10 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
   .about-arrow--prev { left: 10px; } .about-arrow--next { right: 10px; }
   .about-arrow:hover:not(:disabled), .about-arrow:active:not(:disabled), .about-arrow:focus-visible { background: #F2711C; color: #F8F8FF; outline: none; }
   .about-arrow:disabled { opacity: .25; cursor: default; box-shadow: none; }
-  .about-dots { position: absolute !important; right: auto !important; left: 50%; top: auto !important; bottom: 14px; transform: translateX(-50%) !important; flex-direction: row !important; gap: 0 !important; pointer-events: auto !important; }
+  .about-dots { position: absolute !important; right: auto !important; left: 50%; top: auto !important; bottom: 24px; transform: translateX(-50%) !important; flex-direction: row !important; gap: 0 !important; pointer-events: auto !important; }
   .about-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
   .about-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(20,20,20,.25); transition: background .2s, transform .2s; }
   .about-dot.is-on::before { background: var(--text); transform: scale(1.4); }
-  .about-hint { bottom: 44px !important; color: var(--nav) !important; text-shadow: none !important; font-size: 15px !important; }
+  .about-hint { bottom: 50px !important; color: var(--nav) !important; text-shadow: none !important; font-size: 15px !important; }
 }
 @media (max-width: 1179px) { #about.is-cinema .pouch__note--hint { display: none !important; } }   /* the arrows move you on, so the sleeve's "click again to close" note is not needed */
