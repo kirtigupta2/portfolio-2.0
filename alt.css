@@ -24,9 +24,9 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 /* greeting laid out like a dictionary entry: round speaker button, big word, pronunciation underneath */
 .h2__greet { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; color: var(--text); }
 .h2__word { display: flex; flex-direction: column; gap: 4px; }
-.h2__name { font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -.005em; }
+.h2__name { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.005em; }
 .h2__pron { font-style: italic; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted, #6b6560); }
-@media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } .h2__name { font-size: 30px; line-height: 36px; white-space: nowrap; } .h2__greet { gap: 14px; } }
+@media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } .h2__name { font-size: 26px; line-height: 32px; white-space: nowrap; } .h2__greet { gap: 14px; } }
 
 /* speaker icon sits plain beside the word (no circle) */
 .h2__row { display: flex; align-items: center; gap: 12px; }
@@ -37,3 +37,7 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* keep every frame on its own GPU layer so swapping frames never repaints a blank */
 .hero__frame { backface-visibility: hidden; transform: translateZ(0); }
+
+/* typed role with a pixel-noise trail */
+.h2__role { white-space: nowrap; color: #F2711C; font-weight: 600; }
+.h2__role canvas { display: inline-block; width: 1.3em; height: .8em; margin-left: 2px; vertical-align: -.05em; image-rendering: pixelated; color: #F2711C; }
