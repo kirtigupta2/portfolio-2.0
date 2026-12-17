@@ -96,3 +96,6 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* free, continuous scrolling: no snapping to sections (it made the page catch while scrolling through the projects) */
 html { scroll-snap-type: none !important; }
+
+/* the updated notebook picture (2000 x 1333, no binder clips): placed so every piece, stop and the sleeve stay exactly where they were */
+.about-scene__book { left: 12.753%; top: 1.329%; width: 81.397%; clip-path: polygon(1.10% 8.85%, 0.85% 10.13%, 0.95% 21.76%, 1.45% 23.03%, 2.10% 23.86%, 3.05% 24.23%, 4.40% 24.16%, 4.45% 94.82%, 4.90% 97.15%, 5.90% 98.95%, 7.50% 99.92%, 44.75% 99.85%, 48.55% 99.55%, 49.80% 99.02%, 50.75% 99.47%, 53.65% 99.85%, 92.40% 99.92%, 93.80% 98.95%, 94.55% 97.67%, 95.30% 94.75%, 95.30% 49.14%, 98.05% 48.91%, 98.95% 47.94%, 99.45% 46.44%, 99.45% 13.43%, 98.90% 11.63%, 98.00% 10.58%, 95.30% 10.35%, 95.30% 5.03%, 94.80% 2.93%, 93.65% 0.98%, 92.10% 0.00%, 52.40% 0.00%, 49.95% 0.83%, 47.80% 0.00%, 7.40% 0.00%, 5.90% 0.90%, 4.95% 2.48%, 4.60% 3.68%, 4.40% 6.98%, 2.35% 7.20%); }   /* the notebook only catches the mouse where the notebook is, so the sleeve that peeks out beside it (where the old binder clip used to hide it) can be hovered and clicked */
