@@ -1,5 +1,5 @@
 /* Case-study page (svaroots.html): sticky index on the left, sections on the right */
-.cs { width: var(--col); max-width: 100%; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 56px; padding: 56px 20px 96px; border-left: 1px dashed var(--border); border-right: 1px dashed var(--border); position: relative; }
+.cs { width: var(--col); max-width: 100%; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 56px; padding: 56px 20px 96px; position: relative; }
 
 /* Index */
 .cs-toc { position: sticky; top: 106px; align-self: start; padding-top: 6px; }
