@@ -10,7 +10,7 @@
 :root {
   --col: 1280px;
   /* Cream theme */
-  --bg: #F4F0EC;
+  --bg: #F8F8FF;
   --text: #141414;
   --note: #1c1c1c;
   --card-name: #141414;
@@ -42,7 +42,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease !important;
 }
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--bg) url(assets/paper.webp) 0 0 / 450px 450px repeat fixed; }
+html { background: var(--bg); }
 body {
   background: transparent;
   color: var(--text);
@@ -69,7 +69,7 @@ h2 { font-family: Roboto, system-ui, sans-serif; font-weight: 700; }
 /* Nav (full-bleed bar) */
 .nav {
   align-self: stretch; position: sticky; top: 0; z-index: 10;
-  background: var(--bg) url(assets/paper.webp) 0 0 / 450px 450px repeat fixed;
+  background: var(--bg);
   border-bottom: 1px dashed var(--border);
 }
 .nav__inner {
