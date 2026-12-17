@@ -42,3 +42,9 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* the frames are drawn on one canvas that sits exactly over the portrait */
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; pointer-events: none; }
+.card__live[hidden] { display: none !important; }
+.card__tagline[hidden] { display: none !important; }
+
+/* tags keep their own width (the text never wraps inside a tag); when there is not enough room a tag drops to the next line instead */
+.card__tags { flex-wrap: wrap; }
+.card__tags li { flex: none; white-space: nowrap; }
