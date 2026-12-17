@@ -25,7 +25,7 @@
     ];
 
     // the folder tabs read "Project 1", "Project 2", ... in this order
-    PROJECTS_ALL.forEach((p, i) => { if (p.tab) p.tab.text = 'Right click to see\nhow it took shape'; });
+    PROJECTS_ALL.forEach((p, i) => { if (p.tab) p.tab.text = 'Click to see\nhow it took shape'; });
 
     // builds one project card (the same card the home page and the Work page use)
     function buildProjectCard(p, tpl) {

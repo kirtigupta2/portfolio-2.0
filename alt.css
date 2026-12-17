@@ -58,3 +58,17 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* the title, description and tags line up with the width of the drawn folder (it fills about 97% of its picture, from 1.4% to 98.5%) */
 .card__titles, .card__desc, .card__footer { align-self: center; width: calc(min(100%, 566px) * 0.9708); box-sizing: border-box; }
+
+/* no vertical dashed line between the projects */
+.card, .projects__grid .card { border-right: 0 !important; }
+/* descriptions never end on a single word: the lines are balanced */
+.card__desc { text-wrap: balance; }
+
+/* resume overlay: Download and Close use the same 3px orange underline as the nav, not the hand-drawn circle */
+.resume-modal__btn::after { left: 17px !important; right: 17px !important; top: auto !important; bottom: 2px !important; height: 3px; border-radius: 2px;
+  background: #F2711C !important; -webkit-mask: none !important; mask: none !important; transform: scaleX(0); transform-origin: left center; opacity: 1; animation: none; }
+.resume-modal__btn:hover::after, .resume-modal__btn:focus-visible::after { opacity: 1; animation: none !important; transform: scaleX(1); transition: transform .45s cubic-bezier(.4,0,.2,1); }
+@media (prefers-reduced-motion: reduce) { .resume-modal__btn::after, .resume-modal__btn:hover::after { transition: none; } }
+
+/* a soft shadow under the nav bar */
+.nav { box-shadow: 0 3px 12px rgba(20, 20, 20, .13); }
