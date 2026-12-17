@@ -34,3 +34,6 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 .h2__snd svg { width: 28px; height: 28px; }
 .h2__snd:hover { transform: scale(1.1); filter: brightness(1.1); }
 @media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } }
+
+/* keep every frame on its own GPU layer so swapping frames never repaints a blank */
+.hero__frame { backface-visibility: hidden; transform: translateZ(0); }

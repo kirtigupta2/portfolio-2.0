@@ -9,7 +9,7 @@
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=20261217f">
   <link rel="stylesheet" href="typewriter.css?v=20261209c">
-  <link rel="stylesheet" href="alt.css?v=20261217e">
+  <link rel="stylesheet" href="alt.css?v=20261217g">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
     // (Links shared as kirtigupta.space/#work still open at Work, because only a reload is reset.)
@@ -321,10 +321,18 @@
   const HOLD = [420, 420, 480, 420, 620];           // pour, drop, look, look up, sip; the smiling frame then stays
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let started = false;
-  function show(n) { frames.forEach((f, k) => f.classList.toggle('is-on', k === n)); }
+  // make-before-break: the next frame is switched on (on top) first, and the previous one is only switched off two repaints later,
+  // so there is never a moment where no frame is visible (that gap was the white flicker between photos)
+  let z = 1, prev = -1;
+  const settle = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
+  function show(n) {
+    const f = frames[n]; f.style.zIndex = ++z; f.classList.add('is-on');
+    const old = prev; prev = n;
+    if (old >= 0 && old !== n) settle(() => frames[old].classList.remove('is-on'));
+  }
   function play() {
     if (started) return; started = true;
-    let n = 0; show(0); if (photo) photo.style.visibility = 'hidden';     // the still portrait steps aside so the frames never overlap it
+    let n = 0; show(0); if (photo) settle(() => { photo.style.visibility = 'hidden'; });     // the still portrait steps aside so the frames never overlap it
     const step = () => { n++; show(n); if (n === 3) document.dispatchEvent(new Event('hero:lookup')); if (n < frames.length - 1) setTimeout(step, HOLD[n]); };   // frame 4 = looking up: the hero words change now
     setTimeout(step, HOLD[0]);
   }
