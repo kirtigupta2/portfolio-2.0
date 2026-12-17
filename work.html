@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="alt.css">
+  <link rel="stylesheet" href="alt.css?v=20261217m">
   <script>
     // dark theme only (the theme switch is off on the whole site)
   </script>
@@ -60,7 +60,7 @@
     </article>
   </template>
 
-  <script src="projects.js?v=20261217d"></script>
+  <script src="projects.js?v=20261217p"></script>
   <script>
     // Every project, two columns (one column on phones): the same cards as the home page
     const tpl = document.getElementById('card');
@@ -79,13 +79,11 @@
       function place(it) {
         if (it && it.nodeType === 1) on = it;
         const lr = links.getBoundingClientRect(), r = on.getBoundingClientRect();
-        const gap = parseFloat(getComputedStyle(links).columnGap) || 31;
-        const px = gap >= 31 ? 17 : Math.max(4, Math.round(gap / 2 - 1)), py = Math.round(12 * px / 17);   // smaller ring when the items sit closer together
-        Object.assign(circle.style, { left: (r.left - lr.left - px) + 'px', top: (r.top - lr.top - py) + 'px', width: (r.width + 2 * px) + 'px', height: (r.height + 2 * py + 2) + 'px', opacity: 1 });
+        Object.assign(circle.style, { left: (r.left - lr.left) + 'px', top: (r.bottom - lr.top + 2) + 'px', width: r.width + 'px', height: '3px', opacity: 1 });   // 3px underline
       }
       function draw(it) {
         place(it); if (anim) anim.cancel();
-        if (!calm && circle.animate) anim = circle.animate([{ '--p': '0deg' }, { '--p': '372deg' }], { duration: 650, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+        if (!calm && circle.animate) anim = circle.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 450, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
       }
       draw(item); addEventListener('resize', () => place());
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place());
