@@ -72,3 +72,21 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* a soft shadow under the nav bar */
 .nav { box-shadow: 0 3px 12px rgba(20, 20, 20, .13); }
+
+/* About my process on tablets and phones: arrows (and dots) move around the notebook instead of scrolling */
+@media (max-width: 1179px) {
+  #about.is-cinema { height: auto !important; }
+  #about.is-cinema .about-board { position: relative !important; top: auto !important; touch-action: pan-y; outline: none; }
+  .about-ui { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+  .about-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; pointer-events: auto;
+    background: var(--text); color: var(--bg); box-shadow: 0 2px 10px rgba(20,20,20,.25); transition: background .2s, opacity .2s, transform .2s; }
+  .about-arrow--prev { left: 10px; } .about-arrow--next { right: 10px; }
+  .about-arrow:hover:not(:disabled), .about-arrow:active:not(:disabled), .about-arrow:focus-visible { background: #F2711C; color: #F8F8FF; outline: none; }
+  .about-arrow:disabled { opacity: .25; cursor: default; box-shadow: none; }
+  .about-dots { position: absolute !important; right: auto !important; left: 50%; top: auto !important; bottom: 14px; transform: translateX(-50%) !important; flex-direction: row !important; gap: 0 !important; pointer-events: auto !important; }
+  .about-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .about-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(20,20,20,.25); transition: background .2s, transform .2s; }
+  .about-dot.is-on::before { background: var(--text); transform: scale(1.4); }
+  .about-hint { bottom: 44px !important; color: var(--nav) !important; text-shadow: none !important; font-size: 15px !important; }
+}
+@media (max-width: 1179px) { #about.is-cinema .pouch__note--hint { display: none !important; } }   /* the arrows move you on, so the sleeve's "click again to close" note is not needed */

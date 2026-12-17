@@ -49,13 +49,14 @@
   window.__pouch = { open, close };
 })();
 
-// About my process on screens smaller than a laptop: the notebook is shown whole once, then scrolling zooms the "camera"
-// onto each part of it (so nothing needs pinch-zooming), then the sleeve opens; after that the page scrolls on as normal.
+// About my process on screens smaller than a laptop: the notebook is shown whole first, then the arrows (or a swipe, or the keyboard)
+// move the "camera" to each part of it, so nothing needs pinch-zooming; the last step opens the sleeve. The page itself scrolls as normal.
 (function () {
   const sec = document.getElementById('about'), scene = document.getElementById('about-scene');
   if (!sec || !scene) return;
-  const board = sec.querySelector('.about-board'), head = sec.querySelector('.projects__header');
+  const board = sec.querySelector('.about-board');
   const mq = matchMedia('(max-width: 1179px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // where the camera looks, in scene pixels (the scene is 1166 x 700): centre x, centre y, width, height of the area to fit
   const K = [
     { x: 583, y: 350, w: 1166, h: 700 },   // 0 the whole notebook
@@ -65,44 +66,59 @@
     { x: 840, y: 515, w: 430, h: 250 },    // 4 the process, in the classroom
     { x: 583, y: 330, w: 560, h: 610 }     // 5 the sleeve opens: three things I believe in
   ];
-  const N = K.length - 1, HOLD_END = .5;
-  let vw = 0, vh = 0, seg = 0, on = false, raf = 0, dots = null, hint = null;
-  const smooth = x => x * x * (3 - 2 * x), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const N = K.length - 1;
+  let vw = 0, vh = 0, cur = 0, on = false, dots = null, hint = null, prev = null, next = null, ui = null;
   const fit = k => Math.min(vw / k.w, vh / k.h) * .97;
+  function go(n, instant) {
+    cur = Math.max(0, Math.min(N, n));
+    const k = K[cur], s = fit(k);
+    scene.style.transition = (instant || calm) ? 'none' : 'transform .75s cubic-bezier(.4,0,.2,1)';
+    scene.style.transform = 'translate(' + (vw / 2 - k.x * s).toFixed(1) + 'px,' + (vh / 2 - k.y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    if (window.__pouch) (cur === N ? window.__pouch.open : window.__pouch.close)();
+    dots.forEach((d, j) => { d.classList.toggle('is-on', j === cur); d.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
+    prev.disabled = cur === 0; next.disabled = cur === N;
+    hint.style.opacity = cur === 0 ? 1 : 0;
+  }
+  // the frame is only as tall as the tallest view needs (plus room for the dots), so there is no big empty space above the notebook on phones
   function measure() {
-    vh = board.clientHeight; vw = board.clientWidth; seg = vh * .8;
-    sec.style.height = (head.offsetHeight + vh + (N + HOLD_END) * seg) + 'px';
+    vw = board.clientWidth;
+    const need = Math.max(...K.map(k => k.h * vw / k.w)) * .97 + 64, avail = Math.max(300, innerHeight - 74 - 24);
+    board.style.height = Math.round(Math.min(avail, 760, Math.max(300, need))) + 'px';
+    vh = board.clientHeight;
   }
-  function update() {
-    raf = 0;
-    const top = sec.getBoundingClientRect().top, scrolled = -(top + head.offsetHeight - 74);
-    const t = clamp(scrolled / seg, 0, N), i = Math.min(N - 1, Math.floor(t)), u = t - i;
-    const e = smooth(clamp((u - .18) / .64, 0, 1));
-    const a = K[i], b = K[i + 1], sa = fit(a), sb = fit(b);
-    const s = sa * Math.pow(sb / sa, e), x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e;
-    scene.style.transform = 'translate(' + (vw / 2 - x * s).toFixed(1) + 'px,' + (vh / 2 - y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
-    if (window.__pouch) (t >= N - .3 ? window.__pouch.open : window.__pouch.close)();
-    dots.forEach((d, k) => d.classList.toggle('is-on', k === Math.round(t)));
-    hint.style.opacity = t < .15 ? 1 : 0;
-  }
-  const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+  const onResize = () => { measure(); go(cur, true); };
+  const onKey = e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } };
+  let sx = null, sy = 0;
+  const down = e => { sx = e.clientX; sy = e.clientY; };
+  const up = e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1)); };
+  function mk(tag, cls, label) { const b = document.createElement(tag); b.className = cls; if (label) b.setAttribute('aria-label', label); return b; }
   function enable() {
     if (on) return; on = true;
     sec.classList.add('is-cinema');
-    dots = []; const wrap = document.createElement('div'); wrap.className = 'about-dots'; wrap.setAttribute('aria-hidden', 'true');
-    K.forEach(() => { const d = document.createElement('span'); wrap.appendChild(d); dots.push(d); }); board.appendChild(wrap);
-    hint = document.createElement('p'); hint.className = 'about-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'scroll to read the notebook'; board.appendChild(hint);
-    measure(); update();
-    addEventListener('scroll', req, { passive: true }); addEventListener('resize', onResize);
+    ui = mk('div', 'about-ui');
+    prev = mk('button', 'about-arrow about-arrow--prev', 'Previous part of the notebook'); prev.type = 'button';
+    next = mk('button', 'about-arrow about-arrow--next', 'Next part of the notebook'); next.type = 'button';
+    prev.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    next.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1));
+    const wrap = mk('div', 'about-dots'); dots = [];
+    K.forEach((_, j) => { const d = mk('button', 'about-dot', 'Go to part ' + (j + 1) + ' of ' + K.length); d.type = 'button'; d.addEventListener('click', () => go(j)); wrap.appendChild(d); dots.push(d); });
+    hint = mk('p', 'about-hint'); hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'use the arrows to read the notebook';
+    ui.append(prev, next, wrap, hint); board.appendChild(ui);
+    board.tabIndex = 0; board.setAttribute('aria-label', 'Notebook: use the left and right arrow keys to move around');
+    board.addEventListener('keydown', onKey); board.addEventListener('pointerdown', down); board.addEventListener('pointerup', up); board.addEventListener('pointercancel', () => { sx = null; });
+    measure(); go(0, true);
+    addEventListener('resize', onResize);
   }
   function disable() {
     if (!on) return; on = false;
-    sec.classList.remove('is-cinema'); sec.style.height = ''; scene.style.transform = '';
-    board.querySelectorAll('.about-dots, .about-hint').forEach(n => n.remove());
-    removeEventListener('scroll', req); removeEventListener('resize', onResize);
+    sec.classList.remove('is-cinema'); scene.style.transform = ''; scene.style.transition = ''; board.style.height = '';
+    if (ui) ui.remove(); ui = null;
+    board.removeAttribute('tabindex'); board.removeAttribute('aria-label');
+    board.removeEventListener('keydown', onKey); board.removeEventListener('pointerdown', down); board.removeEventListener('pointerup', up);
+    removeEventListener('resize', onResize);
     if (window.__pouch) window.__pouch.close();
   }
-  function onResize() { measure(); req(); }
   const sync = () => (mq.matches ? enable() : disable());
   mq.addEventListener('change', sync); sync();
 })();
