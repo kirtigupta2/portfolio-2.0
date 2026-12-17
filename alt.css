@@ -8,7 +8,7 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* Hero: text on the left, the portrait (with the same coffee animation) on the right */
 .h2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 24px 24px; padding: 40px 72px 40px 96px; min-height: calc(100svh - var(--navh, 74px)); }
-.h2__title { margin: 0; max-width: 700px; font-size: 24px; line-height: 35.2px; font-weight: 400; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
+.h2__title { margin: 0; max-width: 700px; font-size: 24px; line-height: 35.2px; font-weight: 500; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
 .h2__prev { display: flex; align-items: center; gap: 6px; margin: 26px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
 .h2__prev span { white-space: pre; }
 .h2__photo { position: relative; width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 360.822 / 415.146; }
@@ -25,19 +25,20 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 .h2__greet { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; color: var(--text); }
 .h2__word { display: flex; flex-direction: column; gap: 4px; }
 .h2__name { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.005em; }
-.h2__pron { font-style: italic; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted, #6b6560); }
+.h2__pron { font-style: italic; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--nav); }
 @media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } .h2__name { font-size: 26px; line-height: 32px; white-space: nowrap; } .h2__greet { gap: 14px; } }
 
 /* speaker icon sits plain beside the word (no circle) */
 .h2__row { display: flex; align-items: center; gap: 12px; }
-.h2__snd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #F2711C; cursor: pointer; transition: transform .2s, filter .2s; }
-.h2__snd svg { width: 28px; height: 28px; }
-.h2__snd:hover { transform: scale(1.1); filter: brightness(1.1); }
-@media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } }
+.h2__snd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #000; cursor: pointer; transition: transform .2s, color .2s; }
+.h2__snd svg { width: 20px; height: 20px; }
+.h2__snd:hover, .h2__snd:active, .h2__snd:focus-visible, .h2__snd.is-on { color: #F2711C; transform: scale(1.1); }
+@media (max-width: 600px) { .h2__snd { width: 24px; height: 24px; } .h2__snd svg { width: 18px; height: 18px; } }
 
-/* keep every frame on its own GPU layer so swapping frames never repaints a blank */
-.hero__frame { backface-visibility: hidden; transform: translateZ(0); }
 
 /* typed role with a pixel-noise trail */
 .h2__role { white-space: nowrap; color: #F2711C; font-weight: 600; }
-.h2__role canvas { display: inline-block; width: 1.3em; height: .8em; margin-left: 2px; vertical-align: -.05em; image-rendering: pixelated; color: #F2711C; }
+.h2__role canvas { display: inline-block; width: 2.6em; height: 1.3em; vertical-align: -.3em; image-rendering: pixelated; color: #F2711C; }
+
+/* the frames are drawn on one canvas that sits exactly over the portrait */
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; pointer-events: none; }

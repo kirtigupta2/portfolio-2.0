@@ -9,7 +9,7 @@
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=20261217f">
   <link rel="stylesheet" href="typewriter.css?v=20261209c">
-  <link rel="stylesheet" href="alt.css?v=20261217h">
+  <link rel="stylesheet" href="alt.css?v=20261217i">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
     // (Links shared as kirtigupta.space/#work still open at Work, because only a reload is reset.)
@@ -48,7 +48,7 @@
     <section class="h2" id="home">
       <div class="h2__text">
         <div class="h2__greet"><div class="h2__word"><div class="h2__row"><span class="h2__name">khamma ghani</span><button class="h2__snd" id="h2-snd" type="button" aria-label="Hear how it is said"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></div><span class="h2__pron">kham-ma gha-ni, a traditional greeting meaning warm welcome</span></div></div>
-        <h1 class="h2__title" aria-label="I’m Kirti Gupta, a Product Designer, better known for making complicated things feel simple. I connect the pixels between human behaviour, business goals, and meaningful experiences.">I’m Kirti Gupta, a <span class="h2__role" aria-hidden="true"><span id="h2-typed">Product Designer,</span><canvas id="h2-px" width="22" height="18"></canvas></span><br>better known for making complicated things feel simple. I connect the pixels between human behaviour, business goals, and meaningful experiences.</h1>
+        <h1 class="h2__title" aria-label="I’m Kirti Gupta, a Product Designer, better known for making complicated things feel simple. I connect the pixels between human behaviour, business goals, and meaningful experiences.">I’m Kirti Gupta, a <span class="h2__role" aria-hidden="true"><span id="h2-typed">Product Designer,</span><canvas id="h2-px"></canvas></span><br>better known for making complicated things feel simple. I connect the pixels between human behaviour, business goals, and meaningful experiences.</h1>
         <p class="h2__prev">Prev a UX analyst intern @ <span>Accenture Song</span><img src="assets/accenture-logo.png" width="17" height="17" alt="Accenture logo"></p>
       </div>
       <div class="h2__photo">
@@ -305,7 +305,7 @@
     fitTabs();
     // the speaker beside the greeting says it aloud (where the browser can speak)
     (function () { const b = document.getElementById('h2-snd'); if (!b) return;
-      b.addEventListener('click', () => { try { const u = new SpeechSynthesisUtterance('Khamma ghani'); u.lang = 'hi-IN'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }); })();
+      b.addEventListener('click', () => { try { const u = new SpeechSynthesisUtterance('Khamma ghani'); u.lang = 'hi-IN'; u.rate = .85; const off = () => b.classList.remove('is-on'); u.onend = off; u.onerror = off; b.classList.add('is-on'); setTimeout(off, 2500); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }); })();
   </script>
   <script src="resume.js?v=20261130i"></script>
   <script src="about-scene.js?v=20261130i"></script>
@@ -318,68 +318,94 @@
 (function () {
   const frames = [...document.querySelectorAll('.hero__frame')]; if (!frames.length) return;
   const photo = document.querySelector('.hero__photo:not(.hero__frame)');
+  const wrap = frames[0].parentElement;
   const HOLD = [420, 420, 480, 420, 620];           // pour, drop, look, look up, sip; the smiling frame then stays
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started = false;
-  // make-before-break: the next frame is switched on (on top) first, and the previous one is only switched off two repaints later,
-  // so there is never a moment where no frame is visible (that gap was the white flicker between photos)
-  let z = 1, prev = -1;
-  const settle = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
-  function show(n) {
-    const f = frames[n]; f.style.zIndex = ++z; f.classList.add('is-on');
-    const old = prev; prev = n;
-    if (old >= 0 && old !== n) settle(() => frames[old].classList.remove('is-on'));
+  // The frames are drawn on ONE canvas: swapping a frame is a single draw call, so there is never a blank gap or a ghost of the previous frame
+  // (stacked images that switch opacity could flash white or double up between photos).
+  const cv = document.createElement('canvas'); cv.className = 'hero__canvas'; cv.setAttribute('aria-hidden', 'true'); wrap.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let bitmaps = [], current = -1, started = false;
+  async function build() {
+    const r = wrap.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    cv.width = w; cv.height = h;
+    // pre-scale every frame once to the exact size it is shown at, with the high quality filter
+    bitmaps = await Promise.all(frames.map(f => createImageBitmap(f, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' })));
+    if (current >= 0) draw(current);
   }
+  function draw(n) { current = n; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(bitmaps[n], 0, 0); }
   function play() {
     if (started) return; started = true;
-    let n = 0; show(0); if (photo) settle(() => { photo.style.visibility = 'hidden'; });     // the still portrait steps aside so the frames never overlap it
-    const step = () => { n++; show(n); if (n === 3) document.dispatchEvent(new Event('hero:lookup')); if (n < frames.length - 1) setTimeout(step, HOLD[n]); };   // frame 4 = looking up: the hero words change now
+    let n = 0; draw(0); cv.style.visibility = 'visible'; if (photo) photo.style.visibility = 'hidden';   // same task: one paint swaps the still portrait for frame 1
+    const step = () => { n++; draw(n); if (n === 3) document.dispatchEvent(new Event('hero:lookup')); if (n < frames.length - 1) setTimeout(step, HOLD[n]); };
     setTimeout(step, HOLD[0]);
   }
   function load() {
     if (reduce) return;                              // reduced motion: the still portrait only
     frames.forEach(f => { f.fetchPriority = 'low'; f.src = f.dataset.src; });
     const popEnd = performance.now() + 700;          // let the portrait finish popping in, then go straight into the action
-    // Decode every frame, then also "pre-paint" them for a moment (almost invisible) so each one is ready on the screen before its turn:
-    // an image that is fully transparent is skipped by the browser, and its first appearance can flash a blank frame.
-    const warm = () => new Promise(res => {
-      frames.forEach(f => { f.style.opacity = '0.01'; });
-      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => { frames.forEach(f => { f.style.opacity = ''; }); res(); })));
-    });
-    Promise.all(frames.map(f => f.decode ? f.decode().catch(() => {}) : 0)).then(warm).then(() => setTimeout(play, Math.max(0, popEnd - performance.now())));
+    Promise.all(frames.map(f => f.decode ? f.decode().catch(() => {}) : 0)).then(build).then(() => setTimeout(play, Math.max(0, popEnd - performance.now()))).catch(() => {});
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (started) build(); }, 200); });
   }
   if (photo && !photo.complete) photo.addEventListener('load', load, { once: true }); else load();
 })();
 </script>
 <script>
 // The role after "I’m Kirti Gupta, a" types itself in letter by letter with a pixel-noise edge, holds for about 5 seconds, erases,
-// and the next role types in. Product Designer, then UX Designer and Researcher, on a loop.
+// and the next role types in. Product Designer, then UX Designer & Researcher, on a loop.
 (function () {
   const out = document.getElementById('h2-typed'), cv = document.getElementById('h2-px'); if (!out || !cv) return;
-  const ROLES = ['Product Designer,', 'UX Designer and Researcher,'];
+  const ROLES = ['Product Designer,', 'UX Designer & Researcher,'];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // reduced motion: the words simply stay put
-  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-  function noise(on) {
-    ctx.clearRect(0, 0, W, H); if (!on) return;
-    ctx.fillStyle = getComputedStyle(cv).color;
-    for (let x = 0; x < W; x++) for (let y = 3; y < H - 2; y++) {
-      const p = 0.5 * Math.pow(1 - x / W, 1.4);          // dense next to the letters, thinning out to the right
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const C = 3.5;                                       // one "pixel" is 3.5px on screen
+  let W = 0, H = 0, fs = 24, fam = '', wt = '600', color = '#F2711C';
+  function measure() {
+    const cs = getComputedStyle(out), f = parseFloat(cs.fontSize) || 24;
+    if (f === fs && W) return;
+    fs = f; fam = cs.fontFamily; wt = cs.fontWeight; color = getComputedStyle(cv).color;
+    const r = cv.getBoundingClientRect();
+    W = Math.max(8, Math.round((r.width || fs * 2.6) / C)); H = Math.max(8, Math.round((r.height || fs * 1.3) / C));
+    cv.width = W; cv.height = H;
+  }
+  // draws the letter that is being typed / erased as a pixelated glyph, then the cloud of loose pixels to its right
+  function edge(ch) {
+    measure(); ctx.clearRect(0, 0, W, H);
+    let used = 0;
+    if (ch && ch.trim()) {
+      ctx.fillStyle = color; ctx.font = wt + ' ' + (fs / C) + 'px ' + fam; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(ch, 0, Math.round(fs / C));
+      used = Math.ceil(ctx.measureText(ch).width);
+      const img = ctx.getImageData(0, 0, W, H), d = img.data;                 // make it crisp: every pixel is fully on or fully off
+      for (let i = 3; i < d.length; i += 4) { if (d[i] > 90) { d[i] = 255; } else { d[i] = 0; } }
+      ctx.putImageData(img, 0, 0);
+    }
+    ctx.fillStyle = color;
+    for (let x = used + 1; x < W; x++) for (let y = 0; y < H; y++) {
+      const t = (x - used) / (W - used);
+      const p = 0.25 * Math.pow(1 - t, 1.1) * (x === used + 1 ? 0.5 : 1);     // thins out to the right, and the start is ragged (no straight edge)
       if (Math.random() < p) ctx.fillRect(x, y, 1, 1);
     }
   }
+  function clear() { measure(); ctx.clearRect(0, 0, W, H); }
   const HOLD = 5000, TYPE = 80, ERASE = 45;
   // the pixel noise reshuffles on its own beat (about 25 times a second), so it shimmers smoothly between letters
-  let noisy = false; setInterval(() => { if (noisy) noise(true); }, 40);
+  let edgeCh = null; setInterval(() => { if (edgeCh !== null) edge(edgeCh); }, 45);   // the loose pixels reshuffle about 22 times a second
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   async function loop() {
     let i = 0;
     await sleep(HOLD);                                                  // Product Designer is already on screen: it stays for 5 seconds first
     for (;;) {
       const cur = ROLES[i % ROLES.length], next = ROLES[(i + 1) % ROLES.length];
-      for (let n = cur.length - 1; n >= 0; n--) { out.textContent = cur.slice(0, n); noisy = true; noise(true); await sleep(ERASE); }   // erase
-      noisy = false; noise(false); await sleep(450);
-      for (let n = 1; n <= next.length; n++) { out.textContent = next.slice(0, n); noisy = n < next.length; noise(noisy); await sleep(TYPE); }   // type
-      noisy = false; noise(false); i++; await sleep(HOLD);
+      for (let n = cur.length - 1; n >= 0; n--) { out.textContent = cur.slice(0, n); edgeCh = cur[n]; edge(edgeCh); await sleep(ERASE); }   // erase
+      edgeCh = null; clear(); await sleep(450);
+      for (let n = 1; n <= next.length; n++) {                          // type
+        out.textContent = next.slice(0, n - 1);
+        if (n < next.length) { edgeCh = next[n - 1]; edge(edgeCh); } else { out.textContent = next; edgeCh = null; clear(); }
+        await sleep(TYPE);
+      }
+      i++; await sleep(HOLD);
     }
   }
   loop();
