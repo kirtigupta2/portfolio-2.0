@@ -93,3 +93,6 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
   .about-hint { bottom: 50px !important; color: var(--nav) !important; text-shadow: none !important; font-size: 15px !important; }
 }
 @media (max-width: 1179px) { #about.is-cinema .pouch__note--hint { display: none !important; } }   /* the arrows move you on, so the sleeve's "click again to close" note is not needed */
+
+/* free, continuous scrolling: no snapping to sections (it made the page catch while scrolling through the projects) */
+html { scroll-snap-type: none !important; }
