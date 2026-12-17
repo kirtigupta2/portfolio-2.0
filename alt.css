@@ -7,8 +7,8 @@ html, body, body *, body *::before, body *::after, button, input, textarea { fon
 html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* Hero: text on the left, the portrait (with the same coffee animation) on the right */
-.h2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 24px 24px; padding: 40px 72px 40px 96px; min-height: 0; }
-.h2__title { margin: 0; max-width: 640px; font-size: 24px; line-height: 35.2px; font-weight: 400; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
+.h2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 24px 24px; padding: 40px 72px 40px 96px; min-height: calc(100svh - var(--navh, 74px)); }
+.h2__title { margin: 0; max-width: 700px; font-size: 24px; line-height: 35.2px; font-weight: 400; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
 .h2__prev { display: flex; align-items: center; gap: 6px; margin: 26px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
 .h2__prev span { white-space: pre; }
 .h2__photo { position: relative; width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 360.822 / 415.146; }
