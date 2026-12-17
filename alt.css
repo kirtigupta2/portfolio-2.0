@@ -48,3 +48,7 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 /* tags keep their own width (the text never wraps inside a tag); when there is not enough room a tag drops to the next line instead */
 .card__tags { flex-wrap: wrap; }
 .card__tags li { flex: none; white-space: nowrap; }
+
+/* the folder picture always keeps its own proportions: when the column gets narrower the whole folder scales down with it
+   (a fixed height used to crop the sides of the folder and left the tab hanging past its edge) */
+.card__image { height: auto !important; }
