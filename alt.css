@@ -23,9 +23,14 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 
 /* greeting laid out like a dictionary entry: round speaker button, big word, pronunciation underneath */
 .h2__greet { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; color: var(--text); }
-.h2__snd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 0; background: #F2711C; color: #F8F8FF; cursor: pointer; transition: filter .2s, transform .2s; }
-.h2__snd:hover { filter: brightness(1.08); transform: scale(1.04); }
 .h2__word { display: flex; flex-direction: column; gap: 4px; }
 .h2__name { font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -.005em; }
 .h2__pron { font-style: italic; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted, #6b6560); }
-@media (max-width: 600px) { .h2__snd { width: 48px; height: 48px; } .h2__name { font-size: 30px; line-height: 36px; white-space: nowrap; } .h2__greet { gap: 14px; } }
+@media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } .h2__name { font-size: 30px; line-height: 36px; white-space: nowrap; } .h2__greet { gap: 14px; } }
+
+/* speaker icon sits plain beside the word (no circle) */
+.h2__row { display: flex; align-items: center; gap: 12px; }
+.h2__snd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #F2711C; cursor: pointer; transition: transform .2s, filter .2s; }
+.h2__snd svg { width: 28px; height: 28px; }
+.h2__snd:hover { transform: scale(1.1); filter: brightness(1.1); }
+@media (max-width: 600px) { .h2__snd { width: 30px; height: 30px; } .h2__snd svg { width: 24px; height: 24px; } }
