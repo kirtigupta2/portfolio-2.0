@@ -9,6 +9,7 @@
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=20261217a">
   <link rel="stylesheet" href="typewriter.css?v=20261209c">
+  <link rel="stylesheet" href="alt.css?v=20261217a">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
     // (Links shared as kirtigupta.space/#work still open at Work, because only a reload is reset.)
@@ -35,7 +36,8 @@
       <nav class="nav__links" aria-label="Primary">
         <span class="nav__circle" id="nav-circle" aria-hidden="true"></span>
         <a class="nav__item nav__item--tab nav__item--active" href="#home" aria-current="page">Home</a>
-        <a class="nav__item" href="work.html">Work</a>
+        <a class="nav__item nav__item--tab" href="#work">Work</a>
+        <a class="nav__item nav__item--tab" href="#about">About</a>
         <a class="nav__item nav__item--tab" href="#contact">Contact</a>
         <a class="nav__item nav__item--more" href="assets/Kirti_Gupta_Resume.pdf?v=3" data-resume>Resume <img src="assets/arrow.svg" data-dark="assets/arrow.svg" data-light="assets/arrow-light.svg" width="18" height="18" alt=""></a>
         <button hidden class="nav__theme" id="theme-toggle" type="button" aria-label="Switch to the bright theme" aria-pressed="false"><img src="assets/theme-sun.svg" data-dark="assets/theme-sun.svg" data-light="assets/theme-sun-light.svg" width="20" height="20" alt=""></button>
@@ -43,31 +45,24 @@
     </div>
   </header>
   <div class="column">
-    <section class="hero" id="home">
-      <!-- The two words live inside the figure, so they keep the same position next to the portrait at every screen size -->
-      <div class="hero__figure">
-        <h1 class="hero__heading" id="hero-heading" aria-live="polite">
-          <span class="hero__title hero__title--a" id="hero-word-a">Welcome to</span>
-          <span class="hero__title hero__title--b" id="hero-word-b">Kirti’s portfolio</span>
-        </h1>
-        <div class="hero__ellipse" id="hero-ellipse" aria-hidden="true"></div>
+    <section class="h2" id="home">
+      <div class="h2__text">
+        <div class="h2__greet"><button class="h2__snd" id="h2-snd" type="button" aria-label="Hear how it is said"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><div class="h2__word"><span class="h2__name">khamma ghani</span><span class="h2__pron">Kham-ma Gha-ni, with a soft, breathy kh sound.</span></div></div>
+        <h1 class="h2__title">I’m Kirti Gupta, a Product Designer,<br>better known for making complicated things feel simple. I connect the pixels between human behaviour, business goals, and meaningful experiences.</h1>
+        <p class="h2__prev">prev a summer intern @ <span>Accenture Song</span><img src="assets/accenture-logo.png" width="17" height="17" alt="Accenture logo"></p>
+      </div>
+      <div class="h2__photo">
         <img class="hero__photo" fetchpriority="high" decoding="async" src="assets/hero-portrait.webp" alt="Portrait of Kirti holding a coffee cup">
         <img class="hero__photo hero__frame" data-src="assets/hero/1-pour.webp" decoding="async" alt=""><img class="hero__photo hero__frame" data-src="assets/hero/2-drop.webp" decoding="async" alt=""><img class="hero__photo hero__frame" data-src="assets/hero/3-look.webp" decoding="async" alt=""><img class="hero__photo hero__frame" data-src="assets/hero/4-lookup.webp" decoding="async" alt=""><img class="hero__photo hero__frame" data-src="assets/hero/5-sip.webp" decoding="async" alt=""><img class="hero__photo hero__frame" data-src="assets/hero/7-stand.webp" decoding="async" alt="">
       </div>
-      <div class="hero__arrow hero__arrow--a"><div class="hero__arrow-inner"><img src="assets/vector.svg" alt=""></div></div>
-      <div class="hero__arrow hero__arrow--b"><div class="hero__arrow-inner"><img src="assets/vector1.svg" alt=""></div></div>
-      <p class="hand hand--left">prev a summer intern @</p>
-      <p class="hand-group"><span class="hand-text">Accenture Song</span><img src="assets/accenture-logo.png" width="17" height="17" alt="Accenture logo"></p>
-      <p class="hand hand--right">I connect what <span class="mark">people need with what a business wants to achieve, then explore ideas, sketch them out, and build solutions</span> that bring&nbsp;the&nbsp;two&nbsp;together.</p>
     </section>
 
     <section class="projects projects--work" id="work">
       <div class="projects__header projects__header--work">
         <h2>Featured Projects</h2>
       </div>
-      <div class="projects__body projects__body--stacked">
+      <div class="projects__body">
         <div class="projects__grid" id="work-grid"></div>
-        <div class="stack" id="work-stack"></div>
       </div>
     </section>
 
@@ -221,71 +216,6 @@
 
   <script src="projects.js?v=20261207a"></script>
   <script>
-    // ---- Highlighter marker: sweeps over the .mark phrase, one stroke per rendered line ----
-    (function () {
-      const mark = document.querySelector('.mark');
-      const host = mark.closest('p');
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Tuning knobs
-      const START_DELAY = 900;   // ms after the page is ready
-      const SPEED = 0.75;        // px per ms the marker travels
-      const MIN_MS = 450, GAP_MS = 120;   // min stroke time / pause when "moving" to the next line
-      const EASE = 'cubic-bezier(.4,0,.2,1)';
-
-      let layer = host.querySelector('.marker-layer');
-      let animated = false;
-
-      function build() {
-        if (layer) layer.remove();
-        layer = document.createElement('span');
-        layer.className = 'marker-layer';
-        host.prepend(layer);
-        const hb = host.getBoundingClientRect();
-        const rects = [...mark.getClientRects()].filter(r => r.width > 2);
-        let t = START_DELAY;
-        rects.forEach((r, i) => {
-          const wrap = document.createElement('span');
-          wrap.className = 'marker-stroke';
-          // slight overshoot past the text and a touch taller than the line, like a real marker pass
-          const lh = parseFloat(getComputedStyle(host).lineHeight) || r.height;
-          const padX = 2, padY = (lh - r.height) / 2;   // rectangles are exactly one line tall, so they touch but never overlap
-          Object.assign(wrap.style, {
-            left: (r.left - hb.left - padX) + 'px',
-            top: (r.top - hb.top - padY) + 'px',
-            width: (r.width + padX * 2) + 'px',
-            height: (r.height + padY * 2) + 'px',
-          });
-          layer.append(wrap);
-          const dur = Math.max(MIN_MS, r.width / SPEED);
-          if (reduce || animated) {
-            wrap.style.clipPath = 'inset(0)';
-          } else {
-            wrap.animate(
-              [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
-              { duration: dur, delay: t, easing: EASE, fill: 'both' }
-            );
-            t += dur + GAP_MS;
-          }
-        });
-        if (!reduce && !animated) setTimeout(() => dispatchEvent(new Event('highlight-done')), t - GAP_MS);
-        else if (!animated) dispatchEvent(new Event('highlight-done'));
-        // The red ring's gradient makes one full turn over the same time the text is being highlighted
-        const ring = document.getElementById('hero-ellipse');
-        if (ring && !reduce && !animated && ring.animate) {
-          ring.animate([{ '--g': '0deg' }, { '--g': '360deg' }],
-            { duration: Math.max(600, t - GAP_MS - START_DELAY), delay: START_DELAY, easing: 'linear', fill: 'both' });
-        }
-      }
-
-      // Build after fonts load so line breaks are final, then replay only once.
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
-        build();
-        animated = true;
-        let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
-      });
-    })();
-
-
     // ---- Theme: the sun button switches between the dark and bright Figma themes (remembered in localStorage) ----
     (function () {
       const root = document.documentElement, btn = document.getElementById('theme-toggle');
@@ -305,31 +235,6 @@
         try { localStorage.setItem('theme', next); } catch (e) {}
         setTimeout(() => root.classList.remove('theme-anim'), 500);
       });
-    })();
-
-    // ---- 3 seconds after the page loads, the hero words change: "Welcome to / Kirti's portfolio" -> "Product / Designer" ----
-    (function () {
-      const a = document.getElementById('hero-word-a'), b = document.getElementById('hero-word-b');
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const FALLBACK = reduce ? 3000 : 6000;                // safety net (ms after load) if the hero frames never play (reduced motion, slow load)
-      function swap(el, text, left, wait, cls) {
-        const apply = () => { el.textContent = text; if (left) el.style.left = left; if (cls) el.classList.add(cls); };
-        if (reduce) { setTimeout(apply, wait); return; }
-        setTimeout(() => {
-          el.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-16px)' }],
-                     { duration: 380, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).finished.then(() => {
-            apply();                                        // new word + its Figma position, swapped while invisible
-            el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }],
-                       { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
-          });
-        }, wait);
-      }
-      // The words change the moment the hero photo reaches its 4th frame ("looking up"): the hero script below fires 'hero:lookup'.
-      let changed = false;
-      const start = () => { if (changed) return; changed = true; swap(a, 'Product', null, 0, 'is-product'); swap(b, 'Designer', null, 120, 'is-designer'); };
-      document.addEventListener('hero:lookup', start, { once: true });
-      const arm = () => setTimeout(start, FALLBACK);
-      document.readyState === 'complete' ? arm() : addEventListener('load', arm, { once: true });
     })();
 
     // Nav: Home / Work swap on click (scrolling manually never changes the tab, except back at the very top).
@@ -352,18 +257,17 @@
       circleItem = item;
       const lr = links.getBoundingClientRect(), r = item.getBoundingClientRect();
       // the ring is 17px wider / 12px taller than the word on each side at full size, and shrinks when the items sit closer together
-      const gap = parseFloat(getComputedStyle(links).columnGap) || 31;
-      const px = gap >= 31 ? 17 : Math.max(4, Math.round(gap / 2 - 1)), py = Math.round(12 * px / 17);
+      // underline: a 3px line just under the word
       Object.assign(circle.style, {
-        left: (r.left - lr.left - px) + 'px', top: (r.top - lr.top - py) + 'px',
-        width: (r.width + 2 * px) + 'px', height: (r.height + 2 * py + 2) + 'px', opacity: 1 });
+        left: (r.left - lr.left) + 'px', top: (r.bottom - lr.top + 2) + 'px',
+        width: r.width + 'px', height: '3px', opacity: 1 });
     }
     function drawCircle(item) {
       placeCircle(item);
       if (circleAnim) circleAnim.cancel();
       if (noMotion || !circle.animate) return;
       // the pen draws the ring all the way round, then the last bit of overlap fades in (like the reference video)
-      circleAnim = circle.animate([{ '--p': '0deg' }, { '--p': '372deg' }], { duration: 650, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+      circleAnim = circle.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 450, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
     }
     // back at the very top the circle simply sits on Home again
     function hideCircle() { if (circleAnim) circleAnim.cancel(); placeCircle(tabs[0]); }
@@ -392,147 +296,16 @@
     addEventListener('resize', keep);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(keep);
 
-    // Project cards (content from the Figma file)
-    const PROJECTS = PORTFOLIO.featured();   // the three featured projects, Vitta first (PromptKit is on the Work page only)
+    // Featured projects: every project in a 2 x 2 grid (one column on phones)
     const tpl = document.getElementById('card');
     const grid = document.getElementById('work-grid');
-    // Keep the hover tabs aligned when the card images shrink (cards narrower than 566px)
     function fitTabs() { document.querySelectorAll('.card__media').forEach(m => { m.style.setProperty('--z', Math.min(1, m.clientWidth / 566)); if (m.dataset.k) m.style.marginBottom = (-m.offsetHeight * (1 - m.dataset.k)) + 'px'; }); }
+    PORTFOLIO.projects.forEach(p => grid.append(PORTFOLIO.buildCard(p, tpl)));
     if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(grid); else addEventListener('resize', fitTabs);
-    // ---- A small wooden stick follows the cursor while it is over a project ----
-    // One shared element; attachStick(elements, projectIndex) turns it on over those elements. Skipped on touch screens.
-    // In the stacked layout it only shows over the front project (a still cursor over a folder that has scrolled behind others must not keep it on).
-    const stickMQ = matchMedia('(hover: hover) and (pointer: fine)'), stickCalm = matchMedia('(prefers-reduced-motion: reduce)');
-    const wand = { el: null, x: 0, y: 0, tx: 0, ty: 0, on: false, raf: 0, off: 0, inside: -1, front: -1 };   // inside = project under the pointer, front = project at the front of the stack (-1 = no stack)
-    function stickFrame() {
-      const k = stickCalm.matches ? 1 : 0.2;                // glides after the cursor (instant for reduced motion)
-      wand.x += (wand.tx - wand.x) * k; wand.y += (wand.ty - wand.y) * k;
-      wand.el.style.transform = 'translate3d(' + wand.x.toFixed(1) + 'px,' + wand.y.toFixed(1) + 'px,0)';
-      wand.raf = (wand.on || Math.abs(wand.tx - wand.x) > .3 || Math.abs(wand.ty - wand.y) > .3) ? requestAnimationFrame(stickFrame) : 0;
-    }
-    function stickAim(e) { wand.tx = e.clientX + 16; wand.ty = e.clientY + 14; }   // sits just below and right of the pointer
-    function stickSync() {
-      const want = wand.inside >= 0 && (wand.front < 0 || wand.inside === wand.front);
-      if (want && !wand.on) { wand.x = wand.tx; wand.y = wand.ty; wand.on = true; wand.el.classList.add('is-on'); if (!wand.raf) wand.raf = requestAnimationFrame(stickFrame); }
-      else if (!want && wand.on) { wand.on = false; wand.el.classList.remove('is-on'); }
-    }
-    function attachStick(els, idx) {
-      if (!stickMQ.matches) return;
-      if (!wand.el) {
-        wand.el = document.createElement('div'); wand.el.className = 'stick'; wand.el.setAttribute('aria-hidden', 'true');
-        wand.el.innerHTML = '<img src="assets/stick-label.webp" alt="" width="200" height="44">'; document.body.append(wand.el);
-        document.addEventListener('stack:front', e => { wand.front = e.detail; stickSync(); });
-      }
-      els.forEach(el => {
-        el.addEventListener('pointerenter', e => { clearTimeout(wand.off); stickAim(e); wand.inside = idx; stickSync(); });
-        el.addEventListener('pointermove', stickAim);
-        el.addEventListener('pointerleave', () => {          // a short delay so moving from the folder onto its text (or onto the next card) does not blink
-          clearTimeout(wand.off);
-          wand.off = setTimeout(() => { if (wand.inside === idx) { wand.inside = -1; stickSync(); } }, 60);
-        });
-      });
-    }
-
-    function buildCard(p) { return PORTFOLIO.buildCard(p, tpl); }
-    // "View all work": opens the Work page with every project
-    function makeAllLink() {
-      const a = document.createElement('a'); a.className = 'work-all'; a.href = 'work.html';
-      a.innerHTML = 'View all work <img src="assets/arrow.svg" width="18" height="18" alt="">'; return a;
-    }
-
-    // ---- Desktop / tablet: the folders stack up as you scroll ----
-    // A tall track holds a pinned stage. Scrolling moves a progress value t from 0 to (projects - 1):
-    // the next folder peeks in from below, rises over the one before it, the older folders step up so their tabs stay visible,
-    // and the text on the right changes through an animation. At the end all the folders sit stacked like a pile.
-    function buildStack() {
-      const root = document.getElementById('work-stack'), N = PROJECTS.length;
-      root.style.setProperty('--n', N);
-      root.innerHTML = '<div class="stack__pin"><div class="stack__scene"><div class="stack__folders"></div><div class="stack__texts"></div></div></div>';
-      const fold = root.querySelector('.stack__folders'), texts = root.querySelector('.stack__texts');
-      const allLink = makeAllLink(); root.querySelector('.stack__pin').append(allLink);
-      const items = PROJECTS.map(p => {
-        const card = buildCard(p).querySelector('.card');
-        const text = document.createElement('div'); text.className = 'stack__text';
-        text.append(card.querySelector('.card__titles'), card.querySelector('.card__desc'), card.querySelector('.card__footer'));
-        if (p.href) {                                       // the text is a link to the case study too, and lifts the folder's tab like hovering the folder does
-          const a = document.createElement('a');
-          a.className = 'card__link'; a.href = p.href; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true');   // the folder's own link is the one for keyboards and screen readers
-          text.append(a);
-          text.addEventListener('pointerenter', () => card.classList.add('is-hover'));
-          text.addEventListener('pointerleave', () => card.classList.remove('is-hover'));
-        }
-        card.classList.add('sf'); fold.append(card); texts.append(text);
-        attachStick([card, text], PROJECTS.indexOf(p));
-        return { card, text };
-      });
-      const STEP = 22;                                      // px each older folder steps up when a new one lands on it
-      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-      const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-      const pin = root.querySelector('.stack__pin');
-      const snaps = PROJECTS.map(() => { const a = document.createElement('span'); a.className = 'stack__snap'; a.setAttribute('aria-hidden', 'true'); root.append(a); return a; });
-      const scene = root.querySelector('.stack__scene');
-      let H = 0, per = 1, hid = 0, peekY = 0, stick = 74, queued = false, front = -1;
-      function measure() {
-        stick = parseFloat(getComputedStyle(pin).top) || 74;                   // where the stage pins (right under the nav)
-        const P = pin.getBoundingClientRect().height, PEEK = 96;               // PEEK = how much of the next folder shows at the bottom edge of the screen
-        const topPad = 89;                                                      // the folder tab sits 80px under the line below the "Featured Projects" heading
-        scene.style.paddingTop = topPad + 'px';
-        peekY = P - PEEK - topPad;
-        allLink.style.top = (topPad + H + 28) + 'px';                        // just under the last folder, inside the 100px gap above "About my process"
-        // the bottom of the last folder ends up 100px above the top of the words "About my process" (as you see them on screen):
-        // the picture has ~5px of margin under the folder and the heading text starts ~5px under its box, so the boxes are 90px apart
-        const aboutHead = document.querySelector('#about .projects__header h2');
-        if (aboutHead) {
-          root.style.marginBottom = '0px';
-          const extra = aboutHead.getBoundingClientRect().top - root.getBoundingClientRect().bottom;   // space that already sits between the end of the stage and the heading
-          root.style.marginBottom = (90 - (P - topPad - H) - extra).toFixed(1) + 'px';
-        }
-        snaps.forEach((a, i) => { a.style.top = (i * per) + 'px'; a.style.scrollMarginTop = stick + 'px'; });
-        H = fold.getBoundingClientRect().height; per = Math.max(300, innerHeight * 0.8);
-        hid = P - topPad + 40;                                                  // far enough down to be out of sight below the screen
-        render();
-      }
-      function render() {
-        queued = false;
-        const tt = clamp((stick - root.getBoundingClientRect().top) / per, 0, N - 1);
-        const f = Math.round(tt);                           // the front project: its tab rises and shows its number, whatever the cursor is doing
-        if (f !== front) {
-          front = f;
-          items.forEach((it, i) => it.card.classList.toggle('is-front', i === f));
-          allLink.classList.toggle('is-shown', f === N - 1);                 // "View all work" appears with the last project
-          document.dispatchEvent(new CustomEvent('stack:front', { detail: f }));
-        }
-        items.forEach((it, i) => {
-          let y = 0;
-          if (i > 0) {                                      // folder i: hidden below -> peeks under the folder above -> rises onto the pile
-            const u = tt - (i - 1), peek = peekY;
-            y = u <= -1 ? hid : u < 0 ? hid + (peek - hid) * (u + 1) : u < 1 ? peek * (1 - ease(u)) : 0;
-          }
-          let up = 0; for (let j = i + 1; j < N; j++) up += ease(clamp(tt - (j - 1), 0, 1));
-          it.card.style.transform = 'translate3d(0,' + (y - up * STEP).toFixed(2) + 'px,0)';
-          const d = tt - i;                                 // text: the old one lifts away and fades, the new one rises in
-          const o = d >= 0 ? clamp(1 - d / .4, 0, 1) : clamp(1 + d / .4, 0, 1);
-          const ty = (d >= 0 ? -1 : 1) * 28 * clamp(Math.abs(d) / .4, 0, 1);
-          it.text.style.opacity = o.toFixed(3);
-          it.text.style.transform = 'translate3d(0,' + ty.toFixed(2) + 'px,0)';
-          it.text.style.visibility = o > .01 ? 'visible' : 'hidden';
-        });
-      }
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
-      addEventListener('scroll', queue, { passive: true });
-      addEventListener('resize', measure);
-      if (window.ResizeObserver) new ResizeObserver(() => { fitTabs(); measure(); }).observe(root);
-      measure();
-    }
-    const stackMQ = matchMedia('(min-width: 801px) and (prefers-reduced-motion: no-preference)');
-    let gridBuilt = false, stackBuilt = false;
-    function ensureLayout() {
-      if (stackMQ.matches) { if (!stackBuilt) { stackBuilt = true; buildStack(); } }
-      else if (!gridBuilt) { gridBuilt = true; const l = makeAllLink(); l.classList.add('work-all--static'); grid.after(l); PROJECTS.forEach(p => { const frag = buildCard(p), card = frag.querySelector('.card'); grid.append(frag); attachStick([card], PROJECTS.indexOf(p)); }); }
-      fitTabs();
-    }
-    stackMQ.addEventListener('change', ensureLayout);
-    ensureLayout();
+    fitTabs();
+    // the speaker beside the greeting says it aloud (where the browser can speak)
+    (function () { const b = document.getElementById('h2-snd'); if (!b) return;
+      b.addEventListener('click', () => { try { const u = new SpeechSynthesisUtterance('Khamma ghani'); u.lang = 'hi-IN'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }); })();
   </script>
   <script src="resume.js?v=20261130i"></script>
   <script src="about-scene.js?v=20261130i"></script>

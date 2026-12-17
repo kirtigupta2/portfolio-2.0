@@ -1,0 +1,31 @@
+/* Montserrat Alternates everywhere, and the new hero */
+@font-face { font-family: 'Montserrat Alternates'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/montserrat-alternates-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat Alternates'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/montserrat-alternates-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat Alternates'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/montserrat-alternates-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat Alternates'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/montserrat-alternates-latin-700-normal.woff2) format('woff2'); }
+html, body, body *, body *::before, body *::after, button, input, textarea { font-family: 'Montserrat Alternates', system-ui, sans-serif !important; }
+html { --hand: 'Montserrat Alternates', sans-serif; }
+
+/* Hero: text on the left, the portrait (with the same coffee animation) on the right */
+.h2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 24px 24px; padding: 40px 72px 40px 96px; min-height: 0; }
+.h2__title { margin: 0; max-width: 640px; font-size: 24px; line-height: 35.2px; font-weight: 400; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
+.h2__prev { display: flex; align-items: center; gap: 6px; margin: 26px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
+.h2__prev span { white-space: pre; }
+.h2__photo { position: relative; width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 360.822 / 415.146; }
+@media (max-width: 900px) { .h2 { grid-template-columns: 1fr; padding: 40px 24px 56px; min-height: 0; } .h2__photo { order: -1; max-width: 290px; } .h2__greet { font-size: 24px; } }
+
+/* the wider font wraps the Contact text onto more lines: give the email box room */
+#contact .c-sub { font-size: 17px; line-height: 25px; max-width: 460px; }
+#contact .c-mail { margin-top: 28px; }
+
+/* nav highlight is an underline now, not the red ring */
+.nav__circle { background: #F2711C !important; -webkit-mask: none !important; mask: none !important; border-radius: 2px; transform-origin: left center; }
+
+/* greeting laid out like a dictionary entry: round speaker button, big word, pronunciation underneath */
+.h2__greet { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; color: var(--text); }
+.h2__snd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 0; background: #3B6FE8; color: #F8F8FF; cursor: pointer; transition: filter .2s, transform .2s; }
+.h2__snd:hover { filter: brightness(1.08); transform: scale(1.04); }
+.h2__word { display: flex; flex-direction: column; gap: 4px; }
+.h2__name { font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -.005em; }
+.h2__pron { font-style: italic; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted, #6b6560); }
+@media (max-width: 600px) { .h2__snd { width: 48px; height: 48px; } .h2__name { font-size: 30px; line-height: 36px; white-space: nowrap; } .h2__greet { gap: 14px; } }
