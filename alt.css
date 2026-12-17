@@ -9,8 +9,9 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 /* Hero: text on the left, the portrait (with the same coffee animation) on the right */
 .h2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 24px 24px; padding: 40px 72px 40px 96px; min-height: calc(100svh - var(--navh, 74px)); }
 .h2__title { margin: 0; max-width: 700px; font-size: 24px; line-height: 35.2px; font-weight: 500; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
-.h2__prev { display: flex; align-items: center; gap: 6px; margin: 26px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
-.h2__prev span { white-space: pre; }
+.h2__prev { display: block; margin: 26px 0 0; font-size: 18px; line-height: 26px; font-weight: 500; color: var(--text); }
+.h2__co { white-space: nowrap; }   /* "@ Accenture Song" and its logo always stay together on one line */
+.h2__co img { display: inline-block; margin-left: 6px; vertical-align: -3px; }
 .h2__photo { position: relative; width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 360.822 / 415.146; }
 @media (max-width: 900px) { .h2 { grid-template-columns: 1fr; padding: 40px 24px 56px; min-height: 0; } .h2__photo { order: -1; max-width: 290px; } .h2__greet { font-size: 24px; } }
 
