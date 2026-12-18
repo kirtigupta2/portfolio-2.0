@@ -183,7 +183,7 @@
 .tools img { display: block; width: auto; height: 18px; flex: 0 0 auto; }
 
 /* Breezy: the details as four equal cards with the same gap between them; the cover picture is smaller than the column */
-.cs-cover { max-width: 820px; }
+.cs-cover { max-width: none; aspect-ratio: 1025 / 491; object-fit: cover; object-position: center top; border-radius: 12px; }
 .cs-meta--cards { border: 0; padding: 0; margin-top: 36px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .cs-meta--cards > div { display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 20px 22px 22px; border: 1px solid #C4BFCB; border-radius: 12px; background: transparent; }
 .cs-meta--cards dt { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
@@ -217,3 +217,20 @@
 .cs-meta--cards .tools li span { min-width: 0; overflow-wrap: normal; word-break: normal; }
 .cs-meta--cards .tools li { flex-wrap: nowrap; }
 .cs-meta--cards .tools li img { flex: none; }
+
+/* compact cards: as short as the content allows. The Tools card gets the widest column so the chips sit side by side (Claude next to FigJam) and wrap by themselves when the screen is narrower */
+@media (min-width: 701px) {
+  .cs-meta--cards { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.7fr); align-items: stretch; }
+  .cs-meta--cards > div { padding: 12px 14px 14px; gap: 8px; }
+  .cs-meta--cards dt { font-size: 12.5px; line-height: 16px; }
+  .cs-meta--cards dd { font-size: 14px; line-height: 20px; }
+  .cs-meta--cards .tools { gap: 5px; }
+  .cs-meta--cards .tools li { gap: 6px; padding: 2px 8px 2px 6px; border-radius: 7px; font-size: 12.5px; line-height: 18px; }
+  .cs-meta--cards .tools img { height: 15px; }
+  .cs-meta--cards .tools img[src$="vercel.svg"] { height: 13px; width: 15px; }
+  .cs-meta--cards .dur { gap: 4px; }
+  .cs-meta--cards .dur__row { line-height: 16px; }
+  .cs-meta--cards .dur__row b { font-size: 13px; }
+  .cs-meta--cards .dur__row span { font-size: 12px; }
+  .cs-meta--cards .dur__bar { height: 6px; margin-bottom: 2px; }
+}
