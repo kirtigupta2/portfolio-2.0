@@ -21,6 +21,7 @@
     setActive(t.id); closeToc();
   }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeToc(); });
+  if (!links.length) return;   // a page with no sections yet: the index icon and sheet still open and close, there is just nothing to highlight
   // The active entry is the last section whose top has passed the reading line (just under the nav)
   let ticking = false;
   function spy() {

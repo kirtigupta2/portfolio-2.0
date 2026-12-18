@@ -162,3 +162,58 @@
 .cs-cover { display: block; width: 100%; height: auto; margin: 32px 0 0; }
 .cs-cover + .cs-meta { margin-top: 40px; }
 @media (max-width: 560px) { .cs-cover { margin-top: 24px; } .cs-cover + .cs-meta { margin-top: 28px; } }
+
+/* Duration as a bar scale: the planned time is the full bar (one tick per week), the time it actually took is the purple bar */
+.dur { display: grid; gap: 6px; max-width: 210px; }
+.dur__row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; line-height: 18px; }
+.dur__row span { font-size: 13px; color: var(--muted); }
+.dur__row b { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.dur__bar { position: relative; height: 8px; border-radius: 4px; background: #FBE6D8; overflow: hidden; margin-bottom: 4px; }
+.dur__bar::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent calc(33.333% - 1px), var(--bg) calc(33.333% - 1px), var(--bg) calc(33.333% + 1px), transparent calc(33.333% + 1px),
+    transparent calc(66.666% - 1px), var(--bg) calc(66.666% - 1px), var(--bg) calc(66.666% + 1px), transparent calc(66.666% + 1px)); }
+.dur__bar i { display: block; height: 100%; width: var(--w); border-radius: 4px; background: #F7C29A; transform-origin: left center; animation: dur-grow .9s cubic-bezier(.2, .7, .2, 1) both; }
+.dur__bar--done i { background: #F2711C; animation-delay: .15s; }
+@keyframes dur-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .dur__bar i { animation: none; } }
+
+/* Tools: each one with its logo */
+.tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px 5px 8px; border: 1px dashed var(--border); border-radius: 8px; font-size: 14px; line-height: 20px; color: var(--text); white-space: nowrap; }
+.tools img { display: block; width: auto; height: 18px; flex: 0 0 auto; }
+
+/* Breezy: the details as four equal cards with the same gap between them; the cover picture is smaller than the column */
+.cs-cover { max-width: 620px; }
+.cs-meta--cards { border: 0; padding: 0; margin-top: 36px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.cs-meta--cards > div { display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 20px 22px 22px; border: 1px solid #C4BFCB; border-radius: 12px; background: transparent; }
+.cs-meta--cards dt { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.cs-meta--cards dd { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text); }
+.cs-meta--cards .dur { max-width: none; }
+.cs-meta--cards .tools { gap: 6px; }
+.tools img[src$="vercel.svg"] { height: 16px; width: 18.5px; }
+.cs-cover { margin-left: auto; margin-right: auto; }
+
+/* all four cards stay in one row; as the column narrows they tighten up, and the tool chips (logo and name, as before) wrap inside their box */
+@media (max-width: 1359px) {
+  .cs-meta--cards { gap: 14px; }
+  .cs-meta--cards > div { padding: 16px 16px 18px; gap: 10px; }
+  .cs-meta--cards dd { font-size: 14px; line-height: 21px; }
+  .cs-meta--cards .tools { gap: 6px; }
+  .cs-meta--cards .dur__row b { font-size: 13px; }
+  .cs-meta--cards .dur__row span { font-size: 12px; }
+}
+@media (max-width: 700px) { .cs-meta--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cs-meta--cards { grid-template-columns: 1fr; gap: 14px; } .cs-cover { max-width: none; } }
+.cs-meta--cards .dur__row { flex-wrap: wrap; gap: 0 10px; }
+.cs-meta--cards dd { overflow-wrap: break-word; }
+@media (max-width: 1100px) {
+  .cs-meta--cards > div { padding: 14px 13px 16px; }
+  .cs-meta--cards dd { font-size: 13.5px; line-height: 20px; }
+  .cs-meta--cards dt { font-size: 13px; }
+}
+
+/* the tool chips keep their look and simply wrap inside the box: onto the next row, and the name onto a second line if the box is very narrow */
+.cs-meta--cards .tools li { white-space: normal; max-width: 100%; }
+.cs-meta--cards .tools li span { min-width: 0; overflow-wrap: normal; word-break: normal; }
+.cs-meta--cards .tools li { flex-wrap: nowrap; }
+.cs-meta--cards .tools li img { flex: none; }
