@@ -95,3 +95,16 @@
   if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(grid); else addEventListener('resize', fitTabs);
   fitTabs();
 })();
+
+/* the contents list stays 100px from the left edge of the screen: on wide screens it steps out to the left of the page column by whatever it takes */
+(() => {
+  const cs = document.querySelector('.cs'), toc = document.querySelector('.cs-toc');
+  if (!cs || !toc) return;
+  const fit = () => {
+    cs.style.removeProperty('--toc-shift');
+    if (innerWidth <= 1000) return;
+    const left = toc.getBoundingClientRect().left;
+    if (left > 100.5) cs.style.setProperty('--toc-shift', (100 - left) + 'px');
+  };
+  fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();

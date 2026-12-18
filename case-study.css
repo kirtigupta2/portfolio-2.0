@@ -14,7 +14,7 @@
 .cs-main { min-width: 0; }
 .cs-crumb { margin: 0 0 20px; font-size: 16px; color: var(--muted); }
 .cs-crumb a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.cs-title { margin: 0; font-family: Roboto, system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.01em; color: var(--text); max-width: none; text-wrap: pretty; }
+.cs-title { margin: 0; font-family: Roboto, system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -.01em; color: var(--text); max-width: none; text-wrap: pretty; }
 .cs-sub { margin: 22px 0 0; max-width: none; text-wrap: pretty; font-size: 21px; line-height: 31px; color: var(--body); }
 
 .cs-meta { margin: 40px 0 0; padding: 24px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
@@ -143,3 +143,22 @@
 @media (prefers-reduced-motion: reduce) { .rs-bar i { transition: none; } }
 .rs-theme q::before, .rs-theme q::after { content: none; }
 .rs-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: var(--c); }
+
+/* the contents list sits 100px from the left edge of the screen. On narrow screens that comes from extra left padding on the page
+   (the text column gives up that room); on wide screens the page's own margin is bigger, so the list steps out to the left into it. */
+@media (min-width: 1001px) {
+  .cs { padding-left: clamp(20px, calc(100px - (100% - 1280px) / 2), 100px); }
+  .cs-toc { margin-left: var(--toc-shift, 0px); }
+}
+
+/* the Summary box is gone: the first group of images now follows the meta row directly */
+.cs-meta + .cs-group { margin-top: 40px; }
+@media (max-width: 560px) { .cs-meta + .cs-group { margin-top: 28px; } }
+.cs-meta + .cs-group img:first-child { border-radius: 12px 12px 0 0; }
+@media (max-width: 560px) { .cs-meta + .cs-group img:first-child { border-radius: 8px 8px 0 0; } }
+.cs-main .cs-meta + .rs-sec { margin-top: 56px; }
+
+/* the cover picture under the heading (Breezy) */
+.cs-cover { display: block; width: 100%; height: auto; margin: 32px 0 0; }
+.cs-cover + .cs-meta { margin-top: 40px; }
+@media (max-width: 560px) { .cs-cover { margin-top: 24px; } .cs-cover + .cs-meta { margin-top: 28px; } }
