@@ -265,3 +265,18 @@
 .cs-details + .cs-cover { margin-top: 40px; }
 @media (max-width: 560px) { .cs-details + .cs-cover { margin-top: 28px; } }
 @media (prefers-reduced-motion: reduce) { .cs-details > summary::after { transition: none; } }
+
+/* My role sits inside Project metadata, smaller */
+.cs-details .cs-role { margin-top: 24px; }
+.cs-details .cs-role h2 { margin: 0 0 6px; font-size: 14px; line-height: 20px; }
+.cs-details .cs-role p { font-size: 16px; line-height: 24px; }
+@media (max-width: 560px) { .cs-details .cs-role { margin-top: 20px; } }
+
+/* About the project: the heading comes after the cover picture; below it a smaller picture and smaller text */
+.cs-about { display: block; margin-top: 48px; }
+.cs-about__h { margin: 0 0 16px; font-weight: 500; font-size: 18px; line-height: 27px; color: var(--muted); }
+.cs-about__row { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: center; }
+.cs-about__img { width: 100%; }
+.cs-about__text p { font-size: 16px; line-height: 24px; margin: 0; }
+@media (max-width: 800px) { .cs-about__row { grid-template-columns: 1fr; gap: 20px; } .cs-about__img { max-width: 340px; } }
+@media (max-width: 560px) { .cs-about { margin-top: 36px; } .cs-about__img { max-width: none; } }

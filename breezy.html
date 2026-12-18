@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261218zo">
+  <link rel="stylesheet" href="case-study.css?v=20261218zr">
   <link rel="stylesheet" href="alt.css?v=20261218zg">
 </head>
 <body class="cs-page">
@@ -30,7 +30,7 @@
     <aside class="cs-toc" id="toc" aria-label="Case study index">
       <p class="cs-toc__label">Index</p>
       <ol>
-        <li><a href="#role" class="is-active">My role</a></li>
+        <li><a href="#metadata" class="is-active">Project metadata</a></li>
         <li><a href="#project">About the project</a></li>
       </ol>
     </aside>
@@ -40,7 +40,7 @@
       <h1 class="cs-title">Breezy: A breath-controlled game for&nbsp;children</h1>
       <p class="cs-sub">Making breathing exercises playful for children aged 5–10 to manage mild breathing difficulties, ease pre-test anxiety, and encourage regular practice.</p>
 
-      <details class="cs-details" open>
+      <details class="cs-details" id="metadata" data-title="Project metadata" open>
         <summary>Project metadata</summary>
         <dl class="cs-meta cs-meta--cards">
           <div><dt>Scope</dt><dd>Child Computer Interaction (CCI), Tangible &amp; Embedded System&nbsp;Design</dd></div>
@@ -63,21 +63,24 @@
             </ul>
           </dd></div>
         </dl>
+
+        <div class="cs-role">
+          <h2>My role</h2>
+          <p>I contributed to the end-to-end product experience, owning experience mapping, information architecture, breath-driven gameplay, UI guidelines, and packaging.</p>
+        </div>
       </details>
       <img class="cs-cover" src="assets/breezy/cover.webp" width="2000" height="1077" alt="Breathe easy with Breezy! A tablet showing the game's theatre stage, with an owl, a frog and a butterfly around it, on a blue paper-textured sky with clouds and a sun.">
 
 
 
-      <section class="cs-group cs-role" id="role" data-title="My role">
-        <h2>My role</h2>
-        <p>I contributed to the end-to-end product experience, owning experience mapping, information architecture, breath-driven gameplay, UI guidelines, and packaging.</p>
-      </section>
 
       <section class="cs-group cs-about" id="project" data-title="About the project">
-        <img class="cs-about__img" src="assets/breezy/about.webp" width="1656" height="1296" alt="A child blowing into the Breezy flute while a parent and grandparent watch, with the game on a laptop and the paper packaging and step cards on the table">
-        <div class="cs-about__text">
-          <h2>About the project</h2>
-          <p>Children aged 5–10 experiencing mild breathing difficulties and pre-clinical test anxiety often find breathing exercises monotonous and difficult to adhere to. Breezy addresses this through four breath-driven games and a flute-inspired controller, transforming repetitive exercises into playful, skill-building experiences that encourage consistent practice.</p>
+        <h2 class="cs-about__h">About the project</h2>
+        <div class="cs-about__row">
+          <img class="cs-about__img" src="assets/breezy/about.webp" width="1656" height="1296" alt="A child blowing into the Breezy flute while a parent and grandparent watch, with the game on a laptop and the paper packaging and step cards on the table">
+          <div class="cs-about__text">
+          <p>Children aged 5–10 with mild breathing difficulties and pre-clinical test anxiety find breathing exercises monotonous and difficult to adhere to. Breezy transforms them into playful, skill-building experiences through four breath-driven games and a flute-inspired controller, encouraging consistent practice.</p>
+          </div>
         </div>
       </section>
 
