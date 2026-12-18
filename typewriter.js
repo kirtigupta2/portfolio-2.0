@@ -24,10 +24,7 @@
     const sec = document.getElementById('contact'), board = document.getElementById('c-board'), boardWrap = document.getElementById('c-boardwrap');
     const NARROW = matchMedia('(max-width: 700px)');
     function fit() {
-      if (innerWidth >= 900) {
-        const bs = Math.min(1, boardWrap.clientWidth / 1280);          // the 1280 x 482 board scales down together on narrower screens
-        board.style.transform = 'scale(' + bs + ')'; boardWrap.style.height = (482 * bs) + 'px';
-      } else { board.style.transform = ''; boardWrap.style.height = ''; }
+      board.style.transform = ''; boardWrap.style.height = '';          // the contact section is plain text and buttons now: nothing to scale
       if (modal.hidden) return;
       const nar = NARROW.matches, BW = nar ? 420 : 972, BH = nar ? 780 : 567, TS = nar ? 0.7 : 0.621;
       const bs = Math.min((modal.clientWidth - 32) / BW, (modal.clientHeight - 32) / BH, 1.4);
@@ -94,14 +91,13 @@
       whoosh() { noise(.7, 1100, .4, .3); },
       crunch() { for (let i = 0; i < 7; i++) noise(.05 + Math.random() * .05, 700 + Math.random() * 2500, .8, .4, i * .07); }
     };
-    const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#1b2a5a"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#a1122a" stroke-width="2" stroke-linecap="round"/></svg>';
-    const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#1b2a5a"/><path d="M16 9l5 6M21 9l-5 6" stroke="#a1122a" stroke-width="2" stroke-linecap="round"/></svg>';
+    const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     function sndIcon() { sndBtn.innerHTML = soundOn ? ICON_ON : ICON_OFF; sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.setAttribute('aria-label', soundOn ? 'Sound on' : 'Sound off'); }
     sndIcon();
     sndBtn.addEventListener('click', e => { e.stopPropagation(); soundOn = !soundOn; sndIcon(); });
-    // "send" and "write again" are drawn as cut-out letters, like a ransom note
-    function ransom(btn, word) { btn.innerHTML = ''; word.split('').forEach(ch => { const s = document.createElement('span'); s.className = 'rl' + (ch === ' ' ? ' rl--sp' : ''); s.textContent = ch === ' ' ? '\u00a0' : ch; btn.appendChild(s); }); }
-    ransom(sendBtn, 'send'); ransom(againBtn, 'write again');
+    // "Send" and "Write again" are plain buttons in the portfolio's style
+    sendBtn.textContent = 'Send'; againBtn.textContent = 'Write again';
 
     /* ---------- the letter ---------- */
     // The letter has three parts, typed in this order (Enter moves on): your name, your email, then the message.
