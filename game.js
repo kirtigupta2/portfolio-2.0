@@ -176,7 +176,8 @@
   }
   function fright() {
     S.frightT = FRIGHT_TIME; S.chain = 200;
-    ghosts.forEach(g => { if (g.mode === 'roam') { if (!g.fright) reverse(g); g.fright = true; } });
+    // every ghost that is not just eyes gets scared, also the ones still dozing in the house or on their way out
+    ghosts.forEach(g => { if (g.mode === 'eyes') return; if (g.mode === 'roam' && !g.fright) reverse(g); g.fright = true; });
   }
 
   function decideGhost(g) {
@@ -502,7 +503,7 @@
     sp.img.src = sp.src;
   });
   const CELL_PX = 120;
-  function drawGhostSprite(g, sp, time) {
+  function drawGhostSprite(g, sp, time) {   // sp may be swapped for the shared scared look
     const q = pos(g);
     const y = q.y + (g.mode === 'house' && !sp.rows.sleep ? Math.sin(time * 5 + g.id) * .07 : 0);
     if (g.dx) g.fx = g.dx;
@@ -513,7 +514,9 @@
       col = seq[Math.min(seq.length - 1, Math.floor(g.eyesT * seq.length / 1.5))];
     }
     else if (g.fright) {
-      row = sp.rows.fright; col = Math.floor(time * 10) % sp.cols;
+      // every ghost turns the same scared blue, so they all clearly read as frightened
+      const fs = GHOST_SPRITES[1].ok ? GHOST_SPRITES[1] : sp;
+      sp = fs; row = fs.rows.fright; col = Math.floor(time * 10) % fs.cols;
       if (S.frightT < 2.2 && Math.floor(time * 5) % 2 === 0) alpha = .5;   // blinks when the scare is about to end
     } else if (g.mode === 'house' && sp.rows.sleep != null) { row = sp.rows.sleep; col = Math.floor(time * 2.5) % sp.cols; }   // dozing until it is let out
     else { row = (g.fx || 1) > 0 ? sp.rows.right : sp.rows.left; col = Math.floor(time * 8 + g.id) % sp.cols; }
@@ -583,5 +586,5 @@
   showIntro();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
   fit();
-  window.__game = { S, ghosts: () => ghosts, step: dt => { update(dt); }, start, setWant, draw, snapshot: () => ({ state: S.state, score: S.score, lives: S.lives, beans: S.beans, frightT: S.frightT, pac: { cx: pac.cx, cy: pac.cy, dx: pac.dx, dy: pac.dy, t: pac.t }, ghosts: ghosts.map(g => ({ id: g.id, cx: g.cx, cy: g.cy, dx: g.dx, dy: g.dy, mode: g.mode, fright: g.fright })), grid: grid.map(r => r.join('')) }) };
+  window.__game = { S, ghosts: () => ghosts, fright, step: dt => { update(dt); }, start, setWant, draw, snapshot: () => ({ state: S.state, score: S.score, lives: S.lives, beans: S.beans, frightT: S.frightT, pac: { cx: pac.cx, cy: pac.cy, dx: pac.dx, dy: pac.dy, t: pac.t }, ghosts: ghosts.map(g => ({ id: g.id, cx: g.cx, cy: g.cy, dx: g.dx, dy: g.dy, mode: g.mode, fright: g.fright })), grid: grid.map(r => r.join('')) }) };
 })();
