@@ -280,3 +280,16 @@
 .cs-about__text p { font-size: 16px; line-height: 24px; margin: 0; }
 @media (max-width: 800px) { .cs-about__row { grid-template-columns: 1fr; gap: 20px; } .cs-about__img { max-width: 340px; } }
 @media (max-width: 560px) { .cs-about { margin-top: 36px; } .cs-about__img { max-width: none; } }
+
+/* Problem and Goal beside the picture */
+.cs-about__text h3 { margin: 0 0 6px; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--muted); }
+.cs-about__text p + h3 { margin-top: 20px; }
+
+/* the picture beside Problem and Goal is a small collage of two drawings */
+.cs-collage { position: relative; width: 100%; aspect-ratio: 340 / 300; }
+.cs-collage__tile { position: absolute; margin: 0; width: 80%; aspect-ratio: 824 / 472; border-radius: 14px; display: grid; place-items: center; padding: 4%; box-sizing: border-box; box-shadow: 0 6px 18px rgba(20, 20, 20, .08); }
+.cs-collage__tile img { background: transparent; display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.cs-collage__tile--a { left: 0; top: 0; background: #E4ECFC; transform: rotate(-2.5deg); z-index: 1; }
+.cs-collage__tile--b { right: 0; bottom: 0; background: #FDEBDD; transform: rotate(2deg); z-index: 2; }
+@media (max-width: 800px) { .cs-collage { max-width: 380px; } }
+@media (max-width: 560px) { .cs-collage { max-width: none; } }
