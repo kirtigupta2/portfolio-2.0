@@ -162,7 +162,7 @@ html { scroll-snap-type: none !important; }
 /* the game board runs edge to edge with the screen, outside the 1280px column */
 .game { border-top: 0; padding: 0; background: var(--bg); width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
 body { overflow-x: clip; }
-.game__stage { position: relative; width: 100%; margin: 0 auto; padding: 56px 0 50px; border: 0; border-radius: 0; background: var(--bg); line-height: 0; overflow: hidden; }
+.game__stage { position: relative; width: 100%; margin: 0 auto; padding: 44px 0 38px; border: 0; border-radius: 0; background: var(--bg); line-height: 0; overflow: hidden; }
 .game__stage canvas { display: block; margin: 0 auto; touch-action: none; }
 .game__hud { position: absolute; inset: 0; margin: 0; pointer-events: none; font-family: 'Montserrat Alternates', sans-serif; line-height: 1; }
 .game__hud div { position: absolute; display: flex; align-items: baseline; gap: 8px; }
@@ -193,3 +193,6 @@ body { overflow-x: clip; }
 
 /* very narrow phones: the nav (now with "Process") gets a touch smaller so it still fits */
 @media (max-width: 359px) { .nav__item { font-size: 13.5px; } }
+
+/* the letters typed on the typewriter's paper use the typewriter font again, so they line up and type properly */
+#contact .lines, #contact .lines *, #contact .ln, #contact .ch { font-family: 'Special Elite', 'Courier New', monospace !important; }

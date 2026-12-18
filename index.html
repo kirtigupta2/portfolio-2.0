@@ -9,7 +9,7 @@
   <link rel="preload" as="image" href="assets/hero-portrait.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=20261217f">
   <link rel="stylesheet" href="typewriter.css?v=20261209c">
-  <link rel="stylesheet" href="alt.css?v=20261218v">
+  <link rel="stylesheet" href="alt.css?v=20261218z">
   <script>
     // A reload always opens at Home: forget the #section in the address and the old scroll position.
     // (Links shared as kirtigupta.space/#work still open at Work, because only a reload is reset.)
@@ -287,6 +287,35 @@
       circleBeforeResume = null;
     });
     addEventListener('scroll', () => { if (scrollY < 10 && performance.now() - lastClick > 1500) { setActive('#home'); hideCircle(); } }, { passive: true });   // (the first frames of a smooth scroll still read scrollY≈0, so ignore them right after a click)
+    // Scroll-spy: the nav highlights the section you are looking at (Home, Work, Process, Contact) and the underline glides to it
+    (function () {
+      const spy = ['home', 'work', 'about', 'contact'].map(id => ({ id, el: document.getElementById(id) })).filter(x => x.el && tabs.some(t => t.getAttribute('href') === '#' + x.id));
+      if (!spy.length) return;
+      let busy = false, quiet = 0, ticking = false, current = null;
+      // while a click on the nav is gliding to its section the spy waits, otherwise it would flash every section it passes
+      tabs.forEach(t => t.addEventListener('click', () => { busy = true; clearTimeout(quiet); quiet = setTimeout(() => { busy = false; }, 400); }));
+      function pick() {
+        let id = spy[0].id;
+        for (const x of spy) if (x.el.getBoundingClientRect().top <= innerHeight * .4) id = x.id;
+        if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) id = spy[spy.length - 1].id;   // the very bottom is Contact
+        return id;
+      }
+      function update() {
+        ticking = false;
+        if (busy) return;
+        const id = pick(); if (id === current) return; current = id;
+        const item = tabs.find(t => t.getAttribute('href') === '#' + id);
+        if (!item || item === circleItem) return;
+        setActive('#' + id);
+        circle.style.transition = noMotion ? 'none' : 'left .25s ease, width .25s ease';
+        placeCircle(item);
+        setTimeout(() => { circle.style.transition = ''; }, 320);
+      }
+      addEventListener('scroll', () => {
+        clearTimeout(quiet); quiet = setTimeout(() => { busy = false; update(); }, 180);
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+    })();
     setActive(tabs.some(t => t.getAttribute('href') === location.hash) ? location.hash : '#home');
     // By default the circle sits on the active item (Home)
     const startItem = tabs.find(t => t.classList.contains('nav__item--active')) || tabs[0];
@@ -311,7 +340,7 @@
   </script>
   <script src="resume.js?v=20261130i"></script>
   <script src="about-scene.js?v=20261217u"></script>
-  <script src="game.js?v=19" defer></script>
+  <script src="game.js?v=22" defer></script>
   <script src="photo-viewer.js?v=20261202a" defer></script>
   <script src="typewriter.js?v=20261218b" defer></script>
 

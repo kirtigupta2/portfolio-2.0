@@ -378,7 +378,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
   // ---- drawing ----
-  let U = 28, dpr = 1;
+  let U = 28, Ux = 28, Uy = 28, dpr = 1;   // Ux / Uy: pixels per maze cell across / down (the wide board is stretched to the page width, so Ux can be bigger than Uy)
   const mazeCanvas = document.createElement('canvas');
   function innerWidth_() {
     const cs = getComputedStyle(stage);
@@ -397,30 +397,43 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       parse(); pac = makePac(); ghosts = makeGhosts(); S.state = 'idle'; hud(); showIntro();
     }
-    const cssW = Math.min(innerWidth_() || 532, S.layout === 'wide' ? 1180 : 532);   // the wide board is as wide as the site column; the dark band around it runs edge to edge
+    const full = innerWidth_() || 532;
+    let cssW = Math.min(full, S.layout === 'wide' ? 4000 : 532), cssH = cssW * ROWS / COLS;
+    if (S.layout === 'wide') {
+      // the board touches both edges of the page, and is only as tall as the screen has room for, so that when you scroll
+      // to the very end the "I hope you had fun looking through my work." line is still in view above the game
+      const cs = getComputedStyle(stage), pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      const el = id => { const e = document.querySelector(id); return e ? e.getBoundingClientRect().height : 0; };
+      const nav = el('.nav') || 74;
+      const ct = document.getElementById('contact'), tt = document.querySelector('#contact .c-title');
+      const fromTitle = ct && tt ? ct.getBoundingClientRect().bottom - tt.getBoundingClientRect().top + 14 : el('#contact');   // from the "I hope you had fun…" line down to the end of Contact
+      const room = innerHeight - nav - fromTitle - el('.game + .thanks') - pad - 8;
+      cssH = Math.max(250, Math.min(cssH, room));
+    }
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = Math.round(cssW * dpr), h = Math.round(cssW * ROWS / COLS * dpr);
-    canvas.style.width = cssW + 'px'; canvas.style.height = (cssW * ROWS / COLS) + 'px';
+    const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
+    canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
     canvas.width = w; canvas.height = h; mazeCanvas.width = w; mazeCanvas.height = h;
-    U = w / COLS;
+    Ux = w / COLS; Uy = h / ROWS; U = Uy;
     drawMaze(); draw();
   }
   function drawMaze() {
     const m = mazeCanvas.getContext('2d');
-    m.setTransform(U, 0, 0, U, 0, 0); m.clearRect(0, 0, COLS, ROWS);
+    m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mazeCanvas.width, mazeCanvas.height);
+    const X = v => v * Ux, Y = v => v * Uy;      // drawn in pixels so the lines keep one even thickness on the stretched board
     m.lineCap = 'round'; m.lineJoin = 'round';
     m.beginPath();
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       if (grid[y][x] !== '#') continue;
-      if (y > 0 && !isWall(x, y - 1)) { m.moveTo(x, y); m.lineTo(x + 1, y); }
-      if (y < ROWS - 1 && !isWall(x, y + 1)) { m.moveTo(x, y + 1); m.lineTo(x + 1, y + 1); }
-      if (x > 0 && !isWall(x - 1, y)) { m.moveTo(x, y); m.lineTo(x, y + 1); }
-      if (x < COLS - 1 && !isWall(x + 1, y)) { m.moveTo(x + 1, y); m.lineTo(x + 1, y + 1); }
+      if (y > 0 && !isWall(x, y - 1)) { m.moveTo(X(x), Y(y)); m.lineTo(X(x + 1), Y(y)); }
+      if (y < ROWS - 1 && !isWall(x, y + 1)) { m.moveTo(X(x), Y(y + 1)); m.lineTo(X(x + 1), Y(y + 1)); }
+      if (x > 0 && !isWall(x - 1, y)) { m.moveTo(X(x), Y(y)); m.lineTo(X(x), Y(y + 1)); }
+      if (x < COLS - 1 && !isWall(x + 1, y)) { m.moveTo(X(x + 1), Y(y)); m.lineTo(X(x + 1), Y(y + 1)); }
     }
     // purple outlines with a soft glow, on the light board
     m.save(); m.shadowColor = 'rgba(138, 108, 255, .4)'; m.shadowBlur = U * .3;
-    m.strokeStyle = '#8A72F5'; m.lineWidth = .075; m.stroke(); m.restore();
-    m.save(); m.shadowColor = 'rgba(242, 113, 28, .5)'; m.shadowBlur = U * .3; m.strokeStyle = '#F2711C'; m.lineWidth = .12; m.beginPath(); m.moveTo(L.door[0], L.door[1]); m.lineTo(L.door[2], L.door[3]); m.stroke(); m.restore();
+    m.strokeStyle = '#8A72F5'; m.lineWidth = U * .075; m.stroke(); m.restore();
+    m.save(); m.shadowColor = 'rgba(242, 113, 28, .5)'; m.shadowBlur = U * .3; m.strokeStyle = '#F2711C'; m.lineWidth = U * .12; m.beginPath(); m.moveTo(X(L.door[0]), Y(L.door[1])); m.lineTo(X(L.door[2]), Y(L.door[3])); m.stroke(); m.restore();
   }
   // the coffee beans are a sprite sheet too: idle, pick-up burst, shine, spawn and fade (rows 0..4)
   const BEAN = { img: new Image(), ok: false, size: 1.05, cell: 120 };
@@ -556,29 +569,31 @@
       ctx.fillStyle = '#141414'; ctx.beginPath(); ctx.arc(x - .16 + ox, y - .08 + oy, .065, 0, Math.PI * 2); ctx.arc(x + .16 + ox, y - .08 + oy, .065, 0, Math.PI * 2); ctx.fill();
     }
   }
+  // everything that moves or sits on a cell is drawn round and undistorted, even when the board is stretched wider than it is tall
+  function uni(cx, cy, fn) { ctx.save(); ctx.translate(cx, cy); ctx.scale(Uy / Ux, 1); ctx.translate(-cx, -cy); fn(); ctx.restore(); }
   function draw() {
     const time = S.time;
-    ctx.setTransform(U, 0, 0, U, 0, 0);
+    ctx.setTransform(Ux, 0, 0, Uy, 0, 0);
     ctx.clearRect(0, 0, COLS, ROWS);
     ctx.drawImage(mazeCanvas, 0, 0, COLS, ROWS);
     if (!pac) return;
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const c = grid[y][x];
-      if (c === '.') { if (BEAN.ok) beanSprite(x, y); else drawBean(x + .5, y + .5); } else if (c === 'o') drawCup(x + .5, y + .5, time);
+      if (c === '.') uni(x + .5, y + .5, () => { if (BEAN.ok) beanSprite(x, y); else drawBean(x + .5, y + .5); }); else if (c === 'o') uni(x + .5, y + .5, () => drawCup(x + .5, y + .5, time));
     }
     // no pick-up animation: a bean is gone the instant it is eaten
-    ghosts.forEach(g => drawGhost(g, time));
-    drawPac(time);
+    ghosts.forEach(g => { const q = pos(g); uni(q.x, q.y, () => drawGhost(g, time)); });
+    { const q = pos(pac); uni(q.x, q.y, () => drawPac(time)); }
     S.popups.forEach(p => {
-      ctx.save(); ctx.translate(p.x, p.y - (.9 - p.t) * .5); ctx.scale(.04, .04);
+      ctx.save(); ctx.translate(p.x, p.y - (.9 - p.t) * .5); ctx.scale(Uy / Ux, 1); ctx.scale(.04, .04);
       ctx.font = "700 15px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#141414'; ctx.fillText(p.text, 0, 0); ctx.restore();
     });
     if (S.state === 'ready') {
-      // "READY!" in the game's colours: a purple maze-coloured pill with yellow Pac-Man letters, popping in
+      // "READY!" in the game's colours: a purple maze-coloured pill with yellow Pac-Man letters, popping in at the exact centre of the board
       const total = S.readyTotal || 1.4, e = Math.max(0, total - S.readyT);
       const k = e < .22 ? 1.12 - .12 * Math.pow(1 - e / .22, 2) - .5 * Math.pow(1 - e / .22, 2) : 1;
       const al = Math.min(1, e / .12) * Math.min(1, Math.max(0, S.readyT) / .18 + .0001);
-      ctx.save(); ctx.globalAlpha = al; ctx.translate(COLS / 2, L.house[1] + 2.6); ctx.scale(.045 * k, .045 * k);
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(COLS / 2, ROWS / 2); ctx.scale(Uy / Ux, 1); ctx.scale(.045 * k, .045 * k);
       ctx.font = "700 24px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       try { ctx.letterSpacing = '3px'; } catch (er) { /* older browsers */ }
       const tw = ctx.measureText('READY!').width, pw = tw + 44, ph = 46;
@@ -602,7 +617,9 @@
   try { S.best = parseInt(localStorage.getItem(BEST_KEY), 10) || 0; } catch (e) { S.best = 0; }
   chooseLayout(true); parse(); pac = makePac(); ghosts = makeGhosts(); hud();
   showIntro();
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); ro.observe(stage); const ct = document.getElementById('contact'); if (ct) ro.observe(ct); }
+  addEventListener('resize', fit);      // the board's height follows the screen's height too
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
   window.__game = { S, ghosts: () => ghosts, fright, step: dt => { update(dt); }, start, setWant, draw, snapshot: () => ({ state: S.state, score: S.score, lives: S.lives, beans: S.beans, frightT: S.frightT, pac: { cx: pac.cx, cy: pac.cy, dx: pac.dx, dy: pac.dy, t: pac.t }, ghosts: ghosts.map(g => ({ id: g.id, cx: g.cx, cy: g.cy, dx: g.dx, dy: g.dy, mode: g.mode, fright: g.fright })), grid: grid.map(r => r.join('')) }) };
 })();

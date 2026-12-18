@@ -50,26 +50,11 @@
   if (!reduce && circle.animate) circle.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 450, delay: 150, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
 })();
 
-// Back icon (top of the page only), back-to-top button (after the halfway point) and "Explore other projects" folders at the end
+// Back-to-top button (after the halfway point) and "Explore other projects" folders at the end
 (function () {
   const cs = document.querySelector('.cs'), main = document.querySelector('.cs-main'); if (!cs || !main) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 1) back icon: sits at the top of the page, so it is only there when you are fully up
-  // it goes back to the page the visitor came from: the Work page if they opened the case study there, the home page's projects if they opened it there
-  // (remembered for the visit, so it still works after moving on to another case study through "Explore other projects")
-  let origin = null;
-  try {
-    const ref = document.referrer ? new URL(document.referrer) : null;
-    if (ref && ref.origin === location.origin) {
-      const from = ref.pathname.split('/').pop().replace(/\.html$/, '');
-      if (from === 'work') origin = 'work.html'; else if (from === '' || from === 'index') origin = 'index.html#work';
-    }
-    if (origin) sessionStorage.setItem('csOrigin', origin); else origin = sessionStorage.getItem('csOrigin');
-  } catch (e) {}
-  const back = document.createElement('a'); back.className = 'cs-backicon'; back.href = origin || 'work.html'; back.setAttribute('aria-label', origin === 'index.html#work' ? 'Back to the home page' : 'Back to all work');
-  back.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  cs.insertBefore(back, cs.firstChild);
-  // 2) back to top: appears once the first two sections are done
+  // back to top: appears once the first two sections are done
   const up = document.createElement('button'); up.className = 'cs-top'; up.type = 'button'; up.setAttribute('aria-label', 'Back to top'); up.hidden = true;
   up.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 12l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.appendChild(up);
