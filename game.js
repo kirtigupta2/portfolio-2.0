@@ -398,18 +398,7 @@
       parse(); pac = makePac(); ghosts = makeGhosts(); S.state = 'idle'; hud(); showIntro();
     }
     const full = innerWidth_() || 532;
-    let cssW = Math.min(full, S.layout === 'wide' ? 4000 : 532), cssH = cssW * ROWS / COLS;
-    if (S.layout === 'wide') {
-      // the board touches both edges of the page, and is only as tall as the screen has room for, so that when you scroll
-      // to the very end the "I hope you had fun looking through my work." line is still in view above the game
-      const cs = getComputedStyle(stage), pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-      const el = id => { const e = document.querySelector(id); return e ? e.getBoundingClientRect().height : 0; };
-      const nav = el('.nav') || 74;
-      const ct = document.getElementById('contact'), tt = document.querySelector('#contact .c-title');
-      const fromTitle = ct && tt ? ct.getBoundingClientRect().bottom - tt.getBoundingClientRect().top + 14 : el('#contact');   // from the "I hope you had fun…" line down to the end of Contact
-      const room = innerHeight - nav - fromTitle - el('.game + .thanks') - pad - 8;
-      cssH = Math.max(250, Math.min(cssH, room));
-    }
+    let cssW = Math.min(full, S.layout === 'wide' ? 1180 : 532), cssH = cssW * ROWS / COLS;
     dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
     canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
