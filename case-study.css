@@ -240,3 +240,28 @@
 .cs-role h2 { margin: 0 0 12px; font-weight: 500; font-size: 18px; line-height: 27px; color: var(--muted); }
 .cs-role p { margin: 0; max-width: none; text-wrap: pretty; font-size: 18px; line-height: 27px; font-weight: 500; color: var(--text); }
 @media (max-width: 560px) { .cs-role { margin-top: 36px; } }
+
+/* About the project: picture on the left, text on the right */
+.cs-about { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.cs-about__img { display: block; width: 100%; height: auto; }
+.cs-about__text h2 { margin: 0 0 12px; font-weight: 500; font-size: 18px; line-height: 27px; color: var(--muted); }
+.cs-about__text p { margin: 0 0 16px; max-width: none; text-wrap: pretty; font-size: 18px; line-height: 27px; font-weight: 500; color: var(--text); }
+.cs-about__text p:last-child { margin-bottom: 0; }
+@media (max-width: 800px) { .cs-about { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; } }
+
+/* details first, then the cover picture */
+.cs-meta--cards + .cs-cover { margin-top: 40px; }
+@media (max-width: 560px) { .cs-meta--cards + .cs-cover { margin-top: 28px; } }
+
+/* the project details sit in a dropdown */
+.cs-details { margin-top: 36px; }
+.cs-details > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; padding: 0 0 12px; border-bottom: 1px dashed var(--border); font-size: 18px; line-height: 27px; font-weight: 500; color: var(--muted); user-select: none; }
+.cs-details > summary::-webkit-details-marker { display: none; }
+.cs-details > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
+.cs-details[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.cs-details > summary:hover { color: var(--text); }
+.cs-details > summary:focus-visible { outline: 2px solid #F2711C; outline-offset: 4px; border-radius: 4px; }
+.cs-details .cs-meta--cards { margin-top: 20px; }
+.cs-details + .cs-cover { margin-top: 40px; }
+@media (max-width: 560px) { .cs-details + .cs-cover { margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce) { .cs-details > summary::after { transition: none; } }
