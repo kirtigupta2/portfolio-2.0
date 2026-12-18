@@ -396,7 +396,7 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       parse(); pac = makePac(); ghosts = makeGhosts(); S.state = 'idle'; hud(); showIntro();
     }
-    const cssW = Math.min(innerWidth_() || 532, S.layout === 'wide' ? 4000 : 532);   // the wide board runs edge to edge
+    const cssW = Math.min(innerWidth_() || 532, S.layout === 'wide' ? 1180 : 532);   // the wide board is as wide as the site column; the dark band around it runs edge to edge
     dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.round(cssW * dpr), h = Math.round(cssW * ROWS / COLS * dpr);
     canvas.style.width = cssW + 'px'; canvas.style.height = (cssW * ROWS / COLS) + 'px';
@@ -416,11 +416,10 @@
       if (x > 0 && !isWall(x - 1, y)) { m.moveTo(x, y); m.lineTo(x, y + 1); }
       if (x < COLS - 1 && !isWall(x + 1, y)) { m.moveTo(x + 1, y); m.lineTo(x + 1, y + 1); }
     }
-    // soft neon glow first, then the bright thin line on top
-    m.save(); m.shadowColor = 'rgba(138, 108, 255, .95)'; m.shadowBlur = U * .55;
-    m.strokeStyle = '#8F78FF'; m.lineWidth = .1; m.stroke(); m.stroke(); m.restore();
-    m.strokeStyle = '#C9BDFF'; m.lineWidth = .05; m.stroke();
-    m.save(); m.shadowColor = 'rgba(242, 113, 28, .9)'; m.shadowBlur = U * .4; m.strokeStyle = '#F2711C'; m.lineWidth = .12; m.beginPath(); m.moveTo(L.door[0], L.door[1]); m.lineTo(L.door[2], L.door[3]); m.stroke(); m.restore();
+    // purple outlines with a soft glow, on the light board
+    m.save(); m.shadowColor = 'rgba(138, 108, 255, .4)'; m.shadowBlur = U * .3;
+    m.strokeStyle = '#8A72F5'; m.lineWidth = .075; m.stroke(); m.restore();
+    m.save(); m.shadowColor = 'rgba(242, 113, 28, .5)'; m.shadowBlur = U * .3; m.strokeStyle = '#F2711C'; m.lineWidth = .12; m.beginPath(); m.moveTo(L.door[0], L.door[1]); m.lineTo(L.door[2], L.door[3]); m.stroke(); m.restore();
   }
   // the coffee beans are a sprite sheet too: idle, pick-up burst, shine, spawn and fade (rows 0..4)
   const BEAN = { img: new Image(), ok: false, size: 1.05, cell: 120 };
@@ -455,11 +454,11 @@
   function drawCup(x, y, time) {
     const k = 1 + .09 * Math.sin(time * 6);
     ctx.save(); ctx.translate(x, y + .03); ctx.scale(k, k);
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#B9AEF5'; ctx.lineWidth = .05; ctx.lineJoin = 'round';
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#5c5854'; ctx.lineWidth = .05; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(-.24, -.12); ctx.lineTo(.2, -.12); ctx.lineTo(.17, .16); ctx.quadraticCurveTo(0, .24, -.21, .16); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(.24, 0, .09, -Math.PI / 2, Math.PI / 2); ctx.stroke();
     ctx.fillStyle = '#F2711C'; ctx.fillRect(-.22, -.03, .4, .07);
-    ctx.strokeStyle = '#E6E1FF'; ctx.lineWidth = .035; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#8A8F98'; ctx.lineWidth = .035; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(-.1, -.19); ctx.quadraticCurveTo(-.17, -.26, -.1, -.33); ctx.moveTo(.06, -.19); ctx.quadraticCurveTo(-.01, -.26, .06, -.33); ctx.stroke();
     ctx.restore();
   }
@@ -564,7 +563,7 @@
     drawPac(time);
     S.popups.forEach(p => {
       ctx.save(); ctx.translate(p.x, p.y - (.9 - p.t) * .5); ctx.scale(.04, .04);
-      ctx.font = "700 15px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#F8F8FF'; ctx.fillText(p.text, 0, 0); ctx.restore();
+      ctx.font = "700 15px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#141414'; ctx.fillText(p.text, 0, 0); ctx.restore();
     });
     if (S.state === 'ready') {
       ctx.save(); ctx.translate(COLS / 2, L.house[1] + 2.6); ctx.scale(.045, .045);
