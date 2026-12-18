@@ -319,6 +319,7 @@
   function say(t) { if (elLive) elLive.textContent = t; }
   function hud() {
     elScore.textContent = S.score; elBest.textContent = S.best;
+    elBest.parentElement.style.visibility = S.best > 0 ? '' : 'hidden';   // no best score until someone has played a round
     elLives.textContent = '\u2665'.repeat(Math.max(0, S.lives)) || '\u2013';
     elLives.setAttribute('aria-label', S.lives + ' lives');
     elBeans.textContent = S.beans;
