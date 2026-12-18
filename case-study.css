@@ -14,8 +14,8 @@
 .cs-main { min-width: 0; }
 .cs-crumb { margin: 0 0 20px; font-size: 16px; color: var(--muted); }
 .cs-crumb a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.cs-title { margin: 0; font-family: Roboto, system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -.01em; color: var(--text); max-width: none; text-wrap: pretty; }
-.cs-sub { margin: 22px 0 0; max-width: none; text-wrap: pretty; font-size: 21px; line-height: 31px; color: var(--body); }
+.cs-title { margin: 0; font-family: Roboto, system-ui, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.08; letter-spacing: -.01em; color: var(--text); max-width: none; text-wrap: pretty; }
+.cs-sub { margin: 22px 0 0; max-width: none; text-wrap: pretty; font-size: 22px; line-height: 32px; color: var(--body); }
 
 .cs-meta { margin: 40px 0 0; padding: 24px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
 .cs-meta dt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -183,7 +183,7 @@
 .tools img { display: block; width: auto; height: 18px; flex: 0 0 auto; }
 
 /* Breezy: the details as four equal cards with the same gap between them; the cover picture is smaller than the column */
-.cs-cover { max-width: 620px; }
+.cs-cover { max-width: 820px; }
 .cs-meta--cards { border: 0; padding: 0; margin-top: 36px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .cs-meta--cards > div { display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 20px 22px 22px; border: 1px solid #C4BFCB; border-radius: 12px; background: transparent; }
 .cs-meta--cards dt { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
