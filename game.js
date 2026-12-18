@@ -399,6 +399,17 @@
     }
     const full = innerWidth_() || 532;
     let cssW = Math.min(full, S.layout === 'wide' ? 1180 : 532), cssH = cssW * ROWS / COLS;
+    if (S.layout === 'wide') {
+      // the "I hope you had fun looking through my work." line must always be visible when you scroll to the end of the page.
+      // The board keeps square cells (same speed everywhere), so when the screen is short it gets narrower instead of being squashed.
+      const cs = getComputedStyle(stage), pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      const el = q => { const e = document.querySelector(q); return e ? e.getBoundingClientRect().height : 0; };
+      const nav = el('.nav') || 74;
+      const ct = document.getElementById('contact'), tt = document.querySelector('#contact .c-title');
+      const fromTitle = ct && tt ? ct.getBoundingClientRect().bottom - tt.getBoundingClientRect().top + 14 : el('#contact');
+      const room = innerHeight - nav - fromTitle - el('.game + .thanks') - pad + 2;
+      if (cssH > room) { cssH = Math.max(90, room); cssW = cssH * COLS / ROWS; }
+    }
     dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
     canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
