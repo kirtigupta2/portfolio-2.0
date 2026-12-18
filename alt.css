@@ -107,7 +107,7 @@ html { scroll-snap-type: none !important; }
 #contact .c-boardwrap { position: static; width: auto; max-width: none; height: auto !important; padding: 30px 20px 40px; border-top: 1px dashed var(--border); }
 #contact .c-board { position: static; width: auto; height: auto; transform: none !important; }
 #contact .c-title { margin: 0; max-width: none; font-size: 22px; line-height: 30px; font-weight: 700; text-align: left; }
-#contact .c-sub { margin: 12px 0 0; max-width: 640px; font-size: 17px; line-height: 25px; font-weight: 400; text-align: left; text-wrap: balance; }
+#contact .c-sub { margin: 12px 0 0; max-width: 534px; font-size: 17px; line-height: 25px; font-weight: 400; text-align: justify; text-align-last: left; text-wrap: wrap; }   /* 534px = the width of the line above it; the first line is spread to end where that line ends */
 #contact .c-btns { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: stretch; }
 #contact .c-btn { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 8px 18px; border: 1px solid var(--text); border-radius: 6px; background: transparent; color: var(--text); font: 500 15px/1.25 'Montserrat Alternates', sans-serif; text-decoration: none; cursor: pointer; transition: color .2s, transform .2s, border-color .2s, background-color .12s; }
 #contact .c-btn__k { color: var(--nav); font-weight: 400; white-space: nowrap; }
@@ -121,7 +121,7 @@ html { scroll-snap-type: none !important; }
 #contact .c-btn:active { background: #D4590A; border-color: #D4590A; transform: none; }
 #contact .c-btn:active .c-btn__k, #contact .c-btn:active .c-btn__v, #contact .c-btn:active .c-btn__arr { color: #fff; }
 #contact .c-btn:active .c-btn__arr { transform: none; }
-@media (max-width: 600px) { #contact .c-boardwrap { padding: 24px 16px 32px; } #contact .c-title { font-size: 20px; line-height: 28px; } #contact .c-sub { font-size: 16px; line-height: 24px; } #contact .c-btn { font-size: 14px; padding: 8px 14px; } }
+@media (max-width: 600px) { #contact .c-boardwrap { padding: 24px 16px 32px; } #contact .c-title { font-size: 20px; line-height: 28px; } #contact .c-sub { font-size: 16px; line-height: 24px; text-align: left; } #contact .c-btn { font-size: 14px; padding: 8px 14px; } }
 
 /* ---- the typewriter window is light now, like the rest of the portfolio ---- */
 #contact .tw-modal { background: rgba(248, 248, 255, .96); }
@@ -190,3 +190,6 @@ body { overflow-x: clip; }
 
 /* no dashed divider lines around the game */
 .game + .thanks { border-top: 0; }
+
+/* very narrow phones: the nav (now with "Process") gets a touch smaller so it still fits */
+@media (max-width: 359px) { .nav__item { font-size: 13.5px; } }
