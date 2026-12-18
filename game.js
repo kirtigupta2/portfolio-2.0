@@ -266,7 +266,7 @@
   function afterDeath() {
     if (S.lives <= 0) { finish('over'); return; }
     pac = makePac(); ghosts = makeGhosts(); S.frightT = 0; S.mode = 'scatter'; S.modeT = 0;
-    S.state = 'ready'; S.readyT = 1.4;
+    S.state = 'ready'; S.readyT = S.readyTotal = 1.4;
   }
   // the running total of beans, kept on this device and (when the counter is set up) shared by every visitor
   let myTotal = 0;
@@ -304,7 +304,7 @@
     parse();
     S.spawnT = 0; S.shine = null; S.fx = []; S.score = 0; S.collected = 0; S.lives = START_LIVES; S.mode = 'scatter'; S.modeT = 0; S.frightT = 0; S.chain = 200; S.popups = []; S.time = 0;
     pac = makePac(); ghosts = makeGhosts();
-    S.state = 'ready'; S.readyT = 1.5;
+    S.state = 'ready'; S.readyT = S.readyTotal = 1.5;
     hideOverlay(); hud(); drawMaze(); schedule(); say('Game started.');
   }
   function pause() {
@@ -523,6 +523,13 @@
     const z = sp.size;
     ctx.save(); ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(sp.img, col * CELL_PX, row * CELL_PX, CELL_PX, CELL_PX, q.x - z / 2, y - z / 2, z, z);
+    if (g.fright && g.mode !== 'eyes') {      // the same scared, wobbly mouth on every ghost
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = .06; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const mx = q.x, my = y + .2 + Math.sin(time * 30 + g.id) * .01;
+      ctx.beginPath(); ctx.moveTo(mx - .24, my);
+      for (let i = 0; i < 4; i++) ctx.lineTo(mx - .24 + (i + 1) * .12, my + (i % 2 ? 0 : -.075));
+      ctx.stroke();
+    }
     ctx.restore();
   }
   function drawGhost(g, time) {
@@ -567,8 +574,19 @@
       ctx.font = "700 15px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#141414'; ctx.fillText(p.text, 0, 0); ctx.restore();
     });
     if (S.state === 'ready') {
-      ctx.save(); ctx.translate(COLS / 2, L.house[1] + 2.6); ctx.scale(.045, .045);
-      ctx.font = "700 22px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#F2711C'; ctx.fillText('Ready?', 0, 0); ctx.restore();
+      // "READY!" in the game's colours: a purple maze-coloured pill with yellow Pac-Man letters, popping in
+      const total = S.readyTotal || 1.4, e = Math.max(0, total - S.readyT);
+      const k = e < .22 ? 1.12 - .12 * Math.pow(1 - e / .22, 2) - .5 * Math.pow(1 - e / .22, 2) : 1;
+      const al = Math.min(1, e / .12) * Math.min(1, Math.max(0, S.readyT) / .18 + .0001);
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(COLS / 2, L.house[1] + 2.6); ctx.scale(.045 * k, .045 * k);
+      ctx.font = "700 24px 'Montserrat Alternates', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      try { ctx.letterSpacing = '3px'; } catch (er) { /* older browsers */ }
+      const tw = ctx.measureText('READY!').width, pw = tw + 44, ph = 46;
+      ctx.fillStyle = '#8A72F5'; ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); else ctx.rect(-pw / 2, -ph / 2, pw, ph);
+      ctx.fill();
+      ctx.fillStyle = '#FFD93B'; ctx.fillText('READY!', 1.5, 1);
+      ctx.restore();
     }
   }
   let raf = 0, last = 0;

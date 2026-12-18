@@ -175,9 +175,10 @@ body { overflow-x: clip; }
 .game__overlay p { margin: 0; max-width: 520px; font: 500 14px/22px 'Montserrat Alternates', sans-serif; color: var(--nav); text-wrap: balance; }
 .game__overlay .game__total { color: var(--text); font-weight: 600; }
 .game__overlay [hidden] { display: none; }
-.g-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px; padding: 8px 22px; border: 1px solid var(--text); border-radius: 6px; background: transparent; color: var(--text); font: 500 15px/1.25 'Montserrat Alternates', sans-serif; cursor: pointer; transition: color .2s, border-color .2s, background-color .12s; }
-.g-btn:hover, .g-btn:focus-visible { border-color: #F2711C; color: #F2711C; background: transparent; outline: none; }
-.g-btn:active { background: #D4590A; border-color: #D4590A; color: #F8F8FF; }
+.g-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; padding: 8px 26px; border: 0; border-radius: 999px; background: #8A72F5; color: #FFD93B; font: 700 15px/1.25 'Montserrat Alternates', sans-serif; letter-spacing: .04em; cursor: pointer; box-shadow: 0 6px 16px rgba(138, 114, 245, .35); transition: background-color .15s, transform .15s, box-shadow .15s; }
+.g-btn:hover, .g-btn:focus-visible { background: #7B62F0; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(138, 114, 245, .45); outline: none; }
+.g-btn:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #F2711C; }
+.g-btn:active { background: #D4590A; color: #F8F8FF; transform: none; box-shadow: none; }
 .game__pad { display: none; }
 @media (hover: none), (pointer: coarse) {
   .game__pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: ". up ." "left down right"; gap: 8px; justify-content: center; margin-top: 16px; }
