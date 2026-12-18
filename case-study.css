@@ -15,7 +15,7 @@
 .cs-crumb { margin: 0 0 20px; font-size: 16px; color: var(--muted); }
 .cs-crumb a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .cs-title { margin: 0; font-family: Roboto, system-ui, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.08; letter-spacing: -.01em; color: var(--text); max-width: none; text-wrap: pretty; }
-.cs-sub { margin: 22px 0 0; max-width: none; text-wrap: pretty; font-size: 22px; line-height: 32px; color: var(--body); }
+.cs-sub { margin: 22px 0 0; max-width: none; text-wrap: pretty; font-size: 18px; line-height: 27px; color: var(--body); }
 
 .cs-meta { margin: 40px 0 0; padding: 24px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
 .cs-meta dt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -234,3 +234,9 @@
   .cs-meta--cards .dur__row span { font-size: 12px; }
   .cs-meta--cards .dur__bar { height: 6px; margin-bottom: 2px; }
 }
+
+/* My role */
+.cs-role { margin-top: 48px; }
+.cs-role h2 { margin: 0 0 12px; font-weight: 500; font-size: 18px; line-height: 27px; color: var(--muted); }
+.cs-role p { margin: 0; max-width: none; text-wrap: pretty; font-size: 18px; line-height: 27px; font-weight: 500; color: var(--text); }
+@media (max-width: 560px) { .cs-role { margin-top: 36px; } }
