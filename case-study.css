@@ -495,3 +495,100 @@
 .cs-rf__sub { margin: 40px 0 0; }
 .cs-rf__lead b { font-weight: 600; }
 @container (max-width: 760px) { .cs-rf__sub { margin-top: 32px; } }
+
+/* clinic cards: smaller (less padding, smaller icon and type) */
+.cs-docs { gap: 16px; }
+.cs-docs__card { padding: 14px 16px 16px; }
+.cs-docs__ico { width: 32px; height: 32px; }
+.cs-docs__label { padding-top: 3px; font-size: 11px; line-height: 16px; }
+.cs-docs__title { margin: 12px 0 6px; font-size: 15px; line-height: 21px; }
+.cs-docs__loc { margin: -2px 0 6px; font-size: 12px; line-height: 18px; }
+.cs-docs__desc { font-size: 12px; line-height: 18px; }
+@media (max-width: 900px) { .cs-docs { gap: 12px; } .cs-docs__card { padding: 12px 14px 14px; } .cs-docs__title { margin-top: 10px; } }
+
+/* flowchart: even padding on all four sides of every box and note (nothing touching an edge) */
+.fl-box, .fl-pill { padding: 16px; }
+.fl-lane--b .fl-pill, .fl-lane--b .fl-box { padding: 12px; }
+.fl-note { align-items: center; padding: 14px 20px 14px 16px; min-height: 0; }
+.fl-note .fl-txt { padding: 0; }
+.fl-col > .fl-note { padding: 14px 16px; }
+@container flow (min-width: 840px) {
+  .fl-col > .fl-note--above, .fl-lane--b .fl-note { padding: 14px 26px 14px 18px; }
+}
+
+/* wide layout: keep every word clear of the box border (the trunk and image sizes give the text room on laptop widths) */
+@container flow (min-width: 920px) {
+  .fl-grid { grid-template-columns: 190px minmax(0, 1fr); }
+  .fl-trunk { width: 190px; }
+  .fl-lanes { padding-left: 44px; }
+  .fl-lane--a .fl-ill { max-width: 64px; height: 46px; }
+  .fl-lane--b .fl-pill .fl-ill, .fl-lane--b .fl-box .fl-ill { max-width: 44px; height: 40px; }
+  .fl-lane--b .fl-pill, .fl-lane--b .fl-box { gap: 8px; }
+}
+
+/* "Defining the user": a section label and a short lead, like the other sections */
+.cs-define { margin-top: 56px; padding-bottom: 40px; }
+.cs-define__lead { margin: 0; max-width: none; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); text-wrap: pretty; }
+@media (max-width: 640px) { .cs-define { margin-top: 44px; } }
+
+/* proto-persona: one bordered card, portrait on the left, content in columns */
+.cs-persona { margin-top: 24px; display: grid; grid-template-columns: 240px minmax(0, 1fr); border: 1px solid #C4BFCB; border-radius: 24px; overflow: hidden; }
+.cs-persona__img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center top; }
+.cs-persona__main { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 22px 26px; }
+.cs-persona__top { display: flex; align-items: center; gap: 18px; }
+.cs-persona__id { flex: none; }
+.cs-persona__id h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--text); }
+.cs-persona__id p { margin: 2px 0 0; font-size: 14px; line-height: 21px; font-weight: 500; color: var(--muted); }
+.cs-persona__quote { flex: 1; margin: 0; padding: 12px 16px; border-radius: 16px; background: #E2F6FD; color: #1F3A93; font-size: 15px; line-height: 22px; font-weight: 600; text-wrap: pretty; }
+.cs-persona__bg h3, .cs-pc h3 { margin: 0 0 4px; font-size: 14px; line-height: 21px; font-weight: 500; color: var(--muted); }
+.cs-persona__bg p { margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); text-wrap: pretty; }
+.cs-persona__lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+.cs-pc { min-width: 0; }
+.cs-pc ul { margin: 0; padding: 0 0 0 16px; }
+.cs-pc li { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--text); text-wrap: pretty; }
+.cs-pc--wide { grid-column: span 2; }
+.cs-pc--wide ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+@media (max-width: 1180px) { .cs-persona { grid-template-columns: 200px minmax(0, 1fr); } .cs-persona__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-pc--wide { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .cs-persona { grid-template-columns: 1fr; } .cs-persona__img { height: 300px; } .cs-persona__main { padding: 18px 16px 20px; } .cs-persona__top { flex-direction: column; align-items: stretch; gap: 12px; } .cs-persona__lists { grid-template-columns: 1fr; } .cs-pc--wide ul { grid-template-columns: 1fr; } }
+
+/* user journey map */
+#journey { container: jmap / inline-size; }
+.cs-jm__h { margin: 28px 0 0; }
+.cs-jm { --jm-navy: #1F3A93; margin-top: 24px; display: grid; grid-template-columns: 158px repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(6, auto); column-gap: 18px; row-gap: 6px; }
+.jm-l { grid-column: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 12px; background: #E8ECF8; color: var(--jm-navy); font-size: 15px; line-height: 20px; font-weight: 600; }
+.jm-l svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.jm-col { grid-row: 1 / span 7; display: grid; grid-template-rows: subgrid; row-gap: 6px; min-width: 0; position: relative; }
+.jm-p { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 6px 12px; border-radius: 16px; text-align: center; color: var(--jm-navy); font-size: 16px; line-height: 20px; font-weight: 600; text-wrap: balance; }
+.jm-s1 .jm-p { background: #E4EFFE; } .jm-s2 .jm-p { background: #FEEBED; } .jm-s3 .jm-p { background: #F1E8FA; } .jm-s4 .jm-p { background: #E6EEFF; } .jm-s5 .jm-p { background: #ECEEFD; }
+.jm-col:not(.jm-s5) .jm-p::after { content: ""; position: absolute; top: 27px; right: -18px; width: 18px; height: 12px; transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%231F3A93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h14M13.5 2l4.5 4-4.5 4'/%3E%3C/svg%3E") center / 18px 12px no-repeat; }
+.jm-c { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; background: #EEF3FB; color: var(--text); font-size: 14px; line-height: 19px; font-weight: 500; text-wrap: balance; min-width: 0; }
+.jm-f { font-weight: 500; }
+.jm-f { gap: 6px; padding-left: 10px; padding-right: 10px; }
+.jm-f span { flex: none; font-size: 18px; line-height: 1; }
+/* feeling colours follow common colour-emotion associations: orange = caution/unease, red = fear and stress, yellow = uncertainty, grey = boredom, blue = low mood */
+.jm-s1 .jm-f { background: #FFE9D6; } .jm-s2 .jm-f { background: #FBDADA; } .jm-s3 .jm-f { background: #FDF3C8; } .jm-s4 .jm-f { background: #E6E7EB; } .jm-s5 .jm-f { background: #DCE6F5; }
+.jm-o { background: #FDF1CF; }
+@container jmap (max-width: 780px) {
+  .cs-jm { display: flex; flex-direction: column; gap: 14px; }
+  .jm-l { display: none; }
+  .jm-col { display: flex; flex-direction: column; gap: 6px; }
+  .jm-p { justify-content: flex-start; min-height: 0; padding: 10px 14px; text-align: left; }
+  .jm-col:not(.jm-s5) .jm-p::after { display: none; }
+  .jm-c { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+  .jm-c::before { content: attr(data-l); color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 500; }
+  .jm-f { display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); }
+  .jm-f span { grid-column: 2; }
+  .jm-f::before { grid-column: 1; }
+}
+
+/* laptop widths: keep the table, just tighter */
+@container jmap (min-width: 781px) and (max-width: 959px) {
+  .cs-jm { grid-template-columns: 124px repeat(5, minmax(0, 1fr)); column-gap: 12px; row-gap: 6px; }
+  .jm-col { row-gap: 6px; }
+  .jm-l { gap: 6px; padding: 0 8px; font-size: 13px; line-height: 18px; }
+  .jm-l svg { width: 18px; height: 18px; }
+  .jm-p { min-height: 56px; padding: 8px 8px; font-size: 14px; line-height: 18px; }
+  .jm-col:not(.jm-s5) .jm-p::after { top: 28px; right: -12px; width: 12px; background-size: 12px 10px; }
+  .jm-c { padding: 8px 8px; font-size: 13px; line-height: 18px; }
+  .jm-f { flex-direction: column; justify-content: center; gap: 2px; text-align: center; padding-left: 6px; padding-right: 6px; }
+}

@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261224q">
+  <link rel="stylesheet" href="case-study.css?v=20261225q">
   <link rel="stylesheet" href="alt.css?v=20261222i">
 </head>
 <body class="cs-page">
@@ -35,6 +35,8 @@
         <li><a href="#project">Overview</a></li>
         <!-- Design process is hidden for now (restore together with its section below): <li><a href="#process">Design process</a></li> -->
         <li><a href="#findings">Secondary research finding</a></li>
+        <li><a href="#define">Defining the user</a></li>
+        <li><a href="#journey">User Journey mapping</a></li>
       </ol>
     </aside>
 
@@ -206,6 +208,81 @@
               <div class="fl-note"><img class="fl-ill" src="assets/breezy/flow/behave-2.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><p>Children feel anxious before procedures and hesitate to leave their parent’s side.</p></div></div>
             </div>
           </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-group cs-define" id="define" data-title="Defining the user">
+        <h2 class="cs-about__h">Defining the user</h2>
+        <p class="cs-define__lead">Using research findings and doctors’ insights, we created a proto-persona to represent children’s needs, behaviours and challenges.</p>
+        <div class="cs-persona">
+          <img class="cs-persona__img" src="assets/breezy/persona-boy.webp?v=2" width="362" height="787" alt="Illustration of Aarav, a young boy with a yellow backpack" decoding="async">
+          <div class="cs-persona__main">
+            <div class="cs-persona__top">
+              <div class="cs-persona__id"><h3>Aarav Sharma</h3><p>7 years old · Primary school student</p></div>
+              <blockquote class="cs-persona__quote">“I don’t like doing the same exercise every day. I wish it was more fun.”</blockquote>
+            </div>
+            <div class="cs-persona__bg"><h3>Background</h3><p>Aarav experiences mild breathing difficulties and visits the clinic regularly for supervised breathing exercises. Medical procedures make him anxious, and repetitive exercises struggle to hold his attention.</p></div>
+            <div class="cs-persona__lists"><div class="cs-pc"><h3>Goals</h3><ul><li>Breathe comfortably.</li><li>Complete exercises without frustration.</li><li>Become more confident and independent.</li></ul></div><div class="cs-pc"><h3>Needs</h3><ul><li>Simple, easy-to-follow instructions.</li><li>Engaging and enjoyable activities.</li><li>Reassurance and positive encouragement.</li></ul></div><div class="cs-pc"><h3>Frustrations</h3><ul><li>Monotonous breathing routines.</li><li>Fear of medical procedures.</li><li>Difficulty maintaining regular practice.</li></ul></div><div class="cs-pc"><h3>Motivations</h3><ul><li>Curiosity.</li><li>Exploration.</li><li>Enjoyable activities.</li><li>A sense of achievement.</li></ul></div><div class="cs-pc cs-pc--wide"><h3>Behaviours</h3><ul><li>Seeks reassurance from parents.</li><li>Loses interest in repetitive activities.</li><li>Requires repeated instructions.</li><li>Feels overwhelmed in clinical settings.</li></ul></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-group cs-define cs-journey" id="journey" data-title="User Journey mapping">
+        <h2 class="cs-about__h">User Journey mapping</h2>
+        <p class="cs-define__lead">We mapped the child’s clinical journey to identify emotional barriers, pain points and opportunities for improving the existing experience.</p>
+
+        <div class="cs-jm" role="group" aria-label="Respiratory therapy journey map">
+          <div class="jm-l" style="grid-row:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Activity</span></div>
+          <div class="jm-l" style="grid-row:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3.5h6v1M8.5 10l1.3 1.3 2.2-2.4M13.5 10.6h2.5M8.5 15.5l1.3 1.3 2.2-2.4M13.5 16.1h2.5"/></svg><span>Task list</span></div>
+          <div class="jm-l" style="grid-row:4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/><path d="M8 14.2c1.1 1.6 2.4 2.3 4 2.3s2.9-.7 4-2.3"/></svg><span>Feeling</span></div>
+          <div class="jm-l" style="grid-row:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 17.5a4 4 0 0 1-.6-7.9 5 5 0 0 1 9.4-1.2 4.2 4.2 0 0 1 1.3 8.1H7.5z"/><circle cx="5.3" cy="19.8" r="1"/><circle cx="3.4" cy="21.4" r=".5"/></svg><span>Thoughts</span></div>
+          <div class="jm-l" style="grid-row:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V5.5a1.5 1.5 0 0 1 3 0V11l5.2 1.2a2 2 0 0 1 1.5 2.2l-.9 5a2 2 0 0 1-2 1.6h-4.2a2 2 0 0 1-1.6-.8L6.5 15.8a1.4 1.4 0 0 1 2.2-1.7L9 14.4"/></svg><span>Touchpoints</span></div>
+          <div class="jm-l" style="grid-row:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2v.5h5v-.5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path d="M9.8 19h4.4M10.5 21h3"/></svg><span>Opportunity</span></div>
+          <div class="jm-col jm-s1" style="grid-column:2">
+            <div class="jm-p">Clinic visit</div>
+            <div class="jm-c" data-l="Activity">Visits clinic with parent</div>
+            <div class="jm-c" data-l="Task list">Wait for appointment</div>
+            <div class="jm-c jm-f" data-l="Feeling"><span aria-hidden="true">😟</span>Uneasy</div>
+            <div class="jm-c" data-l="Thoughts">“What will happen today?”</div>
+            <div class="jm-c" data-l="Touchpoints">Parent, waiting area</div>
+            <div class="jm-c jm-o" data-l="Opportunity">Create a welcoming environment</div>
+          </div>
+          <div class="jm-col jm-s2" style="grid-column:3">
+            <div class="jm-p">Clinical assessment</div>
+            <div class="jm-c" data-l="Activity">Gets examined by doctor</div>
+            <div class="jm-c" data-l="Task list">Cooperate with doctor</div>
+            <div class="jm-c jm-f" data-l="Feeling"><span aria-hidden="true">😨</span>Anxious</div>
+            <div class="jm-c" data-l="Thoughts">“Will it hurt?”</div>
+            <div class="jm-c" data-l="Touchpoints">Doctor, medical equipment</div>
+            <div class="jm-c jm-o" data-l="Opportunity">Reduce clinical intimidation</div>
+          </div>
+          <div class="jm-col jm-s3" style="grid-column:4">
+            <div class="jm-p">Exercise prescription</div>
+            <div class="jm-c" data-l="Activity">Learns prescribed exercises</div>
+            <div class="jm-c" data-l="Task list">Understand breathing techniques</div>
+            <div class="jm-c jm-f" data-l="Feeling"><span aria-hidden="true">😕</span>Confused</div>
+            <div class="jm-c" data-l="Thoughts">“Am I doing this right?”</div>
+            <div class="jm-c" data-l="Touchpoints">Doctor, verbal instructions</div>
+            <div class="jm-c jm-o" data-l="Opportunity">Simplify exercise instructions</div>
+          </div>
+          <div class="jm-col jm-s4" style="grid-column:5">
+            <div class="jm-p">Supervised practice</div>
+            <div class="jm-c" data-l="Activity">Performs breathing exercises</div>
+            <div class="jm-c" data-l="Task list">Follow instructions and breathing patterns</div>
+            <div class="jm-c jm-f" data-l="Feeling"><span aria-hidden="true">😑</span>Bored</div>
+            <div class="jm-c" data-l="Thoughts">“This is getting boring.”</div>
+            <div class="jm-c" data-l="Touchpoints">Therapist, breathing devices</div>
+            <div class="jm-c jm-o" data-l="Opportunity">Improve engagement and provide intuitive feedback</div>
+          </div>
+          <div class="jm-col jm-s5" style="grid-column:6">
+            <div class="jm-p">Regular sessions</div>
+            <div class="jm-c" data-l="Activity">Returns for regular therapy</div>
+            <div class="jm-c" data-l="Task list">Repeat exercises as prescribed</div>
+            <div class="jm-c jm-f" data-l="Feeling"><span aria-hidden="true">😞</span>Unmotivated</div>
+            <div class="jm-c" data-l="Thoughts">“Do I have to do this again?”</div>
+            <div class="jm-c" data-l="Touchpoints">Parent, therapist,&nbsp;clinic</div>
+            <div class="jm-c jm-o" data-l="Opportunity">Encourage consistent practice through positive reinforcement</div>
           </div>
         </div>
       </section>
