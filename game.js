@@ -328,11 +328,12 @@
     ovTitle.textContent = title; ovText.textContent = text; ovBtn.textContent = btn;
     ovTotal.hidden = true;
     overlay.hidden = false; overlay.removeAttribute('aria-hidden');
+    stage.classList.remove('is-live'); hideTip();
   }
   function showIntro() {
-    showOverlay(HEADLINE, 'Arrow keys or WASD to move, space to pause. On a phone, swipe or use the arrows.', 'Fuel the Designer');
+    showOverlay(HEADLINE, (matchMedia('(pointer: coarse)').matches ? 'Put a thumb or finger on the board and push in the direction you want to go.' : 'Arrow keys or WASD to move, space to pause.'), 'Fuel the Designer');
   }
-  function hideOverlay() { overlay.hidden = true; overlay.setAttribute('aria-hidden', 'true'); }
+  function hideOverlay() { overlay.hidden = true; overlay.setAttribute('aria-hidden', 'true'); stage.classList.add('is-live'); showTip(); }   // while a round is live, a finger on the board steers (and does not scroll the page)
   ovBtn.addEventListener('click', () => { if (performance.now() - lastSpace < 350) return; if (S.state === 'paused') resume(); else start(); });
 
   function setWant(d) {
@@ -358,21 +359,47 @@
     if (d) { setWant(d); e.preventDefault(); return; }
     if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') pause();
   });
-  // swipes on the board and the on-screen arrows (phones and tablets)
-  let sx = 0, sy = 0, swiping = false;
-  canvas.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiping = true; }, { passive: true });
-  canvas.addEventListener('touchmove', e => {
-    if (!swiping) return;
-    const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
-    setWant(Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]);
-    sx = t.clientX; sy = t.clientY;
+  // a small tooltip for touch screens: shows how to play until the first push of the finger (or for 7 seconds)
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  let tip = null, hand = null, tipDone = false, tipTimer = 0;
+  if (coarse) {
+    tip = document.createElement('div'); tip.className = 'game__tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true');
+    tip.innerHTML = '<span class="game__tip-text">Push the character with your finger</span>';
+    stage.appendChild(tip);
+    hand = document.createElement('div'); hand.className = 'game__hand'; hand.hidden = true; hand.setAttribute('aria-hidden', 'true');
+    hand.innerHTML = '<img src="assets/game/hand.webp?v=1" width="84" height="98" alt="" decoding="async"><i></i>';
+    stage.appendChild(hand);
+  }
+  // the translucent hand starts on the character and pushes it the way it can actually go
+  function placeHand() {
+    if (!hand || !pac) return;
+    const open = (x, y) => grid[y] && grid[y][x] && grid[y][x] !== '#' && grid[y][x] !== '-';
+    const cx = pac.cx, cy = pac.cy;
+    const dirs = [[1, 0], [-1, 0], [0, -1], [0, 1]], d = dirs.find(v => open(cx + v[0], cy + v[1])) || [1, 0];
+    const q = pos(pac), w = canvas.clientWidth, h = canvas.clientHeight, dist = Math.min(64, w * .17);
+    hand.style.left = (canvas.offsetLeft + q.x / COLS * w) + 'px'; hand.style.top = (canvas.offsetTop + q.y / ROWS * h) + 'px';
+    hand.style.setProperty('--dx', (d[0] * dist) + 'px'); hand.style.setProperty('--dy', (d[1] * dist) + 'px');
+  }
+  function showTip() { if (!tip || tipDone) return; placeHand(); tip.hidden = false; hand.hidden = false; clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 8000); }
+  function hideTip(done) { if (!tip) return; tip.hidden = true; hand.hidden = true; clearTimeout(tipTimer); if (done === true) tipDone = true; }
+  // touch: put a finger anywhere on the board and push it the way the character should go (no on-screen buttons)
+  let sx = 0, sy = 0, steering = false, tid = null;
+  const live = () => S.state === 'playing' || S.state === 'ready' || S.state === 'dying';
+  stage.addEventListener('touchstart', e => {
+    if (!live() || e.target.closest('button')) return;
+    const t = e.changedTouches[0]; tid = t.identifier; sx = t.clientX; sy = t.clientY; steering = true;
   }, { passive: true });
-  canvas.addEventListener('touchend', () => { swiping = false; });
-  root.querySelectorAll('[data-dir]').forEach(b => {
-    const d = { up: [0, -1], left: [-1, 0], down: [0, 1], right: [1, 0] }[b.dataset.dir];
-    b.addEventListener('pointerdown', e => { e.preventDefault(); setWant(d); });
-  });
+  stage.addEventListener('touchmove', e => {
+    if (!steering) return;
+    const t = [...e.touches].find(x => x.identifier === tid); if (!t) return;
+    if (e.cancelable) e.preventDefault();
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+    setWant(Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]); hideTip(true);
+    sx = t.clientX; sy = t.clientY;   // keep pushing the same finger in a new direction to turn
+  }, { passive: false });
+  const stopSteer = () => { steering = false; tid = null; };
+  stage.addEventListener('touchend', stopSteer); stage.addEventListener('touchcancel', stopSteer);
   // pause when the board is off screen or the tab is hidden
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (!es[0].isIntersecting) pause(); }, { threshold: 0.15 }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
