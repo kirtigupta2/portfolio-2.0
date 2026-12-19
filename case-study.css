@@ -366,14 +366,6 @@
 @media (max-width: 560px) { .cs-market { margin-top: 44px; } }
 
 /* ---- small screens: steady side gutters, readable text, comfortable tap targets ---- */
-.cs-steps__notes { display: none; margin: 28px 0 0; padding: 0; }
-@media (max-width: 1200px) {
-  .cs-step__d { display: none; }
-  .cs-steps__notes { display: grid; gap: 14px; }
-  .cs-steps__notes div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 16px; }
-  .cs-steps__notes dt { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--text); }
-  .cs-steps__notes dd { margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: var(--muted); }
-}
 .cs-title { overflow-wrap: anywhere; }
 @media (max-width: 380px) {
   .cs-title { font-size: 28px; }
