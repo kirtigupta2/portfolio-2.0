@@ -363,7 +363,7 @@
 .cs-zoom__x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .cs-zoom__x svg { width: 16px; height: 16px; }
 .cs-findings { padding-bottom: 0; }
-.cs-market { margin-top: 0; padding: 56px 0 0; margin-bottom: 0; }   /* the blue line belongs to the "Why make breathing playful?" part only */
+.cs-market { margin-top: 56px; padding: 2px 0 0 20px; margin-bottom: 0; border-left: 4px solid #68C0EC; }   /* the blue line runs beside "Why make breathing playful?" and the competitive benchmarking (market) part */
 @media (max-width: 560px) { .cs-market { padding-top: 44px; } }
 
 /* ---- small screens: steady side gutters, readable text, comfortable tap targets ---- */
@@ -484,3 +484,13 @@
 .fl-grid { position: relative; }
 .fl-brace { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .fl-brace path { fill: none; stroke: var(--fl); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* section label ("Primary research") reads like "Secondary research findings": muted and medium */
+.cs-doctors .cs-about__h.cs-about__h--part { font-weight: 500; color: var(--muted); }
+
+/* "My role" sits in a box like the Scope / Industry / Duration / Tools cards */
+.cs-details .cs-role { padding: 20px 22px 22px; border: 1px solid #C4BFCB; border-radius: 12px; background: transparent; }
+.cs-details .cs-role h2 { margin: 0 0 12px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.cs-details .cs-role p { font-weight: 600; }
+@media (max-width: 1100px) { .cs-details .cs-role { padding: 16px 16px 18px; } .cs-details .cs-role h2 { margin-bottom: 10px; } }
+@media (max-width: 400px) { .cs-details .cs-role { padding: 14px 13px 16px; } .cs-details .cs-role p { font-size: 14px; line-height: 21px; } }
