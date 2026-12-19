@@ -7,8 +7,8 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261220r">
-  <link rel="stylesheet" href="alt.css?v=20261218zg">
+  <link rel="stylesheet" href="case-study.css?v=20261221a">
+  <link rel="stylesheet" href="alt.css?v=20261220y">
 </head>
 <body class="cs-page">
   <header class="nav">
@@ -125,6 +125,13 @@
               <p class="cs-step__d">Key findings, learnings, limitations and future scope</p>
             </li>
         </ol>
+        <dl class="cs-steps__notes">
+          <div><dt>Empathise</dt><dd>User research, competitive analysis, research findings</dd></div>
+          <div><dt>Define</dt><dd>Persona creation, empathy mapping, problem framing</dd></div>
+          <div><dt>Ideate</dt><dd>Concept exploration, initial iterations, game selection</dd></div>
+          <div><dt>Design</dt><dd>Breath-to-game mapping, game mechanics, information architecture, UI, branding and packaging</dd></div>
+          <div><dt>Reflect</dt><dd>Key findings, learnings, limitations and future scope</dd></div>
+        </dl>
       </section>
 
       <section class="cs-group cs-findings" id="findings" data-title="Research findings">
@@ -159,14 +166,17 @@
 
       <section class="cs-group cs-market" id="market" data-title="What exists in the market">
         <h2 class="cs-about__h">What exists in the market</h2>
-        <p class="cs-market__sub">Before designing, we needed to understand what children were already using.</p>
-        <img class="cs-market__img" src="assets/breezy/market.webp?v=1" width="2000" height="1146" alt="A Venn diagram comparing the foreign market (digital gamification, brand specific devices, adaptive feedback, promotes psychological relief, highly expensive) with the Indian market (no gamification, widely available, sterile and boring, no psychological relief present, accessible pricing, imported devices are expensive), with devices such as Happlyz Lorio, Playphysio, OmniFlow, the 3-ball spirometer, Aerobika and Air Physio">
-        <p class="cs-market__lead">We analyzed existing solutions across foreign and Indian markets, revealing a clear divide between engaging but expensive technology and affordable but sterile &amp; boring devices.</p>
+        <div class="cs-market__row">
+          <button type="button" class="cs-market__zoom" data-zoom aria-label="View the market comparison full size">
+            <img class="cs-market__img" src="assets/breezy/market.webp?v=1" width="2000" height="1146" alt="A Venn diagram comparing the foreign market (digital gamification, brand specific devices, adaptive feedback, promotes psychological relief, highly expensive) with the Indian market (no gamification, widely available, sterile and boring, no psychological relief present, accessible pricing, imported devices are expensive), with devices such as Happlyz Lorio, Playphysio, OmniFlow, the 3-ball spirometer, Aerobika and Air Physio">
+          </button>
+          <p class="cs-market__lead">To understand what children were already using, we analysed Indian and international market solutions, revealing a clear divide between engaging but expensive technology and affordable yet monotonous clinical devices.</p>
+        </div>
       </section>
     </main>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261218d"></script>
+  <script src="case-study.js?v=20261220s"></script>
 </body>
 </html>

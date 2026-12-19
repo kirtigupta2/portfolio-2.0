@@ -109,3 +109,23 @@
   };
   fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+/* images marked data-zoom open full size in an overlay: click, the cross or Escape closes it */
+(() => {
+  const btns = document.querySelectorAll('[data-zoom]');
+  if (!btns.length) return;
+  const box = document.createElement('div');
+  box.className = 'cs-zoom'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Full-size image');
+  box.innerHTML = '<img alt=""><button type="button" class="cs-zoom__x" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>';
+  document.body.appendChild(box);
+  const big = box.querySelector('img');
+  let from = null;
+  const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; if (from) from.focus(); };
+  btns.forEach(b => b.addEventListener('click', () => {
+    const im = b.querySelector('img'); if (!im) return;
+    from = b; big.src = im.currentSrc || im.src; big.alt = im.alt;
+    box.hidden = false; document.documentElement.style.overflow = 'hidden'; box.querySelector('.cs-zoom__x').focus();
+  }));
+  box.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+})();

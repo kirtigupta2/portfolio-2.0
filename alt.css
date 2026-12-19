@@ -13,7 +13,7 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
 .h2__co { white-space: nowrap; }   /* "@ Accenture Song" and its logo always stay together on one line */
 .h2__co img { display: inline-block; margin-left: 6px; vertical-align: -3px; }
 .h2__photo { position: relative; width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 360.822 / 415.146; }
-@media (max-width: 900px) { .h2 { grid-template-columns: 1fr; padding: 40px 24px 56px; min-height: 0; } .h2__photo { order: -1; max-width: 290px; } .h2__greet { font-size: 24px; } }
+@media (max-width: 900px) { .h2 { grid-template-columns: minmax(0, 1fr); padding: 40px 24px 56px; min-height: 0; } .h2__photo { order: -1; max-width: 290px; } .h2__greet { font-size: 24px; } }
 
 /* the wider font wraps the Contact text onto more lines: give the email box room */
 #contact .c-sub { font-size: 17px; line-height: 25px; max-width: 460px; }
@@ -102,6 +102,8 @@ html { scroll-snap-type: none !important; }
 /* the notebook only catches the mouse where the notebook is, so the sleeve that peeks out beside it (where the old binder clip used to hide it) can be hovered and clicked.
    This is an invisible shield shaped like the notebook: nothing is painted on it, so the picture itself is never clipped and the sleeve animation stays light */
 .about-scene::before { content: ""; position: absolute; left: 12.753%; top: 1.329%; width: 81.397%; aspect-ratio: 2000 / 1333; z-index: 2; clip-path: polygon(1.10% 8.85%, 0.85% 10.13%, 0.95% 21.76%, 1.45% 23.03%, 2.10% 23.86%, 3.05% 24.23%, 4.40% 24.16%, 4.45% 94.82%, 4.90% 97.15%, 5.90% 98.95%, 7.50% 99.92%, 44.75% 99.85%, 48.55% 99.55%, 49.80% 99.02%, 50.75% 99.47%, 53.65% 99.85%, 92.40% 99.92%, 93.80% 98.95%, 94.55% 97.67%, 95.30% 94.75%, 95.30% 49.14%, 98.05% 48.91%, 98.95% 47.94%, 99.45% 46.44%, 99.45% 13.43%, 98.90% 11.63%, 98.00% 10.58%, 95.30% 10.35%, 95.30% 5.03%, 94.80% 2.93%, 93.65% 0.98%, 92.10% 0.00%, 52.40% 0.00%, 49.95% 0.83%, 47.80% 0.00%, 7.40% 0.00%, 5.90% 0.90%, 4.95% 2.48%, 4.60% 3.68%, 4.40% 6.98%, 2.35% 7.20%); }
+
+
 
 /* ---- Contact: heading, a short line of text and a row of outlined buttons ---- */
 #contact .c-boardwrap { position: static; width: auto; max-width: none; height: auto !important; padding: 30px 20px 40px; border-top: 1px dashed var(--border); }
@@ -196,3 +198,16 @@ body { overflow-x: clip; }
 
 /* the letters typed on the typewriter's paper use the typewriter font again, so they line up and type properly */
 #contact .lines, #contact .lines *, #contact .ln, #contact .ch { font-family: 'Special Elite', 'Courier New', monospace !important; }
+
+/* ---- small screens: the nav fits inside a 16px gutter and every link has a thumb-sized hit area ---- */
+@media (max-width: 380px) {
+  .nav__inner { padding: 0 16px; }
+  .nav__links { gap: 8px; }
+  .nav__item { font-size: 14px; }
+  .h2__title { overflow-wrap: break-word; }
+}
+@media (max-width: 340px) { .nav__links { gap: 6px; } .nav__item { font-size: 12.5px; } }
+@media (pointer: coarse) {
+  .nav__item::before { content: ""; position: absolute; inset: -14px -6px; }
+}
+@media (max-width: 360px) { .h2__title { font-size: 22px; line-height: 32px; } }
