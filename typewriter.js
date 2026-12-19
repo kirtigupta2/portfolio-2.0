@@ -14,7 +14,7 @@
     const env = document.getElementById('env'), live = document.getElementById('live');
     const modal = document.getElementById('tw-modal'), stagebox = document.getElementById('tw-stagebox'), tboard = document.getElementById('tw-board'), openBtn = document.getElementById('tw-open'), closeBtn = document.getElementById('tw-close'), ballsEl = document.getElementById('balls');
     const hintEl = document.getElementById('c-hint');
-    const HINTS = { idle: 'click the stack of paper to load a sheet', loading: 'loading a sheet of paper...', sent: 'sent! thank you for the letter.', name: 'use your keyboard to type: first, your name (a nickname is fine), then press Enter', email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
+    const HINTS = { idle: 'click the stack of paper to load a sheet', loading: 'loading a sheet of paper...', sent: 'sent! thank you for the letter.', get name() { return matchMedia('(max-width: 700px)').matches ? 'type your name (a nickname is fine), then press Enter' : 'use your keyboard to type: first, your name (a nickname is fine), then press Enter'; }, email: 'now your email so I can write back, then press Enter', msg: 'now write your letter, then press Send' };
     const typebars = [0, 1, 2].map(i => document.getElementById('tb' + i));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
@@ -27,7 +27,8 @@
       board.style.transform = ''; boardWrap.style.height = '';          // the contact section is plain text and buttons now: nothing to scale
       if (modal.hidden) return;
       const nar = NARROW.matches, BW = nar ? 420 : 972, BH = nar ? 780 : 567, TS = nar ? 0.7 : 0.621;
-      const bs = Math.min((modal.clientWidth - 32) / BW, (modal.clientHeight - 32) / BH, 1.4);
+      const cs = getComputedStyle(modal), padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);   // phones keep clear of the tab bar at the bottom and the browser edge at the top
+      const bs = Math.min((modal.clientWidth - 32) / BW, (modal.clientHeight - Math.max(32, padY)) / BH, 1.4);
       stagebox.style.width = BW * bs + 'px'; stagebox.style.height = BH * bs + 'px';
       tboard.style.transform = 'scale(' + bs + ')';
       tw.style.transform = 'scale(' + TS + ')'; scale = bs * TS;

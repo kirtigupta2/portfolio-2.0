@@ -81,16 +81,17 @@ html { --hand: 'Montserrat Alternates', sans-serif; }
   #about.is-cinema { height: auto !important; }
   #about.is-cinema .about-board { position: relative !important; top: auto !important; touch-action: pan-y; outline: none; }
   .about-ui { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
-  .about-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; pointer-events: auto;
+  .about-arrow { position: absolute; top: auto; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; pointer-events: auto;
     background: var(--text); color: var(--bg); box-shadow: 0 2px 10px rgba(20,20,20,.25); transition: background .2s, opacity .2s, transform .2s; }
-  .about-arrow--prev { left: 10px; } .about-arrow--next { right: 10px; }
+  /* arrows sit in the same row as the dots: [<]  . . . . . .  [>] */
+  .about-arrow--prev { left: calc(50% - 66px - 10px - 44px); } .about-arrow--next { right: calc(50% - 66px - 10px - 44px); }
   .about-arrow:hover:not(:disabled), .about-arrow:active:not(:disabled), .about-arrow:focus-visible { background: #F2711C; color: #F8F8FF; outline: none; }
   .about-arrow:disabled { opacity: .25; cursor: default; box-shadow: none; }
-  .about-dots { position: absolute !important; right: auto !important; left: 50%; top: auto !important; bottom: 24px; transform: translateX(-50%) !important; flex-direction: row !important; gap: 0 !important; pointer-events: auto !important; }
+  .about-dots { position: absolute !important; right: auto !important; left: 50%; top: auto !important; bottom: 25px; transform: translateX(-50%) !important; flex-direction: row !important; gap: 0 !important; pointer-events: auto !important; }
   .about-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
   .about-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(20,20,20,.25); transition: background .2s, transform .2s; }
   .about-dot.is-on::before { background: var(--text); transform: scale(1.4); }
-  .about-hint { bottom: 50px !important; color: var(--nav) !important; text-shadow: none !important; font-size: 15px !important; }
+  .about-hint { bottom: 76px !important; color: var(--nav) !important; text-shadow: none !important; font-size: 15px !important; }
 }
 @media (max-width: 1179px) { #about.is-cinema .pouch__note--hint { display: none !important; } }   /* the arrows move you on, so the sleeve's "click again to close" note is not needed */
 
@@ -102,7 +103,6 @@ html { scroll-snap-type: none !important; }
 /* the notebook only catches the mouse where the notebook is, so the sleeve that peeks out beside it (where the old binder clip used to hide it) can be hovered and clicked.
    This is an invisible shield shaped like the notebook: nothing is painted on it, so the picture itself is never clipped and the sleeve animation stays light */
 .about-scene::before { content: ""; position: absolute; left: 12.753%; top: 1.329%; width: 81.397%; aspect-ratio: 2000 / 1333; z-index: 2; clip-path: polygon(1.10% 8.85%, 0.85% 10.13%, 0.95% 21.76%, 1.45% 23.03%, 2.10% 23.86%, 3.05% 24.23%, 4.40% 24.16%, 4.45% 94.82%, 4.90% 97.15%, 5.90% 98.95%, 7.50% 99.92%, 44.75% 99.85%, 48.55% 99.55%, 49.80% 99.02%, 50.75% 99.47%, 53.65% 99.85%, 92.40% 99.92%, 93.80% 98.95%, 94.55% 97.67%, 95.30% 94.75%, 95.30% 49.14%, 98.05% 48.91%, 98.95% 47.94%, 99.45% 46.44%, 99.45% 13.43%, 98.90% 11.63%, 98.00% 10.58%, 95.30% 10.35%, 95.30% 5.03%, 94.80% 2.93%, 93.65% 0.98%, 92.10% 0.00%, 52.40% 0.00%, 49.95% 0.83%, 47.80% 0.00%, 7.40% 0.00%, 5.90% 0.90%, 4.95% 2.48%, 4.60% 3.68%, 4.40% 6.98%, 2.35% 7.20%); }
-
 
 /* ---- Contact: heading, a short line of text and a row of outlined buttons ---- */
 #contact .c-boardwrap { position: static; width: auto; max-width: none; height: auto !important; padding: 30px 20px 40px; border-top: 1px dashed var(--border); }
@@ -152,7 +152,7 @@ html { scroll-snap-type: none !important; }
 @media (max-width: 700px) {
   #contact .tm-tools { top: 14px; right: 10px; gap: 8px; }
   #contact .snd, #contact .tw-modal__close { width: 38px; height: 38px; }
-  #contact .tm-instr { top: 62px; padding: 0 40px; }
+  #contact .tm-instr { top: 53px; padding: 0 20px; }
   #contact .act { padding: 8px 16px; font-size: 14px; }
   #contact .tm-actions { gap: 12px; }
 }
@@ -237,17 +237,21 @@ body { overflow-x: clip; }
   .projects__grid .card, .projects__grid .card:nth-child(3) { scroll-margin-top: 16px; }
   #about.is-cinema .about-board { top: 0; height: calc(100vh - 92px); height: calc(100svh - 92px); }
   .resume-modal, #contact .tw-modal { inset: 0 0 0 0; padding-bottom: 96px; z-index: 9; }
+  /* typewriter window: breathing room under the browser edge at the top and above the tab bar at the bottom (the board is scaled to what is left); with the on-screen keyboard open the tab bar is hidden, so the window may use the room */
+  #contact .tw-modal { padding: max(16px, env(safe-area-inset-top, 0px)) 8px 112px; }
+  html.kb-open #contact .tw-modal { padding-bottom: 16px; }
+  html.kb-open .nav__links { opacity: 0; visibility: hidden; pointer-events: none; }
   .resume-modal__panel { height: min(calc(100vh - 128px), 1100px); }
   .cs-toc-btn { top: 20px; }
   .cs-toc { top: 74px; max-height: calc(100vh - 190px); }
   .cs-top { bottom: 92px; }
-  .about-hint { bottom: 22px !important; }
+  .about-hint { bottom: 76px !important; }
   /* the portrait video at the very top is smaller on phones (was 290px wide) */
   .h2__photo { max-width: 210px; }
   /* main hero text: 18px on phones. At 24px the longest role ("UX Designer & Researcher,") was wider than the screen, the page got a sideways overflow, and Android Chrome shrank its layout viewport, which pushed this bar off the bottom */
   .h2__title { font-size: 18px; line-height: 26px; }
   body { overflow-x: clip; }
-  .h2 { padding-top: 28px; min-height: 100svh; align-content: center; padding-bottom: 96px; }   /* the hero fills the first screen, so "Featured Projects" starts below the fold */
+  .h2 { padding-top: 28px; min-height: 0; padding-bottom: 40px; }   /* phones: the hero is only as tall as its content, so "Featured Projects" follows closely */
 }
 @media (max-width: 340px) {
   .h2__title { font-size: 16px; line-height: 24px; }   /* the longest role still has to fit between the 24px side margins on the smallest phones */
