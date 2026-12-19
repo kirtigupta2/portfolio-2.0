@@ -104,7 +104,6 @@ html { scroll-snap-type: none !important; }
 .about-scene::before { content: ""; position: absolute; left: 12.753%; top: 1.329%; width: 81.397%; aspect-ratio: 2000 / 1333; z-index: 2; clip-path: polygon(1.10% 8.85%, 0.85% 10.13%, 0.95% 21.76%, 1.45% 23.03%, 2.10% 23.86%, 3.05% 24.23%, 4.40% 24.16%, 4.45% 94.82%, 4.90% 97.15%, 5.90% 98.95%, 7.50% 99.92%, 44.75% 99.85%, 48.55% 99.55%, 49.80% 99.02%, 50.75% 99.47%, 53.65% 99.85%, 92.40% 99.92%, 93.80% 98.95%, 94.55% 97.67%, 95.30% 94.75%, 95.30% 49.14%, 98.05% 48.91%, 98.95% 47.94%, 99.45% 46.44%, 99.45% 13.43%, 98.90% 11.63%, 98.00% 10.58%, 95.30% 10.35%, 95.30% 5.03%, 94.80% 2.93%, 93.65% 0.98%, 92.10% 0.00%, 52.40% 0.00%, 49.95% 0.83%, 47.80% 0.00%, 7.40% 0.00%, 5.90% 0.90%, 4.95% 2.48%, 4.60% 3.68%, 4.40% 6.98%, 2.35% 7.20%); }
 
 
-
 /* ---- Contact: heading, a short line of text and a row of outlined buttons ---- */
 #contact .c-boardwrap { position: static; width: auto; max-width: none; height: auto !important; padding: 30px 20px 40px; border-top: 1px dashed var(--border); }
 #contact .c-board { position: static; width: auto; height: auto; transform: none !important; }
@@ -211,3 +210,45 @@ body { overflow-x: clip; }
   .nav__item::before { content: ""; position: absolute; inset: -14px -6px; }
 }
 @media (max-width: 360px) { .h2__title { font-size: 22px; line-height: 32px; } }
+
+/* phones and tablets (stacked layout): the greeting block is centred, and "Prev a UX analyst intern @ Accenture Song" stays on one line */
+@media (max-width: 900px) {
+  .h2__greet { justify-content: center; text-align: center; }
+  .h2__word, .h2__row { justify-content: center; text-align: center; }
+  .h2__pron { text-align: center; }
+  .h2__prev { white-space: nowrap; font-size: min(18px, calc((100vw - 48px) / 24.2)); }
+}
+
+/* ---- phones: the top nav becomes a floating tab bar at the bottom of the screen (icons only, same palette as the rest of the site) ---- */
+.nav__ico { display: none; }
+.nav__item--mob { display: none; }
+@media (max-width: 700px) {
+  .nav { position: static; height: 0; background: transparent; border-bottom: 0; box-shadow: none; }
+  .nav__inner { height: 0; padding: 0; }
+  .nav__circle { display: none !important; }
+  .nav__links { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30;
+    width: min(calc(100vw - 32px), 360px); padding: 6px; gap: 0; justify-content: space-between;
+    background: rgba(248, 248, 255, .86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgba(20, 20, 20, .09); border-radius: 999px; box-shadow: 0 10px 28px rgba(20, 20, 20, .16), 0 2px 6px rgba(20, 20, 20, .08); }
+  .nav__item, .nav__item--mob { display: flex; flex: 1 1 0; min-width: 0; height: 48px; padding: 0; gap: 0; align-items: center; justify-content: center; border-radius: 999px;
+    color: var(--nav); transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+  .nav__item--active, .nav__item--active:hover { background: rgba(242, 113, 28, .14); color: #F2711C; }
+  .nav__ico { display: block; width: 24px; height: 24px; flex: none; }
+  .nav__arrow { display: none; }
+  .nav__label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .nav__item::before { inset: -4px -2px; }
+  /* the top bar is gone, so nothing needs to clear it any more; the page leaves room for the tab bar at the end instead */
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  section[id], #contact, .hero, #work .projects__header--work, #about, .cs-group, .rs-sec { scroll-margin-top: 0; }
+  .projects__grid .card, .projects__grid .card:nth-child(3) { scroll-margin-top: 16px; }
+  #about.is-cinema .about-board { top: 0; height: calc(100vh - 92px); height: calc(100svh - 92px); }
+  .resume-modal, #contact .tw-modal { inset: 0 0 0 0; padding-bottom: 96px; z-index: 9; }
+  .resume-modal__panel { height: min(calc(100vh - 128px), 1100px); }
+  .cs-toc-btn { top: 20px; }
+  .cs-toc { top: 74px; max-height: calc(100vh - 190px); }
+  .cs-top { bottom: 92px; }
+  .about-hint { bottom: 22px !important; }
+  /* the portrait video at the very top is smaller on phones (was 290px wide) */
+  .h2__photo { max-width: 210px; }
+  .h2 { padding-top: 28px; }
+}

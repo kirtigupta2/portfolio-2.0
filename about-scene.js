@@ -83,7 +83,7 @@
   // the frame is only as tall as the tallest view needs (plus room for the dots), so there is no big empty space above the notebook on phones
   function measure() {
     vw = board.clientWidth;
-    const need = Math.max(...K.map(k => k.h * vw / k.w)) * .97 + R + 8, avail = Math.max(300, innerHeight - 74 - 24);
+    const need = Math.max(...K.map(k => k.h * vw / k.w)) * .97 + R + 8, avail = Math.max(300, innerHeight - (innerWidth <= 700 ? 92 : 74) - 24);
     board.style.height = Math.round(Math.min(avail, 760, Math.max(300, need))) + 'px';
     vh = board.clientHeight;
   }
