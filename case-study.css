@@ -330,12 +330,9 @@
 .cs-rf__chips { list-style: none; margin: 0; padding: 0; }
 .cs-chip { position: absolute; margin: 0; padding: 6px 13px 7px; border: 2px solid #3B6FE8; border-radius: 999px; background: #fff; color: #14233f; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; box-shadow: 0 4px 10px rgba(20, 40, 90, .10); }
 .cs-chip--a { top: 8%; left: calc(var(--cw) * .86); background: #68C0EC; border-color: #F5C842; color: #fff; transform: rotate(-2deg); z-index: 1; }
-.cs-chip--b { top: calc(8% + 28px); left: calc(var(--cw) * .86 + 62px); transform: rotate(1deg); z-index: 2; }
-.cs-chip--c { top: 47%; left: calc(var(--cw) * .94); background: #E3F4FD; transform: rotate(1.5deg); z-index: 1; }
-.cs-chip--d { top: calc(47% + 29px); left: calc(var(--cw) * .94 + 78px); background: #68C0EC; border-color: #F5C842; color: #fff; transform: rotate(-3deg); z-index: 2; }
-.cs-chip--a::after, .cs-chip--d::after { content: ""; position: absolute; width: 9px; height: 3px; border-radius: 2px; background: #F5C842; }
+.cs-chip--c { top: calc(8% + 28px); left: calc(var(--cw) * .86 + 62px); background: #E3F4FD; transform: rotate(1deg); z-index: 2; }   /* sits where "Little feedback to see" was */
+.cs-chip--a::after { content: ""; position: absolute; width: 9px; height: 3px; border-radius: 2px; background: #F5C842; }
 .cs-chip--a::after { top: -6px; right: -12px; transform: rotate(-35deg); box-shadow: 4px 9px 0 0 #F5C842; }
-.cs-chip--d::after { bottom: -6px; left: -12px; transform: rotate(-35deg); box-shadow: -4px -9px 0 0 #F5C842; }
 .cs-rf__lead { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text); text-wrap: pretty; }
 .cs-rf__lead b { font-weight: 700; color: #68C0EC; }
 .cs-rf__sub { margin: 12px 0 0; max-width: 46ch; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted); text-wrap: pretty; }
@@ -372,9 +369,7 @@
   .cs-title { font-size: 28px; }
   .cs-chip { font-size: 10.5px; padding: 5px 9px; }
   .cs-chip--a { left: calc(var(--cw) * .74); }
-  .cs-chip--b { left: calc(var(--cw) * .74 + 40px); }
-  .cs-chip--c { left: calc(var(--cw) * .8); }
-  .cs-chip--d { left: calc(var(--cw) * .8 + 52px); }
+  .cs-chip--c { left: calc(var(--cw) * .74 + 14px); }
 }
 @media (pointer: coarse) {
   .cs-crumb a, .cs-back a { position: relative; }
@@ -494,3 +489,9 @@
 .cs-details .cs-role p { font-weight: 600; }
 @media (max-width: 1100px) { .cs-details .cs-role { padding: 16px 16px 18px; } .cs-details .cs-role h2 { margin-bottom: 10px; } }
 @media (max-width: 400px) { .cs-details .cs-role { padding: 14px 13px 16px; } .cs-details .cs-role p { font-size: 14px; line-height: 21px; } }
+
+/* research findings: all four points read alike (15px, black text, equal spacing); the study point sits under the 51% one */
+.cs-rf__lead, .cs-rf__sub, .cs-rf__stat p { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); max-width: 46ch; }
+.cs-rf__sub { margin: 40px 0 0; }
+.cs-rf__lead b { font-weight: 600; }
+@container (max-width: 760px) { .cs-rf__sub { margin-top: 32px; } }
