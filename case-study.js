@@ -169,3 +169,9 @@
   grid.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', queue); });
   queue();
 })();
+
+// Phones: Project metadata starts closed (tap to open); on larger screens it stays open.
+(function () {
+  const d = document.getElementById('metadata');
+  if (d && d.tagName === 'DETAILS' && matchMedia('(max-width: 700px)').matches) d.removeAttribute('open');
+})();

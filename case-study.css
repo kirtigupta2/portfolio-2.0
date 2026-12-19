@@ -278,7 +278,7 @@
 .cs-about__row { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: center; }
 .cs-about__img { width: 100%; }
 .cs-about__text p { font-size: 16px; line-height: 24px; margin: 0; }
-@media (max-width: 800px) { .cs-about__row { grid-template-columns: 1fr; gap: 20px; } .cs-about__img { max-width: 340px; } }
+@media (max-width: 800px) { .cs-about__row { grid-template-columns: 1fr; gap: 20px; } .cs-about__img { max-width: 340px; } .cs-about__row > .cs-about__text { order: -1; } }   /* stacked: the text comes first, then the images */
 @media (max-width: 560px) { .cs-about { margin-top: 36px; } .cs-about__img { max-width: none; } }
 
 /* Problem and Goal beside the picture */
@@ -430,8 +430,8 @@
 .fl-dash--h::after { content: ''; position: absolute; right: -1px; top: -7px; border: 6px solid transparent; border-left: 8px solid var(--fl); border-right: 0; }
 .fl-note { display: flex; align-items: flex-end; gap: 12px; padding: 0 20px 0 10px; border-radius: 22px; background: #FCE8E6; overflow: hidden; min-height: 78px; }
 .fl-note .fl-ill { height: 72px; max-width: 110px; }
-.fl-note .fl-txt { align-self: center; padding: 12px 0 12px 14px; border-left: 2px solid var(--fl); }
-.fl-note .fl-txt p { margin-top: 3px; }
+.fl-note .fl-txt { align-self: center; padding: 12px 0; }
+.fl-note .fl-txt p { font-size: 13px; line-height: 18px; font-weight: 600; }
 /* the "during the exercises" note belongs to the supervised step: below it on phones, above it on wide screens */
 .fl-col { position: relative; display: flex; flex-direction: column; border: 2px solid var(--fl); border-radius: 22px; background: #fff; overflow: hidden; }
 .fl-col > .fl-box { border: 0; border-radius: 0; }
@@ -442,47 +442,45 @@
 
 @container flow (min-width: 840px) {
   .fl-trunk { width: 300px; }
-  .fl-lane--a { flex-direction: row; align-items: center; padding-top: 118px; --stub: calc(50% + 59px); }
-  .fl-lane--b { flex-direction: row; align-items: center; --stub: 50%; }
-  .fl-lane--a .fl-box { flex: 1 1 0; min-width: 0; align-self: stretch; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 14px 10px 16px; text-align: center; }
-  .fl-lane--a .fl-box > .fl-ill { width: 100%; max-width: none; height: 62px; }
-  .fl-lane--a .fl-pill { flex: 0 0 112px; flex-direction: column; gap: 6px; padding: 12px 8px; text-align: center; }
-  .fl-lane--a .fl-pill > .fl-ill { width: 100%; height: 54px; }
-  .fl-arrow { width: 20px; height: 2px; }
+  .fl-arrow { width: 26px; height: 2px; }
   .fl-arrow::after { left: auto; right: -1px; bottom: auto; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-left: 8px solid var(--fl); border-right: 0; }
-  .fl-lane--a .fl-col { flex: 1 1 0; min-width: 0; align-self: stretch; overflow: visible; border: 0; border-radius: 0; background: none; }
-  .fl-lane--a .fl-col > .fl-box { flex: 1; border: 2px solid var(--fl); border-radius: 22px; }
+  /* breathing path: two rows of three steps, every box has its picture on the left and its text on the right */
+  .fl-lane--a { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr); grid-auto-rows: minmax(92px, auto); --stub: 46px; }
+  .fl-lane--a > .fl-pill, .fl-lane--a > .fl-box, .fl-lane--a > .fl-col { min-width: 0; align-self: stretch; }
+  .fl-lane--a > .fl-arrow { align-self: center; }
+  .fl-lane--a > .fl-col { display: flex; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .fl-lane--a > .fl-col > .fl-box { flex: 1; min-width: 0; border: 2px solid var(--fl); border-radius: 22px; }
+  /* the line that carries on from the end of row one to the start of row two */
+  .fl-lane--a > .fl-turn { grid-column: 1 / -1; align-self: stretch; position: relative; width: auto; height: 170px; --c: calc((100% - 52px) / 3);
+    background: linear-gradient(var(--fl), var(--fl)) no-repeat calc(var(--c) / 2 - 1px) 24px / 2px calc(100% - 24px); }
+  .fl-lane--a > .fl-turn::before { content: ''; position: absolute; left: calc(var(--c) / 2); right: calc(var(--c) / 2); top: 0; height: 26px; border-right: 2px solid var(--fl); border-bottom: 2px solid var(--fl); border-bottom-right-radius: 14px; background: none; }
+  .fl-lane--a > .fl-turn::after { content: ''; position: absolute; left: calc(var(--c) / 2 - 6px); right: auto; top: auto; bottom: -1px; transform: none; border: 6px solid transparent; border-top: 8px solid var(--fl); border-bottom: 0; }
+  /* the "during the exercises" note sits above the supervised step, in the space between the two rows */
   .fl-col > .fl-dash { display: block; position: absolute; left: 50%; bottom: 100%; height: 30px; margin-left: -1px; transform: none; }
-  .fl-col > .fl-note--above { order: 0; position: absolute; left: 50%; bottom: calc(100% + 30px); width: 400px; margin-left: -200px; border-radius: 999px; min-height: 78px; padding-right: 26px; }
-  .fl-col > .fl-note .fl-ill { height: 72px; max-width: 110px; }
-  .fl-lane--b .fl-pill { flex: 0 0 190px; }
-  .fl-lane--b .fl-box { flex: 0 0 250px; }
-  .fl-lane--b .fl-dash--h { width: 40px; margin: 0; transform: none; }
-  .fl-lane--b .fl-note { flex: 1 1 0; min-width: 0; border-radius: 999px; padding-right: 26px; }
+  .fl-col > .fl-note--above { order: 0; position: absolute; left: 50%; bottom: calc(100% + 30px); width: 380px; margin-left: -190px; border-radius: 999px; min-height: 78px; padding-right: 26px; }
+  .fl-col > .fl-note .fl-ill { height: 66px; max-width: 90px; }
+  /* vaccination path */
+  .fl-lane--b { flex-direction: row; align-items: center; --stub: 48px; }
+  .fl-lane--b .fl-pill { flex: 0 0 168px; }
+  .fl-lane--b .fl-box { flex: 0 0 196px; }
+  .fl-lane--b .fl-dash--h { width: 30px; margin: 0; transform: none; }
+  .fl-lane--b .fl-note { flex: 1 1 0; min-width: 300px; border-radius: 999px; padding-right: 26px; }
+  .fl-lane--b .fl-note .fl-ill { height: 66px; max-width: 90px; }
 }
 
-/* Wide screens (section 920px+): the trunk sits on the left and the two paths branch off its right edge, like the reference flowchart. */
-@container flow (min-width: 880px) {
-  .fl-grid { grid-template-columns: 124px minmax(0, 1fr); gap: 0; align-items: center; }
-  .fl-trunk { width: 124px; flex-direction: column; gap: 8px; padding: 14px 10px 16px; text-align: center; position: relative; }
-  .fl-trunk > .fl-ill { width: 100%; max-width: none; height: 78px; }
+/* Wide screens (section 920px+): the trunk sits on the left and the two paths branch off its right edge with a curly brace (drawn in case-study.js). */
+@container flow (min-width: 920px) {
+  .fl-grid { grid-template-columns: 210px minmax(0, 1fr); gap: 0; align-items: center; }
+  .fl-trunk { width: 210px; }
+  .fl-trunk > .fl-ill { max-width: 78px; height: 60px; }
   .fl-lanes { padding-left: 56px; }
   .fl-grid--brace .fl-lane::before, .fl-grid--brace .fl-lane::after { display: none; }
-  .fl-lane--a .fl-pill { flex-basis: 96px; padding: 12px 6px; }
-  .fl-lane--a .fl-pill h3 { font-size: 12px; line-height: 15px; }
-  .fl-lane--a .fl-box { padding: 12px 8px 14px; gap: 6px; }
-  .fl-lane--a .fl-box > .fl-ill { height: 54px; }
-  .fl-lane--a .fl-box h3 { font-size: 13px; line-height: 16px; }
-  .fl-lane--a .fl-box p { font-size: 11.5px; line-height: 15px; }
-  .fl-arrow { flex-basis: 18px; width: 18px; }
-  .fl-lane--a { padding-top: 132px; --stub: calc(50% + 66px); }
-  .fl-lane--b .fl-pill { flex-basis: 152px; padding: 10px 12px; gap: 10px; }
-  .fl-lane--b .fl-pill > .fl-ill { height: 46px; max-width: 60px; }
-  .fl-lane--b .fl-box { flex-basis: 206px; padding: 12px 12px; gap: 10px; }
-  .fl-lane--b .fl-box > .fl-ill { max-width: 64px; height: 52px; }
-  .fl-lane--b .fl-dash--h { width: 30px; }
+  .fl-lane--a .fl-ill { max-width: 80px; height: 56px; }
+  .fl-lane--b .fl-pill, .fl-lane--b .fl-box { flex: 0 1 174px; min-width: 0; padding: 10px 12px; gap: 10px; }
+  .fl-lane--b .fl-pill .fl-ill, .fl-lane--b .fl-box .fl-ill { max-width: 52px; height: 46px; }
+  .fl-lane--b .fl-dash--h { width: 24px; }
+  .fl-lane--b .fl-note { min-width: 296px; }
 }
-
 .fl-grid { position: relative; }
 .fl-brace { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .fl-brace path { fill: none; stroke: var(--fl); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
