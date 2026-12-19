@@ -61,8 +61,17 @@
   document.body.appendChild(up);
   up.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
   let tick = false;
+  const phone = matchMedia('(max-width: 700px)'), root = document.documentElement;
   function check() {
     tick = false;
+    if (phone.matches) {
+      // phones: the tab bar is only there at the very start of the case study; once you scroll it goes and only the back-to-top button stays
+      const scrolled = scrollY > 24;
+      root.classList.toggle('cs-scrolled', scrolled);
+      up.hidden = !scrolled;
+      return;
+    }
+    root.classList.remove('cs-scrolled');
     const groups = main.querySelectorAll('.cs-group'), third = groups[2] || groups[groups.length - 1];
     up.hidden = !(third && third.getBoundingClientRect().top <= 110);   // shows once the first two sections are done
   }
@@ -124,6 +133,7 @@
   btns.forEach(b => b.addEventListener('click', () => {
     const im = b.querySelector('img'); if (!im) return;
     from = b; big.src = im.currentSrc || im.src; big.alt = im.alt;
+    box.classList.toggle('cs-zoom--wide', b.hasAttribute('data-zoom-wide')); box.scrollTop = 0; box.scrollLeft = 0;
     box.hidden = false; document.documentElement.style.overflow = 'hidden'; box.querySelector('.cs-zoom__x').focus();
   }));
   box.addEventListener('click', close);

@@ -278,7 +278,7 @@
 .cs-about__row { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: center; }
 .cs-about__img { width: 100%; }
 .cs-about__text p { font-size: 16px; line-height: 24px; margin: 0; }
-@media (max-width: 800px) { .cs-about__row { grid-template-columns: 1fr; gap: 20px; } .cs-about__img { max-width: 340px; } .cs-about__row > .cs-about__text { order: -1; } }   /* stacked: the text comes first, then the images */
+@media (max-width: 800px) { .cs-about__row { grid-template-columns: 1fr; gap: 20px; } .cs-about__img { max-width: 340px; } }   /* stacked: the images come first, then the text */
 @media (max-width: 560px) { .cs-about { margin-top: 36px; } .cs-about__img { max-width: none; } }
 
 /* Problem and Goal beside the picture */
@@ -341,7 +341,8 @@
 .cs-rf__stat p { margin: 10px 0 0; max-width: 44ch; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--muted); text-wrap: pretty; }
 .cs-findings .nb { white-space: nowrap; }
 @container (max-width: 760px) {
-  .cs-rf { grid-template-columns: 1fr; gap: 28px; }
+  .cs-rf { grid-template-columns: 1fr; gap: 28px; padding-left: 20px; border-left: 4px solid #68C0EC; }   /* stacked: one unbroken blue line beside the whole findings block */
+  .cs-rf__side { padding-left: 0; border-left: 0; }
   .cs-rf__stat { margin-top: 32px; }
 }
 
@@ -360,8 +361,8 @@
 .cs-zoom__x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .cs-zoom__x svg { width: 16px; height: 16px; }
 .cs-findings { padding-bottom: 0; }
-.cs-market { margin-top: 56px; padding: 2px 0 0 20px; margin-bottom: 0; border-left: 4px solid #68C0EC; }   /* the blue line runs beside "Why make breathing playful?" and the competitive benchmarking (market) part */
-@media (max-width: 560px) { .cs-market { padding-top: 44px; } }
+.cs-market { margin-top: 0; padding: 58px 0 0 20px; margin-bottom: 0; border-left: 4px solid #68C0EC; }   /* the blue line runs beside "Why make breathing playful?" and the competitive benchmarking (market) part */
+@media (max-width: 560px) { .cs-market { padding-top: 48px; } }
 
 /* ---- small screens: steady side gutters, readable text, comfortable tap targets ---- */
 .cs-title { overflow-wrap: anywhere; }
@@ -569,16 +570,8 @@
 .jm-s1 .jm-f { background: #FFE9D6; } .jm-s2 .jm-f { background: #FBDADA; } .jm-s3 .jm-f { background: #FDF3C8; } .jm-s4 .jm-f { background: #E6E7EB; } .jm-s5 .jm-f { background: #DCE6F5; }
 .jm-o { background: #FDF1CF; }
 @container jmap (max-width: 780px) {
-  .cs-jm { display: flex; flex-direction: column; gap: 14px; }
-  .jm-l { display: none; }
-  .jm-col { display: flex; flex-direction: column; gap: 6px; }
-  .jm-p { justify-content: flex-start; min-height: 0; padding: 10px 14px; text-align: left; }
-  .jm-col:not(.jm-s5) .jm-p::after { display: none; }
-  .jm-c { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: start; }
-  .jm-c::before { content: attr(data-l); color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 500; }
-  .jm-f { display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); }
-  .jm-f span { grid-column: 2; }
-  .jm-f::before { grid-column: 1; }
+  .cs-jm { display: none; }
+  #journey .cs-jm-img { display: block; }
 }
 
 /* laptop widths: keep the table, just tighter */
@@ -591,4 +584,37 @@
   .jm-col:not(.jm-s5) .jm-p::after { top: 28px; right: -12px; width: 12px; background-size: 12px 10px; }
   .jm-c { padding: 8px 8px; font-size: 13px; line-height: 18px; }
   .jm-f { flex-direction: column; justify-content: center; gap: 2px; text-align: center; padding-left: 6px; padding-right: 6px; }
+}
+
+/* persona and journey sit closer: the journey's own top margin is the only gap between them */
+#define { padding-bottom: 0; }
+
+/* journey map as a tappable picture on narrow screens (the table needs about 1180px to read well) */
+.cs-jm-img { display: none; width: 100%; margin: 24px 0 0; padding: 0; border: 0; border-radius: 16px; background: #FDFBF9; cursor: zoom-in; font: inherit; text-align: center; overflow: hidden; }
+.cs-jm-img img { display: block; width: 100%; height: auto; border-radius: 0; background: #FDFBF9; }
+.cs-jm-img__hint { display: block; padding: 8px 0 10px; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 500; }
+.cs-jm-img:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 4px; }
+/* wide pictures open scrollable at a readable size */
+.cs-zoom--wide { display: block; overflow: auto; padding: 56px 12px 24px; -webkit-overflow-scrolling: touch; }
+.cs-zoom--wide img { max-width: none; width: max(100%, 1100px); margin: 0 auto; }
+.cs-zoom--wide .cs-zoom__x { position: fixed; }
+
+/* persona on phones: portrait beside the name and quote, lists in two columns underneath */
+@media (max-width: 760px) {
+  .cs-persona { grid-template-columns: 38% minmax(0, 1fr); grid-template-areas: "img top" "bg bg" "lists lists"; }
+  .cs-persona__main { display: contents; }
+  .cs-persona__img { grid-area: img; height: 100%; min-height: 220px; }
+  .cs-persona__top { grid-area: top; flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 16px 0 14px; }
+  .cs-persona__quote { flex: none; }
+  .cs-persona__bg { grid-area: bg; padding: 16px 16px 0; }
+  .cs-persona__lists { grid-area: lists; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 16px; padding: 16px 16px 20px; }
+  .cs-pc--wide { grid-column: 1 / -1; }
+  .cs-pc--wide ul { grid-template-columns: 1fr; }
+}
+
+/* phones: the tab bar shows only at the start of a case study; after the first scroll it hides and the back-to-top button takes the corner */
+@media (max-width: 700px) {
+  .nav__links { transition: opacity .2s ease, visibility .2s ease; }
+  html.cs-scrolled .nav__links { opacity: 0; visibility: hidden; pointer-events: none; }
+  html.cs-scrolled .cs-top { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
