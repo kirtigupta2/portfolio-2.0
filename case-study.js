@@ -129,3 +129,43 @@
   box.addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
 })();
+
+// Flowchart: on wide screens the trunk sits left of the two paths and a curly brace "{" joins them (drawn from measured positions so it always lines up);
+// on narrower screens the CSS brackets are used and no brace is drawn.
+(function () {
+  const grid = document.querySelector('.fl-grid');
+  if (!grid) return;
+  const trunk = grid.querySelector('.fl-trunk'), pa = grid.querySelector('.fl-lane--a .fl-pill'), pb = grid.querySelector('.fl-lane--b .fl-pill');
+  if (!trunk || !pa || !pb) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  let svg = null;
+  function draw() {
+    trunk.style.transform = '';
+    const g = grid.getBoundingClientRect(), t = trunk.getBoundingClientRect(), a = pa.getBoundingClientRect(), b = pb.getBoundingClientRect();
+    const wide = t.right <= a.left - 20;           // trunk is beside the paths, not above them
+    grid.classList.toggle('fl-grid--brace', wide);
+    if (!wide) { if (svg) { svg.remove(); svg = null; } return; }
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'fl-brace'); svg.setAttribute('aria-hidden', 'true');
+      svg.appendChild(document.createElementNS(NS, 'path')); grid.appendChild(svg);
+    }
+    const ya = a.top + a.height / 2 - g.top, yb = b.top + b.height / 2 - g.top, xp = a.left - g.left;
+    const x0 = t.right - g.left, ym = (ya + yb) / 2;      // the trunk is moved so its middle sits halfway between the two paths
+    trunk.style.transform = `translateY(${Math.round(ym - (t.top + t.height / 2 - g.top))}px)`;
+    const xs = x0 + 24, r = 16, tip = x0 + 8;      // xs: the vertical line, tip: where the brace points at the trunk
+    const d = [
+      `M ${x0} ${ym} H ${tip}`,
+      `M ${tip} ${ym} Q ${xs} ${ym} ${xs} ${ym - r} V ${ya + r} Q ${xs} ${ya} ${xs + r} ${ya} H ${xp}`,
+      `M ${tip} ${ym} Q ${xs} ${ym} ${xs} ${ym + r} V ${yb - r} Q ${xs} ${yb} ${xs + r} ${yb} H ${xp}`
+    ].join(' ');
+    svg.setAttribute('width', g.width); svg.setAttribute('height', g.height);
+    svg.firstChild.setAttribute('d', d);
+  }
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+  if ('ResizeObserver' in window) new ResizeObserver(queue).observe(grid);
+  addEventListener('resize', queue); addEventListener('load', queue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  grid.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', queue); });
+  queue();
+})();

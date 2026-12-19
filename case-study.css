@@ -324,7 +324,7 @@
 .cs-findings { container-type: inline-size; padding-bottom: 40px; }
 .cs-rf { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 56px; align-items: stretch; margin-top: 28px; }
 .cs-rf__side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 2px 0 0 20px; border-left: 4px solid #68C0EC; }
-.cs-rf__h { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--text); text-wrap: balance; }
+.cs-rf__h { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--text); text-wrap: balance; }
 .cs-rf__art { --cw: clamp(110px, 16cqw, 160px); position: relative; margin-top: auto; width: 100%; max-width: 360px; }
 .cs-rf .cs-rf__img { display: block; width: var(--cw); height: auto; background: transparent; }
 .cs-rf__chips { list-style: none; margin: 0; padding: 0; }
@@ -350,7 +350,8 @@
 
 /* what exists in the market */
 .cs-market__sub { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); text-wrap: pretty; }
-.cs-market__row { display: grid; grid-template-columns: minmax(0, 720px); justify-content: center; gap: 28px; margin-top: 28px; }
+.cs-market__row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 32px; margin-top: 28px; }   /* image on the left, the text beside it on the right; stacks (image, then text) on narrow screens */
+@media (max-width: 860px) { .cs-market__row { grid-template-columns: minmax(0, 720px); justify-content: center; gap: 28px; } }
 .cs-market__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; border-radius: 14px; cursor: zoom-in; font: inherit; }
 .cs-market__zoom:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 4px; }
 .cs-market .cs-market__img { display: block; width: 100%; height: auto; margin: 0; background: transparent; }
@@ -362,8 +363,8 @@
 .cs-zoom__x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .cs-zoom__x svg { width: 16px; height: 16px; }
 .cs-findings { padding-bottom: 0; }
-.cs-market { margin-top: 56px; padding-bottom: 40px; }
-@media (max-width: 560px) { .cs-market { margin-top: 44px; } }
+.cs-market { margin-top: 0; padding: 56px 0 0; margin-bottom: 0; }   /* the blue line belongs to the "Why make breathing playful?" part only */
+@media (max-width: 560px) { .cs-market { padding-top: 44px; } }
 
 /* ---- small screens: steady side gutters, readable text, comfortable tap targets ---- */
 .cs-title { overflow-wrap: anywhere; }
@@ -380,3 +381,108 @@
   .cs-crumb a::before, .cs-back a::before { content: ""; position: absolute; inset: -12px -10px; }
   .cs-toc a { padding-top: 11px; padding-bottom: 11px; }
 }
+
+/* what do doctors have to say: three cards (clinics visited). The blue line carries on from the market part, it is all research. */
+.cs-doctors { margin-top: 0; padding: 56px 0 0; margin-bottom: 40px; }
+.cs-docs__intro { margin: 0 0 24px; max-width: none; text-wrap: pretty; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); }
+.cs-docs__lead { margin: 0 0 20px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); }
+.cs-docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cs-docs__card { display: flex; flex-direction: column; padding: 20px 22px 22px; border-radius: 12px; background: #EAF4FB; }
+.cs-docs__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; color: #1E96C8; }
+.cs-docs__ico { flex: none; display: block; }
+.cs-docs__label { padding-top: 6px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: .02em; }
+.cs-docs__title { margin: 22px 0 8px; font-size: 17px; line-height: 23px; font-weight: 700; color: var(--text); text-wrap: balance; }
+.cs-docs__loc { margin: -4px 0 8px; font-size: 13px; line-height: 20px; font-weight: 600; color: #1E96C8; }
+.cs-docs__desc { margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--muted); text-wrap: pretty; }
+@media (max-width: 900px) { .cs-docs { grid-template-columns: 1fr; gap: 14px; } .cs-docs__card { padding: 18px 20px 20px; } .cs-docs__title { margin-top: 16px; } }
+@media (max-width: 560px) { .cs-doctors { padding-top: 44px; } }
+
+/* the sub-headings inside the research part are semibold */
+.cs-market .cs-about__h, .cs-doctors .cs-about__h { font-weight: 600; }
+.cs-market .cs-about__h, .cs-doctors .cs-about__h { color: var(--text); }
+
+/* The existing clinical journey and problems: a flowchart of how a child is treated today (breathing therapy path above, vaccination path below).
+   Phones: everything stacks into one column with down arrows. Wide screens (section 840px+): the two paths run left to right. */
+.cs-doctors .cs-flow__h { margin: 56px 0 0; }
+.cs-flow { container: flow / inline-size; --fl: #1F3A93; --gap: 34px; margin-top: 24px; }
+.fl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.cs-flow h3 { margin: 0; font-size: 14px; line-height: 18px; font-weight: 700; color: var(--fl); text-wrap: balance; }
+.cs-flow p { margin: 0; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--fl); text-wrap: pretty; }
+.cs-flow .fl-ill { background: transparent; display: block; flex: 0 0 auto; width: auto; max-width: 96px; height: 56px; object-fit: contain; }
+.fl-box, .fl-pill { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 2px solid var(--fl); border-radius: 22px; background: #fff; }
+.fl-pill { background: #E2F6FD; }
+.fl-txt { min-width: 0; }
+.fl-trunk { width: min(100%, 320px); }
+.fl-lanes { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); padding-left: 44px; }
+.fl-lane { position: relative; display: flex; flex-direction: column; --stub: 42px; }
+/* the bracket that splits the trunk into the two paths */
+.fl-lane::before { content: ''; position: absolute; left: -24px; width: 24px; border-left: 2px solid var(--fl); border-bottom: 2px solid var(--fl); border-bottom-left-radius: 16px; }
+.fl-lane--a::before { top: calc(-1 * var(--gap)); height: calc(var(--stub) + var(--gap)); }
+.fl-lane--a::after { content: ''; position: absolute; left: -24px; top: var(--stub); bottom: calc(-1 * var(--gap)); border-left: 2px solid var(--fl); }
+.fl-lane--b::before { top: 0; height: var(--stub); }
+/* arrows: down on phones, right on wide screens */
+.fl-arrow { position: relative; align-self: center; flex: 0 0 auto; width: 2px; height: 22px; background: var(--fl); }
+.fl-arrow::after { content: ''; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); border: 6px solid transparent; border-top: 8px solid var(--fl); border-bottom: 0; }
+.fl-dash { position: relative; align-self: center; flex: 0 0 auto; }
+.fl-dash--v { width: 0; height: 22px; border-left: 2px dashed var(--fl); }
+.fl-dash--v::after { content: ''; position: absolute; left: -7px; bottom: -1px; border: 6px solid transparent; border-top: 8px solid var(--fl); border-bottom: 0; }
+.fl-dash--h { width: 22px; height: 0; border-top: 2px dashed var(--fl); transform: rotate(90deg); margin: 6px 0; }
+.fl-dash--h::after { content: ''; position: absolute; right: -1px; top: -7px; border: 6px solid transparent; border-left: 8px solid var(--fl); border-right: 0; }
+.fl-note { display: flex; align-items: flex-end; gap: 12px; padding: 0 20px 0 10px; border-radius: 22px; background: #FCE8E6; overflow: hidden; min-height: 78px; }
+.fl-note .fl-ill { height: 72px; max-width: 110px; }
+.fl-note .fl-txt { align-self: center; padding: 12px 0 12px 14px; border-left: 2px solid var(--fl); }
+.fl-note .fl-txt p { margin-top: 3px; }
+/* the "during the exercises" note belongs to the supervised step: below it on phones, above it on wide screens */
+.fl-col { position: relative; display: flex; flex-direction: column; border: 2px solid var(--fl); border-radius: 22px; background: #fff; overflow: hidden; }
+.fl-col > .fl-box { border: 0; border-radius: 0; }
+.fl-col > .fl-dash { display: none; }
+.fl-col > .fl-note { order: 2; border-radius: 0; min-height: 0; }
+.fl-col > .fl-note .fl-ill { height: 64px; max-width: 80px; }
+.fl-pill h3 { font-size: 13px; }
+
+@container flow (min-width: 840px) {
+  .fl-trunk { width: 300px; }
+  .fl-lane--a { flex-direction: row; align-items: center; padding-top: 118px; --stub: calc(50% + 59px); }
+  .fl-lane--b { flex-direction: row; align-items: center; --stub: 50%; }
+  .fl-lane--a .fl-box { flex: 1 1 0; min-width: 0; align-self: stretch; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 14px 10px 16px; text-align: center; }
+  .fl-lane--a .fl-box > .fl-ill { width: 100%; max-width: none; height: 62px; }
+  .fl-lane--a .fl-pill { flex: 0 0 112px; flex-direction: column; gap: 6px; padding: 12px 8px; text-align: center; }
+  .fl-lane--a .fl-pill > .fl-ill { width: 100%; height: 54px; }
+  .fl-arrow { width: 20px; height: 2px; }
+  .fl-arrow::after { left: auto; right: -1px; bottom: auto; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-left: 8px solid var(--fl); border-right: 0; }
+  .fl-lane--a .fl-col { flex: 1 1 0; min-width: 0; align-self: stretch; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .fl-lane--a .fl-col > .fl-box { flex: 1; border: 2px solid var(--fl); border-radius: 22px; }
+  .fl-col > .fl-dash { display: block; position: absolute; left: 50%; bottom: 100%; height: 30px; margin-left: -1px; transform: none; }
+  .fl-col > .fl-note--above { order: 0; position: absolute; left: 50%; bottom: calc(100% + 30px); width: 400px; margin-left: -200px; border-radius: 999px; min-height: 78px; padding-right: 26px; }
+  .fl-col > .fl-note .fl-ill { height: 72px; max-width: 110px; }
+  .fl-lane--b .fl-pill { flex: 0 0 190px; }
+  .fl-lane--b .fl-box { flex: 0 0 250px; }
+  .fl-lane--b .fl-dash--h { width: 40px; margin: 0; transform: none; }
+  .fl-lane--b .fl-note { flex: 1 1 0; min-width: 0; border-radius: 999px; padding-right: 26px; }
+}
+
+/* Wide screens (section 920px+): the trunk sits on the left and the two paths branch off its right edge, like the reference flowchart. */
+@container flow (min-width: 880px) {
+  .fl-grid { grid-template-columns: 124px minmax(0, 1fr); gap: 0; align-items: center; }
+  .fl-trunk { width: 124px; flex-direction: column; gap: 8px; padding: 14px 10px 16px; text-align: center; position: relative; }
+  .fl-trunk > .fl-ill { width: 100%; max-width: none; height: 78px; }
+  .fl-lanes { padding-left: 56px; }
+  .fl-grid--brace .fl-lane::before, .fl-grid--brace .fl-lane::after { display: none; }
+  .fl-lane--a .fl-pill { flex-basis: 96px; padding: 12px 6px; }
+  .fl-lane--a .fl-pill h3 { font-size: 12px; line-height: 15px; }
+  .fl-lane--a .fl-box { padding: 12px 8px 14px; gap: 6px; }
+  .fl-lane--a .fl-box > .fl-ill { height: 54px; }
+  .fl-lane--a .fl-box h3 { font-size: 13px; line-height: 16px; }
+  .fl-lane--a .fl-box p { font-size: 11.5px; line-height: 15px; }
+  .fl-arrow { flex-basis: 18px; width: 18px; }
+  .fl-lane--a { padding-top: 132px; --stub: calc(50% + 66px); }
+  .fl-lane--b .fl-pill { flex-basis: 152px; padding: 10px 12px; gap: 10px; }
+  .fl-lane--b .fl-pill > .fl-ill { height: 46px; max-width: 60px; }
+  .fl-lane--b .fl-box { flex-basis: 206px; padding: 12px 12px; gap: 10px; }
+  .fl-lane--b .fl-box > .fl-ill { max-width: 64px; height: 52px; }
+  .fl-lane--b .fl-dash--h { width: 30px; }
+}
+
+.fl-grid { position: relative; }
+.fl-brace { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.fl-brace path { fill: none; stroke: var(--fl); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

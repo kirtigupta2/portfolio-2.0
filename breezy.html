@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261221i">
+  <link rel="stylesheet" href="case-study.css?v=20261224b">
   <link rel="stylesheet" href="alt.css?v=20261222i">
 </head>
 <body class="cs-page">
@@ -33,9 +33,8 @@
       <ol>
         <li><a href="#metadata" class="is-active">Project metadata</a></li>
         <li><a href="#project">Overview</a></li>
-        <li><a href="#process">Design process</a></li>
+        <!-- Design process is hidden for now (restore together with its section below): <li><a href="#process">Design process</a></li> -->
         <li><a href="#findings">Research findings</a></li>
-        <li><a href="#market">What exists in the market</a></li>
       </ol>
     </aside>
 
@@ -96,6 +95,7 @@
         </div>
       </section>
 
+      <!-- Design process is hidden for now. To bring it back, remove this comment wrapper and restore its Index entry.
       <section class="cs-group cs-process" id="process" data-title="Design process">
         <h2 class="cs-about__h">Design process</h2>
         <p class="cs-process__lead">We adopted an iterative design thinking approach, translating user needs and research insights into a breath-driven gaming experience.</p>
@@ -127,6 +127,7 @@
             </li>
         </ol>
       </section>
+      -->
 
       <section class="cs-group cs-findings" id="findings" data-title="Research findings">
         <h2 class="cs-about__h">Research findings</h2>
@@ -167,11 +168,54 @@
           <p class="cs-market__lead">To understand what children were already using, we analysed Indian and international market solutions, revealing a clear divide between engaging but expensive technology and affordable yet monotonous clinical devices.</p>
         </div>
       </section>
+
+      <section class="cs-group cs-doctors" id="doctors" data-title="What do doctors have to say?">
+        <h2 class="cs-about__h">What do doctors have to say?</h2>
+        <p class="cs-docs__intro">Due to the lack of parental consent, we relied on medical professionals to understand existing clinical procedures and children’s behavioural responses before medical tests.</p>
+        <p class="cs-docs__lead">Clinics visited</p>
+        <ul class="cs-docs" aria-label="Clinics visited">
+          <li class="cs-docs__card"><div class="cs-docs__top"><svg class="cs-docs__ico" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="34" height="30" rx="3"/><path d="M24 20v10M19 25h10"/><path d="M17 42v-6h14v6"/></svg><span class="cs-docs__label">CLINIC 1</span></div><h3 class="cs-docs__title">Isha Kids Clinic</h3><p class="cs-docs__loc">Pune, India</p><p class="cs-docs__desc">Paediatric care, respiratory therapy, guided breathing exercises.</p></li>
+          <li class="cs-docs__card"><div class="cs-docs__top"><svg class="cs-docs__ico" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36a18 18 0 0 1 36 0"/><path d="M12 36a12 12 0 0 1 24 0"/><path d="M18 36a6 6 0 0 1 12 0"/><path d="M5 40h38"/></svg><span class="cs-docs__label">CLINIC 2</span></div><h3 class="cs-docs__title">Rainbow Children’s Clinic</h3><p class="cs-docs__loc">Pune, India</p><p class="cs-docs__desc">Paediatric care, vaccinations, procedural anxiety.</p></li>
+          <li class="cs-docs__card"><div class="cs-docs__top"><svg class="cs-docs__ico" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="10" width="30" height="32" rx="3"/><path d="M19 18v8M29 18v8M19 22h10"/><path d="M20 42v-8h8v8"/><path d="M4 42h40"/></svg><span class="cs-docs__label">HOSPITAL</span></div><h3 class="cs-docs__title">Hospital Doctors</h3><p class="cs-docs__loc">Pune, India</p><p class="cs-docs__desc">Pulmonology, general physician - Vishwaraj Hospital and Noble Hospital.</p></li>
+        </ul>
+        <h2 class="cs-about__h cs-flow__h">The existing clinical journey and problems</h2>
+        <div class="cs-flow" role="group" aria-label="Flowchart of the existing clinical journey: a child visits the clinic with a parent or caregiver, then follows either the breathing-therapy path or the routine vaccination path">
+          <div class="fl-grid">
+          <div class="fl-box fl-trunk"><img class="fl-ill" src="assets/breezy/flow/trunk.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Child visits the clinic</h3><p>With a parent or caregiver</p></div></div>
+          <div class="fl-lanes">
+            <div class="fl-lane fl-lane--a">
+              <div class="fl-pill"><img class="fl-ill" src="assets/breezy/flow/mild.webp?v=1" alt="" loading="eager" decoding="async"><h3>Mild breathing difficulties</h3></div>
+              <i class="fl-arrow" aria-hidden="true"></i>
+              <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/assess.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Clinical assessment</h3><p>Doctor checks the child’s condition</p></div></div>
+              <i class="fl-arrow" aria-hidden="true"></i>
+              <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/prescribe.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Prescribe breathing practices</h3><p>E.g., long breathing, rhythmic breathing.</p></div></div>
+              <i class="fl-arrow" aria-hidden="true"></i>
+              <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/calendar.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Scheduled practice</h3><p>Daily or alternate days, as needed</p></div></div>
+              <i class="fl-arrow" aria-hidden="true"></i>
+              <div class="fl-col">
+                <div class="fl-note fl-note--above"><img class="fl-ill" src="assets/breezy/flow/during.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>During the exercises</h3><p>Often seems uninterested and may need instructions repeated multiple times.</p></div></div>
+                <i class="fl-dash fl-dash--v" aria-hidden="true"></i>
+                <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/supervised.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Supervised practice</h3><p>Child performs exercises following instructions.</p></div></div>
+              </div>
+              <i class="fl-arrow" aria-hidden="true"></i>
+              <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/continued.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Continued practice</h3><p>Exercises repeated as prescribed</p></div></div>
+            </div>
+            <div class="fl-lane fl-lane--b">
+              <div class="fl-pill fl-pill--row"><img class="fl-ill" src="assets/breezy/flow/syringe.webp?v=1" alt="" loading="eager" decoding="async"><h3>Routine vaccination</h3></div>
+              <i class="fl-arrow" aria-hidden="true"></i>
+              <div class="fl-box fl-box--row"><img class="fl-ill" src="assets/breezy/flow/hospital.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Clinical procedure</h3><p>Routine vaccination or scheduled procedure</p></div></div>
+              <i class="fl-dash fl-dash--h" aria-hidden="true"></i>
+              <div class="fl-note"><img class="fl-ill" src="assets/breezy/flow/behave.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Behavioural observation (before the procedure)</h3><p>Fear, anxiety, feeling overwhelmed, or reluctance to leave the parent’s side.</p></div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261220s"></script>
+  <script src="case-study.js?v=20261224a"></script>
   <script src="tabbar.js?v=1"></script>
 </body>
 </html>
