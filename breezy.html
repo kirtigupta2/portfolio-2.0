@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261229i">
+  <link rel="stylesheet" href="case-study.css?v=20261229m">
   <link rel="stylesheet" href="alt.css?v=20261227f">
 </head>
 <body class="cs-page">
@@ -402,23 +402,37 @@
           <li class="cs-hwflow__step"><span class="cs-hwflow__card" style="--bg:#D7ECFB">Output<br>Game engine (Device)</span><span class="cs-hwflow__note">Receives the live data feed to dynamically control the character’s actions on screen.</span></li>
         </ol>
 
-        <div class="cs-logic2">
-          <div class="cs-logic2__l">
-            <h3 class="cs-about__h">Game logic</h3>
-            <p class="cs-logic2__title">A fair game for every breath</p>
-            <div class="cs-logic2__collage">
-              <img class="cs-logic2__img cs-logic2__img--a" src="assets/breezy/logic-flute.webp" width="538" height="408" alt="A recorder flute with a soft and a strong breath shown on two level bars" decoding="async">
-              <img class="cs-logic2__img cs-logic2__img--b" src="assets/breezy/logic-range.webp" width="526" height="430" alt="The breath goes into the sensor: lower pressure gives short movements, higher pressure gives longer or sustained ones, within the child's breath range" decoding="async">
-              <img class="cs-logic2__img cs-logic2__img--c" src="assets/breezy/logic-calendar.webp" width="586" height="394" alt="A calendar day with less breath, where the adjustable breath range gets shorter" decoding="async">
+        <div class="cs-gl">
+          <h3 class="cs-about__h">Game logic</h3>
+          <div class="cs-rf">
+            <div class="cs-rf__side">
+              <h4 class="cs-rf__h">A fair game for every breath</h4>
+              <div class="cs-rf__art">
+                <div class="cs-logic2__collage">
+                  <img class="cs-logic2__img cs-logic2__img--a" src="assets/breezy/logic-flute.webp" width="538" height="408" alt="A recorder flute with a soft and a strong breath shown on two level bars" decoding="async">
+                  <img class="cs-logic2__img cs-logic2__img--b" src="assets/breezy/logic-range.webp" width="526" height="430" alt="The breath goes into the sensor: lower pressure gives short movements, higher pressure gives longer or sustained ones, within the child's breath range" decoding="async">
+                  <img class="cs-logic2__img cs-logic2__img--c" src="assets/breezy/logic-calendar.webp" width="586" height="394" alt="A calendar day with less breath, where the adjustable breath range gets shorter" decoding="async">
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="cs-logic2__r">
-            <p class="cs-define__lead"><strong>Calibration happens before every game.</strong> Instead of age-based averages, Breezy reads each child’s own breath, because breathing capacity can change from day to day.</p>
-            <ol class="cs-logic">
-              <li class="cs-logic__step"><span class="cs-logic__n" aria-hidden="true">01</span><h4 class="cs-logic__t">Establish the range</h4><p class="cs-logic__p">The child gives one soft and one strong blow. The Arduino records both as that session’s breathing range.</p></li>
-              <li class="cs-logic__step"><span class="cs-logic__n" aria-hidden="true">02</span><h4 class="cs-logic__t">Set the breath logic</h4><p class="cs-logic__p">The range is split into levels. Lower pressure drives short movements, higher pressure longer or sustained ones.</p></li>
-              <li class="cs-logic__step"><span class="cs-logic__n" aria-hidden="true">03</span><h4 class="cs-logic__t">Adapt to the child</h4><p class="cs-logic__p">On a day with less breath, the game lowers the pressure needed, so a long jump stays within reach.</p></li>
-            </ol>
+            <div class="cs-rf__body">
+              <p class="cs-rf__lead"><b>Calibration happens before every game.</b> Instead of age-based averages, Breezy reads each child’s own breath, because breathing capacity can change from day to day.</p>
+              <div class="cs-rf__stat">
+                <strong>01</strong>
+                <p class="cs-gl__t">Establish the range</p>
+                <p>The child gives one soft and one strong blow. The Arduino records both as that session’s breathing range.</p>
+              </div>
+              <div class="cs-rf__stat">
+                <strong>02</strong>
+                <p class="cs-gl__t">Set the breath logic</p>
+                <p>The range is split into levels. Lower pressure drives short movements, higher pressure longer or sustained ones.</p>
+              </div>
+              <div class="cs-rf__stat">
+                <strong>03</strong>
+                <p class="cs-gl__t">Adapt to the child</p>
+                <p>On a day with less breath, the game lowers the pressure needed, so a long jump stays within reach.</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -514,13 +528,14 @@
             <span class="cs-cmp__tag cs-cmp__tag--l">Initial IA</span>
             <span class="cs-cmp__tag cs-cmp__tag--r">Final IA</span>
           </div>
+          <p class="cs-ia__cap">Drag the handle to compare the initial and final versions. <button type="button" class="cs-ia__open">Open full size</button></p>
         </div>
       </section>
     </main>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261229b"></script>
+  <script src="case-study.js?v=20261229c"></script>
   <script src="tabbar.js?v=2"></script>
 </body>
 </html>

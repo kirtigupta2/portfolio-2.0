@@ -298,9 +298,9 @@
 })();
 
 
-/* information architecture: drag the handle to compare initial and final */
+/* information architecture: drag the handle to compare initial and final, and open it full size */
 (function () {
-  document.querySelectorAll(".cs-cmp").forEach(function (box) {
+  function init(box) {
     var handle = box.querySelector(".cs-cmp__handle");
     var pos = 50, dragging = false;
     function set(p) {
@@ -332,5 +332,42 @@
       else if (k === "Home") { set(0); e.preventDefault(); }
       else if (k === "End") { set(100); e.preventDefault(); }
     });
+  }
+
+  var box = document.querySelector(".cs-ia .cs-cmp");
+  var openBtn = document.querySelector(".cs-ia__open");
+  if (box) init(box);
+  if (!box || !openBtn || typeof HTMLDialogElement === "undefined") return;
+
+  var dlg = null;
+  function build() {
+    dlg = document.createElement("dialog");
+    dlg.className = "cs-ia-dialog";
+    dlg.setAttribute("aria-label", "Information architecture, full size");
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "cs-ia-dialog__close";
+    close.setAttribute("aria-label", "Close");
+    close.innerHTML = '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
+    close.addEventListener("click", function () { dlg.close(); });
+    dlg.appendChild(close);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () {
+      var big = dlg.querySelector(".cs-cmp");
+      if (big) big.remove();
+      document.documentElement.classList.remove("cs-ia-open");
+      openBtn.focus();
+    });
+    document.body.appendChild(dlg);
+  }
+  openBtn.addEventListener("click", function () {
+    if (!dlg) build();
+    var big = box.cloneNode(true);
+    big.removeAttribute("style");
+    big.style.setProperty("--cmp", "50%");
+    dlg.appendChild(big);
+    init(big);
+    document.documentElement.classList.add("cs-ia-open");
+    dlg.showModal();
   });
 })();

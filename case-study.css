@@ -756,7 +756,7 @@
 .cs-idea:nth-child(3) .cs-idea__tag { background: #F7A6B7; }
 
 /* the live game in a laptop frame */
-.cs-laptop { width: 100%; margin: 28px 0 0; }
+.cs-laptop { width: 100%; max-width: 820px; margin: 24px auto 0; }
 .cs-laptop__lid { position: relative; width: 88%; margin: 0 auto; padding: 1.3% 1.3% 1.9%; box-sizing: border-box; background: #0b0b0c; border-radius: 18px 18px 6px 6px; }
 .cs-laptop__screen { position: relative; width: 100%; aspect-ratio: 1440 / 817; background: #000; border-radius: 6px; overflow: hidden; }
 .cs-group .cs-laptop__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 0; background: #000; }
@@ -786,8 +786,8 @@
 
 
 /* how Breezy works: physical setup + hardware architecture flow */
-.cs-hw { margin: 28px 0 0; }
-.cs-hw__stage { position: relative; width: 100%; max-width: 820px; margin: 0 auto; aspect-ratio: 1900 / 1130; }
+.cs-hw { margin: 16px 0 0; }
+.cs-hw__stage { position: relative; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 1900 / 1130; }
 .cs-group .cs-hw__stage > img { position: absolute; display: block; height: auto; background: transparent; border-radius: 0; }
 .cs-group .cs-hw__stage > img:first-child { left: 10%; top: 15%; width: 90%; }
 .cs-hw__stage > .cs-hw__arrow { pointer-events: none; }
@@ -796,7 +796,7 @@
 .cs-hw__legend li { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
 .cs-hw__legend li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .cs-hw__cap { margin: 14px 0 0; text-align: center; font-size: 14px; line-height: 20px; font-style: italic; font-weight: 500; color: var(--muted); }
-.cs-how__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 32px; align-items: start; margin-top: 56px; }
+.cs-how__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 32px; align-items: start; margin-top: 32px; }
 .cs-how__row .cs-about__h { margin: 0; }
 .cs-hwflow { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; }
 .cs-hwflow__step { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
@@ -838,7 +838,7 @@
 /* information architecture: drag to compare the initial and final versions */
 .cs-ia { margin-top: 56px; }
 .cs-ia .cs-about__h { margin: 0 0 20px; }
-.cs-cmp { position: relative; width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: 1.1 / 1; border-radius: 22px; overflow: hidden; background: #fff; border: 1.5px solid #141414; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.cs-cmp { position: relative; width: 100%; max-width: 580px; margin: 0 auto; aspect-ratio: 1.1 / 1; border-radius: 22px; overflow: hidden; background: #fff; border: 1.5px solid #141414; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .cs-cmp__layer { position: absolute; inset: 0; background: #fff; }
 .cs-cmp__layer--top { clip-path: inset(0 calc(100% - var(--cmp)) 0 0); }
 .cs-group .cs-cmp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; background: transparent; pointer-events: none; -webkit-user-drag: none; }
@@ -851,5 +851,29 @@
 @media (max-width: 700px) { .cs-ia { margin-top: 40px; } .cs-cmp { border-radius: 16px; aspect-ratio: 1 / 1.05; } }
 
 .cs-cmp__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-.cs-cmp { aspect-ratio: 1 / 1.08; }
+.cs-cmp { aspect-ratio: 1 / 1; }
 @media (max-width: 700px) { .cs-cmp { aspect-ratio: 1 / 1.2; } }
+
+/* game logic laid out like the research findings: blue bar, title and images on the left, steps on the right */
+.cs-gl { container-type: inline-size; margin-top: 40px; }
+.cs-gl > .cs-about__h { margin: 0; }
+.cs-gl .cs-rf__lead b { color: var(--text); }
+.cs-gl .cs-rf__stat { margin-top: 32px; }
+.cs-gl .cs-rf__lead + .cs-rf__stat { margin-top: 28px; }
+.cs-gl .cs-rf__stat p.cs-gl__t { margin: 8px 0 0; font-size: 15px; line-height: 22px; font-weight: 600; }
+.cs-gl .cs-rf__stat p:not(.cs-gl__t) { margin-top: 2px; }
+.cs-gl .cs-logic2__collage { margin-top: 0; max-width: 100%; }
+.cs-gl .cs-rf__art { max-width: 340px; }
+
+.cs-ia__cap { margin: 14px auto 0; max-width: 580px; text-align: center; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); text-wrap: balance; }
+.cs-ia__open { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cs-ia__open:hover { color: #F2711C; }
+.cs-ia__open:focus-visible { outline: 2px solid #F2711C; outline-offset: 3px; border-radius: 4px; }
+.cs-ia-dialog { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
+.cs-ia-dialog[open] { display: grid; place-items: center; }
+.cs-ia-dialog::backdrop { background: rgba(20, 20, 20, .72); }
+.cs-ia-dialog .cs-cmp { max-width: none; width: min(96vw, 1500px); height: min(90vh, 1100px); aspect-ratio: auto; }
+.cs-ia-dialog__close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #F8F8FF; color: #141414; box-shadow: 0 2px 10px rgba(20,20,20,.35); cursor: pointer; }
+.cs-ia-dialog__close:hover { color: #F2711C; }
+.cs-ia-dialog__close:focus-visible { outline: 2px solid #F2711C; outline-offset: 3px; }
+html.cs-ia-open { overflow: hidden; }
