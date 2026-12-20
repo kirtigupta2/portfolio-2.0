@@ -781,7 +781,6 @@
   .cs-laptop__play { min-height: 40px; padding: 6px 16px; font-size: 14px; }
   .cs-laptop__ask { font-size: 15px; line-height: 22px; }
 }
-}
 .cs-laptop__cta[hidden] { display: none; }
 
 

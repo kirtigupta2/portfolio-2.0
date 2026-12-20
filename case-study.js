@@ -300,9 +300,9 @@
 
 /* information architecture: drag the handle to compare initial and final, and open it full size */
 (function () {
-  function init(box) {
+  function init(box, start) {
     var handle = box.querySelector(".cs-cmp__handle");
-    var pos = 50, dragging = false;
+    var pos = start == null ? 9 : start, dragging = false;
     function set(p) {
       pos = Math.max(0, Math.min(100, p));
       box.style.setProperty("--cmp", pos + "%");
@@ -364,9 +364,11 @@
     if (!dlg) build();
     var big = box.cloneNode(true);
     big.removeAttribute("style");
-    big.style.setProperty("--cmp", "50%");
+    var cur = parseFloat(box.style.getPropertyValue("--cmp")) || 9;   // open at whatever the page version is showing
+    big.style.setProperty("--cmp", cur + "%");
+    big.querySelector(".cs-cmp__handle").setAttribute("aria-valuenow", String(Math.round(cur)));
     dlg.appendChild(big);
-    init(big);
+    init(big, cur);
     document.documentElement.classList.add("cs-ia-open");
     dlg.showModal();
   });
