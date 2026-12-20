@@ -7,8 +7,8 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261226p">
-  <link rel="stylesheet" href="alt.css?v=20261226m">
+  <link rel="stylesheet" href="case-study.css?v=20261228a">
+  <link rel="stylesheet" href="alt.css?v=20261227f">
 </head>
 <body class="cs-page">
   <header class="nav">
@@ -37,6 +37,9 @@
         <li><a href="#findings">Secondary research finding</a></li>
         <li><a href="#define">Defining the user</a></li>
         <li><a href="#journey">User Journey mapping</a></li>
+        <li><a href="#hmw">How might we</a></li>
+        <li><a href="#problem">Problem statement</a></li>
+        <li><a href="#ideate">Ideation</a></li>
       </ol>
     </aside>
 
@@ -131,7 +134,7 @@
       </section>
       -->
 
-      <section class="cs-group cs-findings" id="findings" data-title="Secondary research finding">
+      <section class="cs-group cs-findings" id="findings" data-phase="discover" data-title="Secondary research finding">
         <h2 class="cs-about__h">Secondary research finding</h2>
         <div class="cs-rf">
           <div class="cs-rf__side">
@@ -159,7 +162,7 @@
         </div>
       </section>
 
-      <section class="cs-group cs-market" id="market" data-title="What exists in the market">
+      <section class="cs-group cs-market" id="market" data-phase="discover" data-title="What exists in the market">
         <h2 class="cs-about__h">What exists in the market</h2>
         <div class="cs-market__row">
           <button type="button" class="cs-market__zoom" data-zoom aria-label="View the market comparison full size">
@@ -170,7 +173,7 @@
         </div>
       </section>
 
-      <section class="cs-group cs-doctors" id="doctors" data-title="Primary research finding">
+      <section class="cs-group cs-doctors" id="doctors" data-phase="discover" data-title="Primary research finding">
         <h2 class="cs-about__h cs-about__h--part">Primary research finding</h2>
         <p class="cs-docs__intro">Due to the lack of parental consent, we relied on medical professionals to understand existing clinical procedures and children’s behavioural responses before medical tests.</p>
         <p class="cs-docs__lead">Clinics visited</p>
@@ -190,7 +193,7 @@
               <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/assess.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Doctor assesses the child’s condition.</h3></div></div>
               <i class="fl-arrow" aria-hidden="true"></i>
               <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/prescribe.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Prescribes long and rhythmic breathing exercises.</h3></div></div>
-              <i class="fl-arrow fl-turn" aria-hidden="true"></i>
+              <i class="fl-arrow fl-turn" aria-hidden="true"><b class="fl-turn__corner"></b><b class="fl-turn__drop"></b></i>
               <div class="fl-box"><img class="fl-ill" src="assets/breezy/flow/calendar.webp?v=1" alt="" loading="eager" decoding="async"><div class="fl-txt"><h3>Schedules daily or alternate-day sessions.</h3></div></div>
               <i class="fl-arrow" aria-hidden="true"></i>
               <div class="fl-col">
@@ -213,7 +216,7 @@
         </div>
       </section>
 
-      <section class="cs-group cs-define" id="define" data-title="Defining the user">
+      <section class="cs-group cs-define" id="define" data-phase="define" data-title="Defining the user">
         <h2 class="cs-about__h">Defining the user</h2>
         <p class="cs-define__lead">Using research findings and doctors’ insights, we created a proto-persona to represent children’s needs, behaviours and challenges.</p>
         <div class="cs-persona">
@@ -229,7 +232,7 @@
         </div>
       </section>
 
-      <section class="cs-group cs-define cs-journey" id="journey" data-title="User Journey mapping">
+      <section class="cs-group cs-define cs-journey" id="journey" data-phase="define" data-title="User Journey mapping">
         <h2 class="cs-about__h">User Journey mapping</h2>
         <p class="cs-define__lead">We mapped the child’s clinical journey to identify emotional barriers, pain points and opportunities for improving the existing experience.</p>
 
@@ -291,11 +294,61 @@
           <span class="cs-jm-img__hint">Tap to enlarge</span>
         </button>
       </section>
+      <section class="cs-group cs-define cs-hmw" id="hmw" data-phase="define" data-title="How might we">
+        <h2 class="cs-about__h">How might we</h2>
+        <ol class="cs-hmw__list">
+          <li class="cs-hmw__card"><span class="cs-hmw__n" aria-hidden="true">1</span><p>How might we make clinical procedures less intimidating?</p></li>
+          <li class="cs-hmw__card"><span class="cs-hmw__n" aria-hidden="true">2</span><p>How might breathing exercises feel engaging, not repetitive?</p></li>
+          <li class="cs-hmw__card"><span class="cs-hmw__n" aria-hidden="true">3</span><p>How might instructions be intuitive, not overwhelming?</p></li>
+          <li class="cs-hmw__card"><span class="cs-hmw__n" aria-hidden="true">4</span><p>How might regular practice feel enjoyable, not obligatory?</p></li>
+          <li class="cs-hmw__card"><span class="cs-hmw__n" aria-hidden="true">5</span><p>How might breathing interventions be engaging yet affordable?</p></li>
+        </ol>
+      </section>
+      <section class="cs-group cs-define cs-problem" id="problem" data-phase="define" data-title="Problem statement">
+        <h2 class="cs-about__h">Problem statement</h2>
+        <div class="cs-problem__box">
+          <p>Children aged 5–10 with mild breathing difficulties or pre-procedural anxiety need engaging, intuitive breathing exercises, as clinical intimidation, repetitive routines and complex instructions hinder participation and adherence.</p>
+        </div>
+      </section>
+      <section class="cs-group cs-ideate" id="ideate" data-phase="ideate" data-title="Ideation">
+        <h2 class="cs-about__h">Ideation</h2>
+        <h3 class="cs-ideate__sub">From guided breathing to playful interactions</h3>
+        <p class="cs-define__lead">Breathing was always at the core of our concept. The challenge was to make it engaging enough for children to participate willingly and practise consistently.</p>
+        <ul class="cs-ideas">
+          <li class="cs-idea">
+            <div class="cs-idea__photo">
+              <img src="assets/breezy/idea-video.webp" width="1672" height="941" alt="A boy watching a guided breathing video on a tablet: a woman sits cross-legged and the screen says Breathe in, 3" decoding="async">
+              <span class="cs-idea__tag">Video-guided breathing</span>
+            </div>
+            <p class="cs-idea__lead">Follow breathing exercises through videos.</p>
+            <ul class="cs-idea__pts cs-idea__pts--pro"><li>Easy-to-follow visual instructions</li><li>Guided breathing practice</li></ul>
+            <ul class="cs-idea__pts cs-idea__pts--con"><li>Passive participation</li><li>Simply replaces the instructor</li><li>Limited engagement</li></ul>
+          </li>
+          <li class="cs-idea">
+            <div class="cs-idea__photo">
+              <img src="assets/breezy/idea-bansuri.webp" width="1088" height="520" alt="A boy blowing into a bansuri-style flute that controls a lit LED maze" decoding="async">
+              <span class="cs-idea__tag">Bansuri- LED game</span>
+            </div>
+            <p class="cs-idea__lead">Control a light-based game through breathing.</p>
+            <ul class="cs-idea__pts cs-idea__pts--pro"><li>Combines breathing with play</li><li>Active participation</li></ul>
+            <ul class="cs-idea__pts cs-idea__pts--con"><li>Limited to light-based interactions</li><li>No meaningful performance feedback</li><li>Limited gameplay variety</li></ul>
+          </li>
+          <li class="cs-idea">
+            <div class="cs-idea__photo">
+              <img src="assets/breezy/idea-firefly.webp" width="1088" height="520" alt="Firefly Quest game home screen: a glowing firefly character with quests, power-ups and a Play button" decoding="async">
+              <span class="cs-idea__tag">Firefly Quest</span>
+            </div>
+            <p class="cs-idea__lead">Digital gameplay with a physical breath controller.</p>
+            <ul class="cs-idea__pts cs-idea__pts--pro"><li>Immersive digital environment</li><li>Breath-driven interactions</li><li>Scope for richer feedback</li></ul>
+            <ul class="cs-idea__pts cs-idea__pts--con"><li>Restricted to dusk and night settings</li><li>Single character type</li><li>Limited to flying movements</li></ul>
+          </li>
+        </ul>
+      </section>
     </main>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261226b"></script>
+  <script src="case-study.js?v=20261227e"></script>
   <script src="tabbar.js?v=2"></script>
 </body>
 </html>

@@ -416,6 +416,8 @@
 .fl-lane--a::before { top: calc(-1 * var(--gap)); height: calc(var(--stub) + var(--gap)); }
 .fl-lane--a::after { content: ''; position: absolute; left: -24px; top: var(--stub); bottom: calc(-1 * var(--gap)); border-left: 2px solid var(--fl); }
 .fl-lane--b::before { top: 0; height: var(--stub); }
+/* the curved corner pieces only exist in the wide layout */
+.fl-turn > b { display: none; }
 /* arrows: down on phones, right on wide screens */
 .fl-arrow { position: relative; align-self: center; flex: 0 0 auto; width: 2px; height: 22px; background: var(--fl); }
 .fl-arrow::after { content: ''; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); border: 6px solid transparent; border-top: 8px solid var(--fl); border-bottom: 0; }
@@ -448,8 +450,12 @@
   .fl-lane--a > .fl-col > .fl-box { flex: 1; min-width: 0; border: 2px solid var(--fl); border-radius: 22px; }
   /* the line that carries on from the end of row one to the start of row two */
   .fl-lane--a > .fl-turn { grid-column: 1 / -1; align-self: stretch; position: relative; width: auto; height: 170px; --c: calc((100% - 52px) / 3);
-    background: linear-gradient(var(--fl), var(--fl)) no-repeat calc(var(--c) / 2 - 1px) 24px / 2px calc(100% - 24px); }
-  .fl-lane--a > .fl-turn::before { content: ''; position: absolute; left: calc(var(--c) / 2); right: calc(var(--c) / 2); top: 0; height: 26px; border-right: 2px solid var(--fl); border-bottom: 2px solid var(--fl); border-bottom-right-radius: 14px; background: none; }
+    background: none; }
+  /* the line comes in from the right, turns the corner with a curve and drops down to the next row */
+  .fl-lane--a > .fl-turn > b { display: block; position: absolute; left: calc(var(--c) / 2 - 1px); box-sizing: border-box; }
+  .fl-turn__corner { top: 26px; width: 14px; height: 14px; border-top: 2px solid var(--fl); border-left: 2px solid var(--fl); border-top-left-radius: 14px; }
+  .fl-turn__drop { top: 40px; bottom: 0; width: 2px; background: var(--fl); }
+  .fl-lane--a > .fl-turn::before { content: ''; position: absolute; left: calc(var(--c) / 2 + 13px); right: calc(var(--c) / 2); top: 0; height: 26px; border-right: 2px solid var(--fl); border-bottom: 2px solid var(--fl); border-bottom-right-radius: 14px; background: none; }
   .fl-lane--a > .fl-turn::after { content: ''; position: absolute; left: calc(var(--c) / 2 - 6px); right: auto; top: auto; bottom: -1px; transform: none; border: 6px solid transparent; border-top: 8px solid var(--fl); border-bottom: 0; }
   /* the "during the exercises" note sits above the supervised step, in the space between the two rows */
   .fl-col > .fl-dash { display: block; position: absolute; left: 50%; bottom: 100%; height: 30px; margin-left: -1px; transform: none; }
@@ -621,7 +627,7 @@
 }
 
 /* floating index and back-to-top buttons: round, in the portfolio's orange */
-.cs-toc-btn, .cs-top { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #EFEAE4; color: #141414; box-shadow: 0 6px 18px rgba(20, 20, 20, .16); transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+.cs-toc-btn, .cs-top { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #F8F8FF; color: #141414; box-shadow: 0 6px 18px rgba(20, 20, 20, .16); transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
 /* orange only when hovered, pressed or open, not at rest */
 .cs-toc-btn:hover, .cs-top:hover, .cs-toc-btn:active, .cs-top:active { background: #F2711C; color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(242, 113, 28, .38); }
 .cs-toc-btn:focus-visible, .cs-top:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
@@ -671,3 +677,80 @@
   .cs-pc li { font-size: 13px; line-height: 18px; }
   .cs-pc ul { padding-left: 15px; }
 }
+
+/* How might we: five small tilted cards that always stay in one row (they shrink with the width) */
+.cs-hmw__list { container-type: inline-size; list-style: none; margin: 40px 0 0; padding: 8px 0 18px; display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; }
+.cs-hmw__card { position: relative; flex: 1 1 0; min-width: 0; max-width: 172px; min-height: clamp(112px, 19cqw, 150px); margin: 0 -2px; padding: clamp(8px, 1.8cqw, 13px) clamp(6px, 1.6cqw, 12px) clamp(9px, 2cqw, 14px) clamp(13px, 3.2cqw, 26px); border-radius: clamp(12px, 2.4cqw, 20px); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; box-shadow: 0 8px 20px rgba(20, 20, 20, .10); transition: transform .25s ease; }
+.cs-hmw__card p { margin: 0; font-size: clamp(9.5px, 1.45cqw, 13.5px); line-height: 1.32; font-weight: 600; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+.cs-hmw__n { align-self: flex-start; display: grid; place-items: center; width: clamp(20px, 3.4cqw, 28px); height: clamp(20px, 3.4cqw, 28px); border: 1.5px solid currentColor; border-radius: 50%; font-size: clamp(10px, 1.6cqw, 13px); line-height: 1; font-weight: 500; }
+.cs-hmw__card:nth-child(1) { background: #1F3A93; color: #fff; transform: rotate(-5deg) translateY(8px); }
+.cs-hmw__card:nth-child(2) { background: #68C0EC; color: #10265F; transform: rotate(4deg) translateY(-5px); z-index: 1; }
+.cs-hmw__card:nth-child(3) { background: #E2F6FD; color: #1F3A93; transform: rotate(-3deg) translateY(6px); box-shadow: inset 0 0 0 2px #1F3A93, 0 8px 20px rgba(20, 20, 20, .10); }
+.cs-hmw__card:nth-child(4) { background: #FCE8E6; color: #1F3A93; transform: rotate(4deg) translateY(-6px); z-index: 1; box-shadow: inset 0 0 0 2px #1F3A93, 0 8px 20px rgba(20, 20, 20, .10); }
+.cs-hmw__card:nth-child(5) { background: #D95F0E; color: #fff; transform: rotate(-4deg) translateY(5px); }
+.cs-hmw__card:hover { transform: rotate(0deg) translateY(-6px); z-index: 2; }
+@container (min-width: 700px) { .cs-hmw__card p { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; } }
+@media (max-width: 640px) { .cs-hmw__list { margin-top: 24px; } .cs-hmw__card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-hmw__card { transition: none; } }
+
+/* problem statement: a highlighted callout */
+.cs-problem__box { margin-top: 16px; padding: 28px 32px; border: 2px solid #1F3A93; border-radius: 22px; background: #E2F6FD; }
+.cs-problem__box p { margin: 0; max-width: none; color: #1F3A93; font-size: 20px; line-height: 30px; font-weight: 600; text-wrap: balance; }
+@media (max-width: 640px) {
+  .cs-problem__box { padding: 18px 18px 18px; border-radius: 18px; }
+  .cs-problem__box p { font-size: 16px; line-height: 24px; text-wrap: pretty; }
+}
+
+/* phones: the sections sit in a tab strip that sticks to the top of the screen while you read (the floating index icon is gone on phones) */
+.cs-tabs { display: none; }
+@media (max-width: 700px) {
+  .cs-toc-btn, .cs-toc { display: none !important; }
+  .cs-crumb { margin-left: 0; min-height: 0; margin-top: 0; }
+  .cs-tabs { display: block; position: sticky; top: 0; z-index: 25; margin: 0 -16px 16px; background: rgba(248, 248, 255, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #E4E1EA; }
+  .cs-tabs__list { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .cs-tabs__list::-webkit-scrollbar { display: none; }
+  .cs-tabs a { flex: none; padding: 8px 14px; border-radius: 12px; font-size: 14px; line-height: 18px; font-weight: 500; color: #141414; white-space: nowrap; transition: background .2s, color .2s; }
+  .cs-tabs a.is-active { background: rgba(242, 113, 28, .14); color: #F2711C; font-weight: 600; }
+  /* four phase tabs share the width */
+  .cs-tabs--phases .cs-tabs__list { gap: 4px; padding: 8px 12px; }
+  .cs-tabs--phases a, .cs-tabs--phases span { flex: 1 1 0; text-align: center; padding: 8px 4px; border-radius: 12px; font-size: 14px; line-height: 18px; font-weight: 500; color: #141414; }
+  .cs-tabs--phases a.is-active, .cs-tabs--phases span.is-active { background: rgba(242, 113, 28, .14); color: #F2711C; font-weight: 600; }
+  .cs-tabs--phases span.is-soon { opacity: .45; }
+  section.cs-group[id], details#metadata[id] { scroll-margin-top: 66px; }
+}
+
+/* the gap between the main sections of a case study is 50px everywhere */
+.cs-main > section.cs-group[data-phase] { margin-top: 50px; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+.cs-main .rs-sec { margin-top: 50px; }
+
+/* phones: the page title is 28px */
+@media (max-width: 700px) { .cs-title { font-size: 28px; } }
+
+/* phones: the first heading sits 40px under the Discover / Define tab bar */
+.cs-tabs--phases + section.cs-group[data-phase] { margin-top: 40px; }
+
+/* ideation: heading, a short subheading and one paragraph */
+.cs-ideate__sub { margin: 10px 0 8px; font-size: 18px; line-height: 27px; font-weight: 600; color: var(--text); text-wrap: balance; }
+
+/* ideas: three cards in one line, each a photo with a yellow tag, a one-line idea and its pros and cons */
+.cs-ideas { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.cs-idea { background: #fff; border: 1.5px solid #141414; border-radius: 22px; overflow: hidden; padding-bottom: 22px; }
+.cs-idea__photo { position: relative; margin-bottom: 34px; }
+.cs-group .cs-idea__photo img { display: block; width: 100%; height: auto; border-radius: 0 0 22px 22px; background: transparent; aspect-ratio: 1088 / 520; object-fit: cover; object-position: 50% 55%; }   /* every photo gets the same frame; the bottom corners are rounded too */
+.cs-idea__tag { position: absolute; left: 22px; bottom: -22px; padding: 9px 20px; border-radius: 18px; background: #FDD43F; color: #141414; font-size: 14px; line-height: 18px; font-weight: 600; transform: rotate(-4deg); transform-origin: left center; white-space: nowrap; box-shadow: 0 2px 6px rgba(20, 20, 20, .12); }
+.cs-idea__lead { margin: 0 20px 14px; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); text-wrap: pretty; }
+.cs-idea__pts { list-style: none; margin: 0 20px 14px; padding: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
+.cs-idea__pts:last-child { margin-bottom: 0; }
+.cs-idea__pts li { position: relative; padding-left: 18px; text-wrap: pretty; }
+.cs-idea__pts li::before { position: absolute; left: 0; top: 0; font-weight: 600; }
+.cs-idea__pts--pro li::before { content: "+"; color: #1F9D55; }
+.cs-idea__pts--con li::before { content: "\2212"; color: #D92D20; }
+@media (max-width: 860px) { .cs-ideas { grid-template-columns: minmax(0, 1fr); max-width: 420px; } }
+
+/* an idea card whose photo has not arrived yet keeps the same photo area, in a quiet tint */
+.cs-idea__photo--empty { aspect-ratio: 1088 / 520; background: #E2F6FD; border-radius: 0 0 22px 22px; }
+
+/* each idea tag has its own colour */
+.cs-idea:nth-child(1) .cs-idea__tag { background: #8FD3F4; }
+.cs-idea:nth-child(2) .cs-idea__tag { background: #FDD43F; }
+.cs-idea:nth-child(3) .cs-idea__tag { background: #F7A6B7; }

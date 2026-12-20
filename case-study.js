@@ -4,10 +4,46 @@
   const groups = links.map(a => document.querySelector(a.getAttribute('href')));
   const btn = document.getElementById('toc-btn'), toc = document.getElementById('toc');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const setActive = id => links.forEach(a => {
-    const on = a.getAttribute('href') === '#' + id;
-    a.classList.toggle('is-active', on);
-    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  // Phones: a tab strip sticks to the top of the screen while you read (the floating index icon is hidden there).
+  // Pages whose sections carry data-phase get four tabs (Discover, Define, Ideate, Reflect), placed right after the overview; other pages get one tab per section.
+  const PHASES = [['discover', 'Discover'], ['define', 'Define'], ['ideate', 'Ideate'], ['reflect', 'Reflect']];
+  const phased = [...document.querySelectorAll('.cs-main [data-phase]')];
+  let tabs = [], tabList = null;
+  const makeStrip = () => { const strip = document.createElement('nav'); strip.className = 'cs-tabs'; strip.setAttribute('aria-label', 'Sections of this case study'); tabList = document.createElement('div'); tabList.className = 'cs-tabs__list'; strip.appendChild(tabList); return strip; };
+  if (phased.length) {
+    const strip = makeStrip(); strip.classList.add('cs-tabs--phases');
+    tabs = PHASES.map(([key, label]) => {
+      const first = phased.find(g => g.dataset.phase === key);
+      const t = document.createElement(first ? 'a' : 'span'); t.textContent = label; t.dataset.phase = key;
+      if (first) t.href = '#' + first.id; else { t.className = 'is-soon'; t.setAttribute('aria-disabled', 'true'); }
+      tabList.appendChild(t); return t;
+    });
+    phased[0].parentNode.insertBefore(strip, phased[0]);   // appears once the overview has been read, then stays on top
+  } else if (links.length && groups[0]) {
+    const strip = makeStrip();
+    tabs = links.map(a => { const t = document.createElement('a'); t.href = a.getAttribute('href'); t.textContent = a.textContent; tabList.appendChild(t); return t; });
+    groups[0].parentNode.insertBefore(strip, groups[0]);
+  }
+  const showTab = t => { if (t.classList.contains('is-active') && tabList.scrollWidth > tabList.clientWidth) tabList.scrollTo({ left: Math.max(0, t.offsetLeft - (tabList.clientWidth - t.offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' }); };
+  const setActive = id => {
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (phased.length) return;   // the phase tabs follow setPhase below
+    tabs.forEach((t, i) => {
+      const on = links[i].getAttribute('href') === '#' + id;
+      t.classList.toggle('is-active', on);
+      if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      showTab(t);
+    });
+  };
+  const setPhase = key => tabs.forEach(t => {
+    const on = !!key && t.dataset.phase === key;
+    t.classList.toggle('is-active', on);
+    if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    showTab(t);
   });
   const closeToc = () => { toc.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
   btn.addEventListener('click', () => {
@@ -20,6 +56,20 @@
     history.replaceState(null, '', a.getAttribute('href'));
     setActive(t.id); closeToc();
   }));
+  tabs.filter(t => t.getAttribute('href')).forEach(t => t.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(t.getAttribute('href'));
+    if (phased.length) {
+      // land with the start of the phase 40px under the tab bar, then check again once the scroll has settled (images above can still shift the page)
+      const goTo = how => { const y = Math.max(0, Math.round(target.getBoundingClientRect().top + scrollY - (document.querySelector(".cs-tabs").offsetHeight + 40))); if (how === 'fix') { if (Math.abs(y - scrollY) > 2) scrollTo({ top: y, behavior: 'auto' }); } else scrollTo({ top: y, behavior: how }); };
+      goTo(reduce ? 'auto' : 'smooth');
+      setTimeout(() => goTo('fix'), 900); setTimeout(() => goTo('fix'), 1800);
+    } else {
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    history.replaceState(null, '', t.getAttribute('href'));
+    setActive(target.id); if (phased.length) setPhase(target.dataset.phase);
+  }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeToc(); });
   if (!links.length) return;   // a page with no sections yet: the index icon and sheet still open and close, there is just nothing to highlight
   // The active entry is the last section whose top has passed the reading line (just under the nav)
@@ -30,6 +80,11 @@
     groups.forEach(g => { if (g.getBoundingClientRect().top <= line) cur = g; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = groups[groups.length - 1];
     setActive(cur.id);
+    if (phased.length) {   // the phase tab of the section being read (none while the cover and overview are on screen)
+      let ph = null; phased.forEach(g => { if (g.getBoundingClientRect().top <= line) ph = g.dataset.phase; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) ph = phased[phased.length - 1].dataset.phase;
+      setPhase(ph);
+    }
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
   addEventListener('resize', spy);
