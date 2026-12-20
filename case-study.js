@@ -279,3 +279,58 @@
   const d = document.getElementById('metadata');
   if (d && d.tagName === 'DETAILS' && matchMedia('(max-width: 700px)').matches) d.removeAttribute('open');
 })();
+
+// The live game in the laptop frame: it loads when Play is pressed (so its sound never starts by itself) and is taken away again when it scrolls out of view.
+(() => {
+  const lap = document.querySelector('.cs-laptop'); if (!lap) return;
+  const screen = lap.querySelector('.cs-laptop__screen'), play = lap.querySelector('.cs-laptop__play'), cta = lap.querySelector('.cs-laptop__cta'), small = matchMedia('(max-width: 900px)');
+  let frame = null;
+  const stop = () => { if (frame) { frame.remove(); frame = null; } cta.hidden = false; };
+  play.addEventListener('click', () => {
+    if (small.matches) { window.open(lap.dataset.src, '_blank', 'noopener'); return; }   // too small to play in place: open it in its own tab
+    frame = document.createElement('iframe');
+    frame.className = 'cs-laptop__frame'; frame.src = lap.dataset.src; frame.title = 'Breezy game prototype';
+    frame.allow = 'autoplay; fullscreen'; frame.setAttribute('allowfullscreen', '');
+    screen.appendChild(frame); cta.hidden = true; frame.focus();
+  });
+  new IntersectionObserver(es => { if (frame && !es[0].isIntersecting) stop(); }, { threshold: 0.15 }).observe(lap);
+  small.addEventListener('change', () => { if (small.matches) stop(); });
+})();
+
+
+/* information architecture: drag the handle to compare initial and final */
+(function () {
+  document.querySelectorAll(".cs-cmp").forEach(function (box) {
+    var handle = box.querySelector(".cs-cmp__handle");
+    var pos = 50, dragging = false;
+    function set(p) {
+      pos = Math.max(0, Math.min(100, p));
+      box.style.setProperty("--cmp", pos + "%");
+      handle.setAttribute("aria-valuenow", String(Math.round(pos)));
+    }
+    function fromEvent(e) {
+      var r = box.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    }
+    box.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      fromEvent(e);
+    });
+    box.addEventListener("pointermove", function (e) { if (dragging) fromEvent(e); });
+    function end(e) {
+      dragging = false;
+      try { box.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    box.addEventListener("pointerup", end);
+    box.addEventListener("pointercancel", end);
+    handle.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowLeft" || k === "ArrowDown") { set(pos - 5); e.preventDefault(); }
+      else if (k === "ArrowRight" || k === "ArrowUp") { set(pos + 5); e.preventDefault(); }
+      else if (k === "Home") { set(0); e.preventDefault(); }
+      else if (k === "End") { set(100); e.preventDefault(); }
+    });
+  });
+})();

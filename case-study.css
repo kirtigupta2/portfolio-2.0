@@ -679,14 +679,14 @@
 }
 
 /* How might we: five small tilted cards that always stay in one row (they shrink with the width) */
-.cs-hmw__list { container-type: inline-size; list-style: none; margin: 40px 0 0; padding: 8px 0 18px; display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; }
-.cs-hmw__card { position: relative; flex: 1 1 0; min-width: 0; max-width: 172px; min-height: clamp(112px, 19cqw, 150px); margin: 0 -2px; padding: clamp(8px, 1.8cqw, 13px) clamp(6px, 1.6cqw, 12px) clamp(9px, 2cqw, 14px) clamp(13px, 3.2cqw, 26px); border-radius: clamp(12px, 2.4cqw, 20px); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; box-shadow: 0 8px 20px rgba(20, 20, 20, .10); transition: transform .25s ease; }
+.cs-hmw__list { container-type: inline-size; list-style: none; margin: 40px 0 0; padding: 8px 0 18px; gap: clamp(6px, 1.6cqw, 16px); display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; }
+.cs-hmw__card { position: relative; flex: 1 1 0; min-width: 0; max-width: 172px; min-height: clamp(112px, 19cqw, 150px); margin: 0; padding: clamp(8px, 1.8cqw, 13px) clamp(6px, 1.6cqw, 12px) clamp(9px, 2cqw, 14px) clamp(13px, 3.2cqw, 26px); border-radius: clamp(12px, 2.4cqw, 20px); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; box-shadow: 0 6px 12px -2px rgba(20, 20, 20, .14); transition: transform .25s ease; }
 .cs-hmw__card p { margin: 0; font-size: clamp(9.5px, 1.45cqw, 13.5px); line-height: 1.32; font-weight: 600; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 .cs-hmw__n { align-self: flex-start; display: grid; place-items: center; width: clamp(20px, 3.4cqw, 28px); height: clamp(20px, 3.4cqw, 28px); border: 1.5px solid currentColor; border-radius: 50%; font-size: clamp(10px, 1.6cqw, 13px); line-height: 1; font-weight: 500; }
 .cs-hmw__card:nth-child(1) { background: #1F3A93; color: #fff; transform: rotate(-5deg) translateY(8px); }
 .cs-hmw__card:nth-child(2) { background: #68C0EC; color: #10265F; transform: rotate(4deg) translateY(-5px); z-index: 1; }
-.cs-hmw__card:nth-child(3) { background: #E2F6FD; color: #1F3A93; transform: rotate(-3deg) translateY(6px); box-shadow: inset 0 0 0 2px #1F3A93, 0 8px 20px rgba(20, 20, 20, .10); }
-.cs-hmw__card:nth-child(4) { background: #FCE8E6; color: #1F3A93; transform: rotate(4deg) translateY(-6px); z-index: 1; box-shadow: inset 0 0 0 2px #1F3A93, 0 8px 20px rgba(20, 20, 20, .10); }
+.cs-hmw__card:nth-child(3) { background: #8FD3F4; color: #1F3A93; transform: rotate(-3deg) translateY(6px); }
+.cs-hmw__card:nth-child(4) { background: #F7A6B7; color: #1F3A93; transform: rotate(4deg) translateY(-6px); z-index: 1; }
 .cs-hmw__card:nth-child(5) { background: #D95F0E; color: #fff; transform: rotate(-4deg) translateY(5px); }
 .cs-hmw__card:hover { transform: rotate(0deg) translateY(-6px); z-index: 2; }
 @container (min-width: 700px) { .cs-hmw__card p { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; } }
@@ -694,7 +694,7 @@
 @media (prefers-reduced-motion: reduce) { .cs-hmw__card { transition: none; } }
 
 /* problem statement: a highlighted callout */
-.cs-problem__box { margin-top: 16px; padding: 28px 32px; border: 2px solid #1F3A93; border-radius: 22px; background: #E2F6FD; }
+.cs-problem__box { margin-top: 16px; padding: 28px 32px; border: 0; border-radius: 22px; background: #E2F6FD; }
 .cs-problem__box p { margin: 0; max-width: none; color: #1F3A93; font-size: 20px; line-height: 30px; font-weight: 600; text-wrap: balance; }
 @media (max-width: 640px) {
   .cs-problem__box { padding: 18px 18px 18px; border-radius: 18px; }
@@ -734,7 +734,7 @@
 
 /* ideas: three cards in one line, each a photo with a yellow tag, a one-line idea and its pros and cons */
 .cs-ideas { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-.cs-idea { background: #fff; border: 1.5px solid #141414; border-radius: 22px; overflow: hidden; padding-bottom: 22px; }
+.cs-idea { background: #F8F8FF; border: 1.5px solid #141414; border-radius: 22px; overflow: hidden; padding-bottom: 22px; }
 .cs-idea__photo { position: relative; margin-bottom: 34px; }
 .cs-group .cs-idea__photo img { display: block; width: 100%; height: auto; border-radius: 0 0 22px 22px; background: transparent; aspect-ratio: 1088 / 520; object-fit: cover; object-position: 50% 55%; }   /* every photo gets the same frame; the bottom corners are rounded too */
 .cs-idea__tag { position: absolute; left: 22px; bottom: -22px; padding: 9px 20px; border-radius: 18px; background: #FDD43F; color: #141414; font-size: 14px; line-height: 18px; font-weight: 600; transform: rotate(-4deg); transform-origin: left center; white-space: nowrap; box-shadow: 0 2px 6px rgba(20, 20, 20, .12); }
@@ -754,3 +754,102 @@
 .cs-idea:nth-child(1) .cs-idea__tag { background: #8FD3F4; }
 .cs-idea:nth-child(2) .cs-idea__tag { background: #FDD43F; }
 .cs-idea:nth-child(3) .cs-idea__tag { background: #F7A6B7; }
+
+/* the live game in a laptop frame */
+.cs-laptop { width: 100%; margin: 28px 0 0; }
+.cs-laptop__lid { position: relative; width: 88%; margin: 0 auto; padding: 1.3% 1.3% 1.9%; box-sizing: border-box; background: #0b0b0c; border-radius: 18px 18px 6px 6px; }
+.cs-laptop__screen { position: relative; width: 100%; aspect-ratio: 1440 / 817; background: #000; border-radius: 6px; overflow: hidden; }
+.cs-group .cs-laptop__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 0; background: #000; }
+.cs-laptop__cta { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6, 26, 30, .45); }   /* a veil over the screen until Play is pressed */
+.cs-laptop__play { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 22px; border: 1px solid #141414; border-radius: 999px; background: #F8F8FF; color: #141414; font-family: inherit; font-size: 15px; line-height: 1.25; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(20, 20, 20, .25); transition: color .2s, border-color .2s, background-color .12s, transform .2s; }
+.cs-laptop__play:hover, .cs-laptop__play:focus-visible { border-color: #F2711C; color: #F2711C; transform: translateY(-1px); outline: none; }
+.cs-laptop__play:focus-visible { outline: 2px solid #F2711C; outline-offset: 3px; }
+.cs-laptop__play:active { background: #D4590A; border-color: #D4590A; color: #fff; transform: none; }
+.cs-laptop__ask { margin: 20px 0 0; text-wrap: balance; text-align: center; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); }
+.cs-laptop__ask a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cs-laptop__ask a:hover, .cs-laptop__ask a:focus-visible { color: #F2711C; outline: none; }
+.cs-laptop__notch { position: absolute; top: 1.3%; left: 50%; transform: translateX(-50%); width: 10%; height: 2.6%; min-height: 10px; background: #0b0b0c; border-radius: 0 0 8px 8px; pointer-events: none; }
+.cs-laptop__base { position: relative; width: 100%; height: 0; padding-bottom: 2.2%; background: #0b0b0c; border-radius: 2px 2px 40% 40% / 2px 2px 100% 100%; }
+.cs-laptop__base i { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 14%; height: 45%; background: #1c1c1f; border-radius: 0 0 10px 10px; }
+.cs-laptop__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #8FD3F4; }
+/* phones and tablets: just the picture, and Play opens the game in its own tab */
+@media (max-width: 900px) {
+  .cs-laptop__lid { width: 100%; padding: 0; background: none; border-radius: 0; }
+  .cs-laptop__screen { border-radius: 16px; }
+  .cs-laptop__notch, .cs-laptop__base { display: none; }
+  .cs-laptop__cta { padding: 10px; }
+  .cs-laptop__play { min-height: 40px; padding: 6px 16px; font-size: 14px; }
+  .cs-laptop__ask { font-size: 15px; line-height: 22px; }
+}
+}
+.cs-laptop__cta[hidden] { display: none; }
+
+
+/* how Breezy works: physical setup + hardware architecture flow */
+.cs-hw { margin: 28px 0 0; }
+.cs-hw__stage { position: relative; width: 100%; max-width: 820px; margin: 0 auto; aspect-ratio: 1900 / 1130; }
+.cs-group .cs-hw__stage > img { position: absolute; display: block; height: auto; background: transparent; border-radius: 0; }
+.cs-group .cs-hw__stage > img:first-child { left: 10%; top: 15%; width: 90%; }
+.cs-hw__stage > .cs-hw__arrow { pointer-events: none; }
+.cs-hw__lab { position: absolute; transform: translateY(-50%); white-space: nowrap; font-size: 13px; line-height: 1.2; font-weight: 500; }
+.cs-hw__legend { display: none; list-style: none; margin: 12px 0 0; padding: 0; flex-wrap: wrap; gap: 8px 14px; justify-content: center; }
+.cs-hw__legend li { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.cs-hw__legend li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.cs-hw__cap { margin: 14px 0 0; text-align: center; font-size: 14px; line-height: 20px; font-style: italic; font-weight: 500; color: var(--muted); }
+.cs-how__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 32px; align-items: start; margin-top: 56px; }
+.cs-how__row .cs-about__h { margin: 0; }
+.cs-hwflow { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; }
+.cs-hwflow__step { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.cs-hwflow__card { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 12px; border-radius: 12px; background: var(--bg); text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.cs-hwflow__note { display: flex; align-items: center; justify-content: center; padding: 12px 14px; border-radius: 12px; background: #FFF3B0; text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); text-wrap: pretty; flex: 1; }
+.cs-hwflow__arrow { align-self: start; height: 64px; display: flex; align-items: center; justify-content: center; }
+.cs-hwflow__arrow::before { content: ""; width: 22px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%23141414' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h19M15 1l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cs-hwflow + .cs-hw__cap { margin-top: 20px; }
+@media (max-width: 860px) { .cs-how__row { grid-template-columns: minmax(0, 1fr); margin-top: 40px; } }
+@media (max-width: 700px) {
+  .cs-hw__lab, .cs-hw__arrow { display: none !important; }
+  .cs-hw__stage { aspect-ratio: 1710 / 870; max-width: none; }
+  .cs-group .cs-hw__stage > img:first-child { left: 0; top: 0; width: 100%; }
+  .cs-hw__legend { display: flex; }
+  .cs-hwflow { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-left: auto; margin-right: auto; }
+  .cs-hwflow__arrow { height: 36px; }
+  .cs-hwflow__arrow::before { transform: rotate(90deg); }
+}
+
+/* game logic: three numbered steps */
+.cs-logic { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cs-logic__n { display: block; font-size: 48px; line-height: 52px; font-weight: 600; color: #F7A6B7; }
+.cs-logic__t { margin: 8px 0 0; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--text); }
+.cs-logic__p { margin: 6px 0 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); text-wrap: pretty; }
+@media (max-width: 860px) { .cs-logic { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* game logic: title and collage on the left, calibration steps on the right */
+.cs-logic2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; margin-top: 56px; align-items: start; }
+.cs-logic2__l .cs-about__h { margin: 0; }
+.cs-logic2__title { margin: 10px 0 0; font-size: 32px; line-height: 38px; font-weight: 600; color: var(--text); text-wrap: balance; }
+.cs-logic2__collage { position: relative; width: 100%; max-width: 340px; aspect-ratio: 460 / 470; margin-top: 28px; }
+.cs-group .cs-logic2__img { position: absolute; display: block; height: auto; background: transparent; border-radius: 0; }
+.cs-group .cs-logic2__img--a { left: 0; top: 0; width: 52%; transform: rotate(-2deg); }
+.cs-group .cs-logic2__img--b { right: 3%; top: 30%; width: 50%; transform: rotate(2deg); }
+.cs-group .cs-logic2__img--c { left: 2%; bottom: 0; width: 54%; transform: rotate(-1deg); }
+.cs-logic2__r .cs-logic { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 32px; }
+@media (max-width: 860px) { .cs-logic2 { grid-template-columns: minmax(0, 1fr); margin-top: 40px; } .cs-logic2__collage { margin-left: auto; margin-right: auto; } .cs-logic2__title { font-size: 28px; line-height: 34px; } }
+
+/* information architecture: drag to compare the initial and final versions */
+.cs-ia { margin-top: 56px; }
+.cs-ia .cs-about__h { margin: 0 0 20px; }
+.cs-cmp { position: relative; width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: 1.1 / 1; border-radius: 22px; overflow: hidden; background: #fff; border: 1.5px solid #141414; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.cs-cmp__layer { position: absolute; inset: 0; background: #fff; }
+.cs-cmp__layer--top { clip-path: inset(0 calc(100% - var(--cmp)) 0 0); }
+.cs-group .cs-cmp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; background: transparent; pointer-events: none; -webkit-user-drag: none; }
+.cs-cmp__line { position: absolute; top: 0; bottom: 0; left: var(--cmp); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(20,20,20,.18); pointer-events: none; }
+.cs-cmp__handle { position: absolute; top: 50%; left: var(--cmp); width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #141414; box-shadow: 0 2px 10px rgba(20,20,20,.28); cursor: ew-resize; }
+.cs-cmp__handle:focus-visible { outline: 2px solid #F2711C; outline-offset: 3px; }
+.cs-cmp__tag { position: absolute; bottom: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(20,20,20,.78); color: #fff; font-size: 13px; line-height: 18px; font-weight: 600; pointer-events: none; }
+.cs-cmp__tag--l { left: 12px; }
+.cs-cmp__tag--r { right: 12px; }
+@media (max-width: 700px) { .cs-ia { margin-top: 40px; } .cs-cmp { border-radius: 16px; aspect-ratio: 1 / 1.05; } }
+
+.cs-cmp__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cs-cmp { aspect-ratio: 1 / 1.08; }
+@media (max-width: 700px) { .cs-cmp { aspect-ratio: 1 / 1.2; } }
