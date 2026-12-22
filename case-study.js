@@ -298,52 +298,14 @@
 })();
 
 
-/* information architecture: drag the handle to compare initial and final, and open it full size */
+/* information architecture: the initial and final versions side by side; clicking one opens it full size */
 (function () {
-  function init(box, start) {
-    var handle = box.querySelector(".cs-cmp__handle");
-    var pos = start == null ? 9 : start, dragging = false;
-    function set(p) {
-      pos = Math.max(0, Math.min(100, p));
-      box.style.setProperty("--cmp", pos + "%");
-      handle.setAttribute("aria-valuenow", String(Math.round(pos)));
-    }
-    function fromEvent(e) {
-      var r = box.getBoundingClientRect();
-      set(((e.clientX - r.left) / r.width) * 100);
-    }
-    box.addEventListener("pointerdown", function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      dragging = true;
-      try { box.setPointerCapture(e.pointerId); } catch (err) {}
-      fromEvent(e);
-    });
-    box.addEventListener("pointermove", function (e) { if (dragging) fromEvent(e); });
-    function end(e) {
-      dragging = false;
-      try { box.releasePointerCapture(e.pointerId); } catch (err) {}
-    }
-    box.addEventListener("pointerup", end);
-    box.addEventListener("pointercancel", end);
-    handle.addEventListener("keydown", function (e) {
-      var k = e.key;
-      if (k === "ArrowLeft" || k === "ArrowDown") { set(pos - 5); e.preventDefault(); }
-      else if (k === "ArrowRight" || k === "ArrowUp") { set(pos + 5); e.preventDefault(); }
-      else if (k === "Home") { set(0); e.preventDefault(); }
-      else if (k === "End") { set(100); e.preventDefault(); }
-    });
-  }
-
-  var box = document.querySelector(".cs-ia .cs-cmp");
-  var openBtn = document.querySelector(".cs-ia__open");
-  if (box) init(box);
-  if (!box || !openBtn || typeof HTMLDialogElement === "undefined") return;
-
-  var dlg = null;
+  var figs = document.querySelectorAll(".cs-ia__fig");
+  if (!figs.length || typeof HTMLDialogElement === "undefined") return;
+  var dlg = null, last = null;
   function build() {
     dlg = document.createElement("dialog");
     dlg.className = "cs-ia-dialog";
-    dlg.setAttribute("aria-label", "Information architecture, full size");
     var close = document.createElement("button");
     close.type = "button";
     close.className = "cs-ia-dialog__close";
@@ -353,23 +315,27 @@
     dlg.appendChild(close);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () {
-      var big = dlg.querySelector(".cs-cmp");
-      if (big) big.remove();
+      var v = dlg.querySelector(".cs-ia-dialog__view");
+      if (v) v.remove();
       document.documentElement.classList.remove("cs-ia-open");
-      openBtn.focus();
+      if (last) last.focus();
     });
     document.body.appendChild(dlg);
   }
-  openBtn.addEventListener("click", function () {
-    if (!dlg) build();
-    var big = box.cloneNode(true);
-    big.removeAttribute("style");
-    var cur = parseFloat(box.style.getPropertyValue("--cmp")) || 9;   // open at whatever the page version is showing
-    big.style.setProperty("--cmp", cur + "%");
-    big.querySelector(".cs-cmp__handle").setAttribute("aria-valuenow", String(Math.round(cur)));
-    dlg.appendChild(big);
-    init(big, cur);
-    document.documentElement.classList.add("cs-ia-open");
-    dlg.showModal();
+  figs.forEach(function (fig) {
+    fig.addEventListener("click", function () {
+      if (!dlg) build();
+      last = fig;
+      var view = document.createElement("div");
+      view.className = "cs-ia-dialog__view";
+      view.setAttribute("role", "img");
+      view.setAttribute("aria-label", fig.getAttribute("aria-label").replace(/\. Open full size$/, ""));
+      var art = fig.querySelector("img, svg").cloneNode(true);
+      view.appendChild(art);
+      dlg.appendChild(view);
+      document.documentElement.classList.add("cs-ia-open");
+      dlg.setAttribute("aria-label", fig.dataset.kind === "initial" ? "Initial information architecture, full size" : "Final information architecture, full size");
+      dlg.showModal();
+    });
   });
 })();

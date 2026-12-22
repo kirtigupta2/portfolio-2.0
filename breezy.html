@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261229n">
+  <link rel="stylesheet" href="case-study.css?v=20261229s">
   <link rel="stylesheet" href="alt.css?v=20261227f">
 </head>
 <body class="cs-page">
@@ -347,7 +347,7 @@
       </section>
       <section class="cs-group cs-ideate" id="solution" data-phase="ideate" data-title="Final solution">
         <h2 class="cs-about__h">Final solution</h2>
-        <p class="cs-define__lead">Breezy is a gamified breathing ecosystem that uses a pressure sensor-enabled recorder flute and Arduino to translate breath into game interactions. Featuring four distinct environments, four animal characters and four breathing exercises, it makes respiratory therapy engaging while encouraging children to explore breath intensity and duration and build consistent breathing habits.</p>
+        <p class="cs-define__lead">Breezy is a gamified breathing ecosystem that uses a pressure sensor-enabled recorder flute and Arduino to translate breath into game interactions. Featuring four distinct environments, animal characters and breathing exercises, it makes respiratory therapy engaging while encouraging children to explore and build consistent breathing habits.</p>
         <div class="cs-laptop" data-src="https://breezy-sage.vercel.app/Breezy%20Home.dc">
           <div class="cs-laptop__lid">
             <div class="cs-laptop__screen">
@@ -438,9 +438,13 @@
 
         <div class="cs-ia">
           <h3 class="cs-about__h">Information architecture</h3>
-          <div class="cs-cmp" style="--cmp:9%">
-            <div class="cs-cmp__layer">
-              <svg class="cs-cmp__svg" viewBox="0 0 552 642" role="img" aria-label="The final information architecture of the Breezy game: sign in or sign up leads to Home, which opens Profile, Missions, Sound, Settings, How to Play and Play. Play offers How we breathe (flute and sensor, spacebar) and Choose a place (Lillypad Hop, The Cave, Songbird Echo, The Garden), then Warm Up, Play Game and Results, ending in Stars Earned, Breathe Again or Next Place." preserveAspectRatio="xMidYMid meet">
+          <div class="cs-ia__pair">
+            <button type="button" class="cs-ia__fig" data-kind="initial" aria-label="Initial information architecture: from splash and onboarding through the home hub to the three games, progress and rewards, settings and parent view. Open full size">
+              <img class="cs-ia__img" src="assets/breezy/ia-initial.webp" width="5656" height="4494" alt="" decoding="async">
+              <span class="cs-ia__tag">Initial IA</span>
+            </button>
+            <button type="button" class="cs-ia__fig" data-kind="final" aria-label="Final information architecture. sign in or sign up leads to Home, which opens Profile, Missions, Sound, Settings, How to Play and Play. Play offers How we breathe (flute and sensor, spacebar) and Choose a place (Lillypad Hop, The Cave, Songbird Echo, The Garden), then Warm Up, Play Game and Results, ending in Stars Earned, Breathe Again or Next Place. Open full size">
+              <svg class="cs-ia__svg" viewBox="0 0 552 642" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
               <defs><marker id="ia-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l5.5 3L1 7" fill="none" stroke="#7c6068" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
               <g class="cs-ia__lines" fill="none" stroke="#7c6068" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M269 34V53" marker-end="url(#ia-arrow)"/>
@@ -519,23 +523,17 @@
               <rect x="338" y="606" width="84" height="30" rx="6" fill="#E4CDBC"/>
               <text x="380.0" y="624.0" fill="#2a1a2c">Next Place</text>
               </g></svg>
-            </div>
-            <div class="cs-cmp__layer cs-cmp__layer--top">
-              <img class="cs-cmp__img" src="assets/breezy/ia-initial.webp" width="5656" height="4494" alt="The initial information architecture of the Breezy game, from splash and onboarding through the home hub to the three games, progress and rewards, settings and parent view" decoding="async">
-            </div>
-            <i class="cs-cmp__line" aria-hidden="true"></i>
-            <button type="button" class="cs-cmp__handle" role="slider" aria-label="Drag to compare the initial and final information architecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9"><svg viewBox="0 0 24 12" width="20" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22M5 2L1 6l4 4M19 2l4 4-4 4"/></svg></button>
-            <span class="cs-cmp__tag cs-cmp__tag--l">Initial IA</span>
-            <span class="cs-cmp__tag cs-cmp__tag--r">Final IA</span>
+              <span class="cs-ia__tag">Final IA</span>
+            </button>
           </div>
-          <p class="cs-ia__cap">Drag the handle to compare the initial and final versions. <button type="button" class="cs-ia__open">Open full size</button></p>
+          <p class="cs-ia__cap">Click the image to open the full size</p>
         </div>
       </section>
     </main>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261229e"></script>
+  <script src="case-study.js?v=20261229f"></script>
   <script src="tabbar.js?v=2"></script>
 </body>
 </html>
