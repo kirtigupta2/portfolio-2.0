@@ -287,7 +287,7 @@
 
 /* the picture beside Problem and Goal is a small collage of two drawings */
 .cs-collage { position: relative; width: 100%; aspect-ratio: 340 / 300; }
-.cs-collage__tile { position: absolute; margin: 0; width: 80%; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(20, 20, 20, .10); }
+.cs-collage__tile { position: absolute; margin: 0; width: 80%; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(20, 20, 20, .10); }
 .cs-collage__tile img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; background: transparent; }
 .cs-collage__tile--a { left: 0; top: 0; aspect-ratio: 1672 / 941; transform: rotate(-2.5deg); z-index: 3; }
 .cs-collage__tile--b { right: 0; bottom: 0; aspect-ratio: 790 / 482; transform: rotate(2deg); z-index: 2; }
@@ -355,7 +355,7 @@
 .cs-market .cs-market__img { display: block; width: 100%; height: auto; margin: 0; background: transparent; }
 .cs-market__lead { margin: 0; max-width: none; text-wrap: pretty; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text); }
 /* full-size view of an image */
-.cs-zoom { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(20, 20, 20, .72); cursor: zoom-out; }
+.cs-zoom { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(20, 20, 20, .8); cursor: zoom-out; }
 .cs-zoom[hidden] { display: none; }
 .cs-zoom img { display: block; max-width: min(100%, 1400px); max-height: 100%; width: auto; height: auto; border-radius: 14px; background: var(--bg); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
 .cs-zoom__x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
@@ -596,14 +596,14 @@
 #define { padding-bottom: 0; }
 
 /* journey map as a tappable picture on narrow screens (the table needs about 1180px to read well) */
-.cs-jm-img { display: none; width: 100%; margin: 24px 0 0; padding: 0; border: 0; border-radius: 16px; background: #FDFBF9; cursor: zoom-in; font: inherit; text-align: center; overflow: hidden; }
-.cs-jm-img img { display: block; width: 100%; height: auto; border-radius: 0; background: #FDFBF9; }
-.cs-jm-img__hint { display: block; padding: 8px 0 10px; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 500; }
+.cs-jm-img { display: none; width: 100%; margin: 24px 0 0; padding: 0; border: 0; border-radius: 12px; background: none; cursor: zoom-in; font: inherit; text-align: center; overflow: hidden; }
+.cs-jm-img img { display: block; width: 100%; height: auto; border-radius: 0; background: none; }
+.cs-jm-img__hint { display: block; margin-top: calc(-6.9% - 5px); padding: 8px 0 10px; color: var(--muted); font-size: 8px; line-height: 18px; font-weight: 500; }
 .cs-jm-img:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 4px; }
 /* pannable pictures open whole, fitted to the screen, and can be pinched or dragged */
 .cs-zoom__hint { display: none; }
-.cs-zoom--pz { display: grid; place-items: center; overflow: hidden; padding: 64px 12px 56px; cursor: default; touch-action: none; background: rgba(14, 14, 20, .95); }
-.cs-zoom--pz img { max-width: 100%; max-height: 100%; width: auto; height: auto; transform-origin: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; cursor: grab; will-change: transform; }
+.cs-zoom--pz { display: grid; place-items: center; overflow: hidden; padding: 64px 12px 56px; cursor: default; touch-action: none; background: rgba(20, 20, 20, .8); }
+.cs-zoom--pz img { max-width: 100%; max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px); width: auto; height: auto; transform-origin: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; cursor: grab; will-change: transform; }
 .cs-zoom--pz .cs-zoom__hint { display: block; position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; color: rgba(255, 255, 255, .85); font-size: 13px; line-height: 18px; font-weight: 500; pointer-events: none; }
 
 /* persona on phones: portrait beside the name and quote, lists in two columns underneath */
@@ -639,11 +639,9 @@
 }
 
 /* phones: "Tap to enlarge" under the market picture, like the journey map */
-.cs-market__hint { display: none; }
 @media (max-width: 1000px) {
   .cs-market__zoom { text-align: center; }
-  .cs-market__hint { display: block; padding: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 500; }
-}
+  }
 
 /* phones: the clinical journey flow chart is compact (smaller pictures, text and gaps) so it takes one or two screens */
 @container flow (max-width: 839px) {
@@ -680,7 +678,7 @@
 
 /* How might we: five small tilted cards that always stay in one row (they shrink with the width) */
 .cs-hmw__list { container-type: inline-size; list-style: none; margin: 40px 0 0; padding: 8px 0 18px; gap: clamp(6px, 1.6cqw, 16px); display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; }
-.cs-hmw__card { position: relative; flex: 1 1 0; min-width: 0; max-width: 172px; min-height: clamp(112px, 19cqw, 150px); margin: 0; padding: clamp(8px, 1.8cqw, 13px) clamp(6px, 1.6cqw, 12px) clamp(9px, 2cqw, 14px) clamp(13px, 3.2cqw, 26px); border-radius: clamp(12px, 2.4cqw, 20px); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; box-shadow: 0 6px 12px -2px rgba(20, 20, 20, .14); transition: transform .25s ease; }
+.cs-hmw__card { position: relative; flex: 1 1 0; min-width: 0; max-width: 172px; min-height: clamp(112px, 19cqw, 150px); margin: 0; padding: clamp(8px, 1.8cqw, 13px) clamp(6px, 1.6cqw, 12px) clamp(9px, 2cqw, 14px) clamp(13px, 3.2cqw, 26px); border-radius: 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; box-shadow: 0 6px 12px -2px rgba(20, 20, 20, .14); transition: transform .25s ease; }
 .cs-hmw__card p { margin: 0; font-size: clamp(9.5px, 1.45cqw, 13.5px); line-height: 1.32; font-weight: 600; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 .cs-hmw__n { align-self: flex-start; display: grid; place-items: center; width: clamp(20px, 3.4cqw, 28px); height: clamp(20px, 3.4cqw, 28px); border: 1.5px solid currentColor; border-radius: 50%; font-size: clamp(10px, 1.6cqw, 13px); line-height: 1; font-weight: 500; }
 .cs-hmw__card:nth-child(1) { background: #1F3A93; color: #fff; transform: rotate(-5deg) translateY(8px); }
@@ -694,10 +692,10 @@
 @media (prefers-reduced-motion: reduce) { .cs-hmw__card { transition: none; } }
 
 /* problem statement: a highlighted callout */
-.cs-problem__box { margin-top: 16px; padding: 28px 32px; border: 0; border-radius: 22px; background: #E2F6FD; }
+.cs-problem__box { margin-top: 16px; padding: 28px 32px; border: 0; border-radius: 12px; background: #E2F6FD; }
 .cs-problem__box p { margin: 0; max-width: none; color: #1F3A93; font-size: 20px; line-height: 30px; font-weight: 600; text-wrap: balance; }
 @media (max-width: 640px) {
-  .cs-problem__box { padding: 18px 18px 18px; border-radius: 18px; }
+  .cs-problem__box { padding: 18px 18px 18px; border-radius: 12px; }
   .cs-problem__box p { font-size: 16px; line-height: 24px; text-wrap: pretty; }
 }
 
@@ -734,9 +732,9 @@
 
 /* ideas: three cards in one line, each a photo with a yellow tag, a one-line idea and its pros and cons */
 .cs-ideas { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-.cs-idea { background: #F8F8FF; border: 1.5px solid #141414; border-radius: 22px; overflow: hidden; padding-bottom: 22px; }
+.cs-idea { background: #F8F8FF; border: 1.5px solid #141414; border-radius: 12px; overflow: hidden; padding-bottom: 22px; }
 .cs-idea__photo { position: relative; margin-bottom: 34px; }
-.cs-group .cs-idea__photo img { display: block; width: 100%; height: auto; border-radius: 0 0 22px 22px; background: transparent; aspect-ratio: 1088 / 520; object-fit: cover; object-position: 50% 55%; }   /* every photo gets the same frame; the bottom corners are rounded too */
+.cs-group .cs-idea__photo img { display: block; width: 100%; height: auto; border-radius: 0 0 12px 12px; background: transparent; aspect-ratio: 1088 / 520; object-fit: cover; object-position: 50% 55%; }   /* every photo gets the same frame; the bottom corners are rounded too */
 .cs-idea__tag { position: absolute; left: 22px; bottom: -22px; padding: 9px 20px; border-radius: 18px; background: #FDD43F; color: #141414; font-size: 14px; line-height: 18px; font-weight: 600; transform: rotate(-4deg); transform-origin: left center; white-space: nowrap; box-shadow: 0 2px 6px rgba(20, 20, 20, .12); }
 .cs-idea__lead { margin: 0 20px 14px; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); text-wrap: pretty; }
 .cs-idea__pts { list-style: none; margin: 0 20px 14px; padding: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
@@ -748,7 +746,7 @@
 @media (max-width: 860px) { .cs-ideas { grid-template-columns: minmax(0, 1fr); max-width: 420px; } }
 
 /* an idea card whose photo has not arrived yet keeps the same photo area, in a quiet tint */
-.cs-idea__photo--empty { aspect-ratio: 1088 / 520; background: #E2F6FD; border-radius: 0 0 22px 22px; }
+.cs-idea__photo--empty { aspect-ratio: 1088 / 520; background: #E2F6FD; border-radius: 0 0 12px 12px; }
 
 /* each idea tag has its own colour */
 .cs-idea:nth-child(1) .cs-idea__tag { background: #8FD3F4; }
@@ -851,24 +849,57 @@
 .cs-gl .cs-logic2__collage { margin-top: 0; max-width: 100%; }
 .cs-gl .cs-rf__art { max-width: 340px; }
 
-.cs-ia-dialog { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
-.cs-ia-dialog[open] { display: grid; place-items: center; }
-.cs-ia-dialog::backdrop { background: rgba(20, 20, 20, .72); }
-.cs-ia-dialog__close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #F8F8FF; color: #141414; box-shadow: 0 2px 10px rgba(20,20,20,.35); cursor: pointer; }
-.cs-ia-dialog__close:hover { color: #F2711C; }
-.cs-ia-dialog__close:focus-visible { outline: 2px solid #F2711C; outline-offset: 3px; }
-html.cs-ia-open { overflow: hidden; }
 
 /* information architecture: the initial and final versions side by side, each opens full size */
 .cs-ia__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.cs-ia__fig { position: relative; display: block; width: 100%; aspect-ratio: 650 / 733; padding: 0; border: 1.5px solid #141414; border-radius: 22px; background: #fff; overflow: hidden; cursor: zoom-in; font: inherit; color: inherit; transition: border-color .2s ease; }
+.cs-ia__fig { position: relative; display: block; width: 100%; aspect-ratio: 650 / 733; padding: 0; border: 1.5px solid #141414; border-radius: 12px; background: #fff; overflow: hidden; cursor: zoom-in; font: inherit; color: inherit; transition: border-color .2s ease; }
 .cs-ia__fig:hover, .cs-ia__fig:focus-visible { border-color: #F2711C; outline: none; }
 .cs-ia__fig:focus-visible { box-shadow: 0 0 0 3px rgba(242, 113, 28, .3); }
 .cs-group .cs-ia__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; display: block; background: #F5F5F5; }
-.cs-ia__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .cs-ia__tag { position: absolute; left: 12px; bottom: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(20, 20, 20, .85); color: #F8F8FF; font-size: 13px; line-height: 18px; font-weight: 600; }
-.cs-ia__cap { margin: 14px 0 0; text-align: center; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
-.cs-ia-dialog__view { width: min(96vw, 1500px); height: min(90vh, 1100px); border-radius: 22px; background: #fff; border: 1.5px solid #141414; overflow: hidden; position: relative; }
-.cs-ia-dialog__view > img, .cs-ia-dialog__view > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-.cs-ia-dialog__view .cs-ia__tag { display: none; }
-@media (max-width: 700px) { .cs-ia__pair { grid-template-columns: 1fr; gap: 20px; } .cs-ia__fig { border-radius: 16px; } .cs-ia-dialog__view { border-radius: 16px; } }
+@media (max-width: 700px) { .cs-ia__pair { grid-template-columns: 1fr; gap: 20px; }  }
+
+/* mapping exercises to gameplay: four games in a 2 x 2 grid, each a looping recording with its breathing exercise */
+.cs-map { margin-top: 50px; }
+.cs-map .cs-about__h { margin: 0 0 16px; }
+.cs-map__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; margin-top: 32px; }
+.cs-map__card { position: relative; min-width: 0; }
+.cs-map__stage { position: relative; }
+.cs-map__media { position: relative; overflow: hidden; border-radius: 12px; background: #8FD3F4; aspect-ratio: 16 / 9; }
+.cs-map__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-map__tag { position: absolute; top: -12px; left: 10px; z-index: 2; padding: 8px 24px; border-radius: 999px; transform: rotate(-6deg); color: #141414; font-size: 14px; line-height: 18px; font-weight: 600; box-shadow: 0 4px 10px rgba(20, 20, 20, .12); }
+.cs-group .cs-map__kid { position: absolute; z-index: 2; left: -8px; bottom: -34px; width: 96px; height: auto; border-radius: 0; background: none; pointer-events: none; display: block; }
+.cs-map__t { margin: 40px 0 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--text); }
+.cs-map__s { margin: 4px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
+.cs-map__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.cs-map__chips li { padding: 4px 14px; border-radius: 999px; background: var(--chip-bg, #DDDDE3); color: var(--chip-fg, #3b3b42); font-size: 14px; line-height: 20px; font-weight: 600; }
+@media (max-width: 700px) { .cs-map { margin-top: 40px; } .cs-map__grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* one "tap / click to enlarge" hint under every picture that opens in the zoom overlay (same look as the journey map) */
+.cs-zoomhint { display: block; margin: 8px 0 0; padding: 0; color: var(--muted); font-size: 8px; line-height: 18px; font-weight: 500; text-align: center; }
+.cs-zoomhint__click { display: none; }
+@media (hover: hover) and (pointer: fine) { .cs-zoomhint__tap { display: none; } .cs-zoomhint__click { display: inline; } }
+.cs-group .cs-ia__img[src$=".svg"] { background: #fff; }
+
+/* How might we on phones: three cards on top and two tucked in beneath, like a brick wall */
+@media (max-width: 640px) {
+  .cs-hmw__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 2px; padding: 10px 0 18px; justify-content: stretch; }
+  .cs-hmw__card { grid-column: span 2; max-width: none; min-height: 132px; padding: 10px 8px 12px 14px; gap: 8px; }
+  .cs-hmw__card p { font-size: 12.5px; line-height: 1.32; }
+  .cs-hmw__n { width: 24px; height: 24px; font-size: 12px; }
+  .cs-hmw__card:nth-child(4) { grid-column: 2 / span 2; margin-top: 14px; }
+  .cs-hmw__card:nth-child(5) { grid-column: 4 / span 2; margin-top: 14px; }
+}
+
+/* Ideation: on phones the three cards sit under a "See in detail" dropdown (same as Project metadata); wider screens show them as before */
+.cs-ideas-details { margin-top: 0; }
+.cs-ideas-details > summary { display: none; }
+.cs-ideas-details > .cs-ideas { margin-top: 28px; }
+@media (max-width: 700px) {
+  .cs-ideas-details { margin-top: 24px; }
+  .cs-ideas-details > summary { display: flex; }
+  .cs-ideas-details > .cs-ideas { margin-top: 24px; }
+}
+
+/* "See in detail" under Ideation is a small label */
+.cs-ideas-details > summary { font-size: 12px; line-height: 18px; }

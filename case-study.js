@@ -6,7 +6,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Phones: a tab strip sticks to the top of the screen while you read (the floating index icon is hidden there).
   // Pages whose sections carry data-phase get four tabs (Discover, Define, Ideate, Reflect), placed right after the overview; other pages get one tab per section.
-  const PHASES = [['discover', 'Discover'], ['define', 'Define'], ['ideate', 'Ideate'], ['reflect', 'Reflect']];
+  const PHASES = [['discover', 'Discover'], ['define', 'Define'], ['ideate', 'Design'], ['reflect', 'Reflect']];
   const phased = [...document.querySelectorAll('.cs-main [data-phase]')];
   let tabs = [], tabList = null;
   const makeStrip = () => { const strip = document.createElement('nav'); strip.className = 'cs-tabs'; strip.setAttribute('aria-label', 'Sections of this case study'); tabList = document.createElement('div'); tabList.className = 'cs-tabs__list'; strip.appendChild(tabList); return strip; };
@@ -49,6 +49,9 @@
   btn.addEventListener('click', () => {
     const open = toc.classList.toggle('is-open'); btn.setAttribute('aria-expanded', String(open));
   });
+  // a tap anywhere else on the screen (or Escape) closes the open index
+  document.addEventListener('click', e => { if (toc.classList.contains('is-open') && !toc.contains(e.target) && !btn.contains(e.target)) closeToc(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && toc.classList.contains('is-open')) { closeToc(); btn.focus(); } });
   links.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const t = document.querySelector(a.getAttribute('href'));
@@ -200,6 +203,17 @@
     const c = centre(), u = { x: (px - c.x - tx) / s, y: (py - c.y - ty) / s };
     s = Math.max(1, Math.min(MAX, ns)); tx = px - c.x - u.x * s; ty = py - c.y - u.y * s; clamp(); apply();
   };
+  // the cross sits just above the top-right corner of the picture, never on top of it
+  const xBtn = box.querySelector('.cs-zoom__x');
+  const placeX = () => {
+    if (box.hidden) return;
+    xBtn.style.transform = 'none'; const sv = big.style.transform; big.style.transform = '';
+    const r = big.getBoundingClientRect(); big.style.transform = sv;
+    const sz = xBtn.offsetWidth || 40;
+    xBtn.style.right = 'auto'; xBtn.style.left = Math.max(8, Math.min(innerWidth - sz - 8, r.right - sz)) + 'px'; xBtn.style.top = Math.max(8, r.top - sz - 8) + 'px';
+    const hint = box.querySelector('.cs-zoom__hint'); if (hint) { hint.style.bottom = 'auto'; hint.style.top = Math.round(r.bottom + 12) + 'px'; }   // the instructions sit right under the picture
+  };
+  addEventListener('resize', placeX);
   const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; pts.clear(); g = null; if (from) from.focus(); };
   btns.forEach(b => b.addEventListener('click', () => {
     const im = b.querySelector('img'); if (!im) return;
@@ -207,6 +221,7 @@
     pan = b.hasAttribute('data-zoom-pan'); box.classList.toggle('cs-zoom--pz', pan);
     s = 1; tx = 0; ty = 0; apply();
     box.hidden = false; document.documentElement.style.overflow = 'hidden'; box.querySelector('.cs-zoom__x').focus();
+    placeX(); if (!big.complete) big.addEventListener('load', placeX, { once: true });
   }));
   box.addEventListener('click', close);
   big.addEventListener('click', e => { if (pan) e.stopPropagation(); });   // a tap on a pannable picture must not close it
@@ -274,6 +289,16 @@
   queue();
 })();
 
+// Phones: the three ideation cards sit under "See in detail" (closed to start); on larger screens they are always shown.
+(() => {
+  const d = document.querySelector('.cs-ideas-details');
+  if (!d) return;
+  const mq = matchMedia('(max-width: 700px)');
+  const sync = () => { if (!mq.matches) d.setAttribute('open', ''); };
+  if (mq.matches) d.removeAttribute('open');
+  (mq.addEventListener ? mq.addEventListener('change', e => { if (e.matches) d.removeAttribute('open'); else sync(); }) : mq.addListener(sync));
+})();
+
 // Phones: Project metadata starts closed (tap to open); on larger screens it stays open.
 (function () {
   const d = document.getElementById('metadata');
@@ -298,44 +323,40 @@
 })();
 
 
-/* information architecture: the initial and final versions side by side; clicking one opens it full size */
+/* mapping exercises to gameplay: the recordings play one at a time, in order, and only while on screen */
 (function () {
-  var figs = document.querySelectorAll(".cs-ia__fig");
-  if (!figs.length || typeof HTMLDialogElement === "undefined") return;
-  var dlg = null, last = null;
-  function build() {
-    dlg = document.createElement("dialog");
-    dlg.className = "cs-ia-dialog";
-    var close = document.createElement("button");
-    close.type = "button";
-    close.className = "cs-ia-dialog__close";
-    close.setAttribute("aria-label", "Close");
-    close.innerHTML = '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
-    close.addEventListener("click", function () { dlg.close(); });
-    dlg.appendChild(close);
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("close", function () {
-      var v = dlg.querySelector(".cs-ia-dialog__view");
-      if (v) v.remove();
-      document.documentElement.classList.remove("cs-ia-open");
-      if (last) last.focus();
-    });
-    document.body.appendChild(dlg);
+  var vids = [].slice.call(document.querySelectorAll(".cs-map__video"));
+  if (!vids.length) return;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) {
+    vids.forEach(function (v) { v.src = v.dataset.src; v.controls = true; v.preload = "none"; });
+    return;
   }
-  figs.forEach(function (fig) {
-    fig.addEventListener("click", function () {
-      if (!dlg) build();
-      last = fig;
-      var view = document.createElement("div");
-      view.className = "cs-ia-dialog__view";
-      view.setAttribute("role", "img");
-      view.setAttribute("aria-label", fig.getAttribute("aria-label").replace(/\. Open full size$/, ""));
-      var art = fig.querySelector("img, svg").cloneNode(true);
-      view.appendChild(art);
-      dlg.appendChild(view);
-      document.documentElement.classList.add("cs-ia-open");
-      dlg.setAttribute("aria-label", fig.dataset.kind === "initial" ? "Initial information architecture, full size" : "Final information architecture, full size");
-      dlg.showModal();
+  var seen = vids.map(function () { return false; }), cur = -1;
+  function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
+  function nextSeen(from) {
+    for (var k = 1; k <= vids.length; k++) { var i = (from + k + vids.length) % vids.length; if (seen[i]) return i; }
+    return -1;
+  }
+  function play(i) {
+    if (cur >= 0 && cur !== i) vids[cur].pause();
+    cur = i;
+    if (i < 0) return;
+    var v = vids[i]; load(v); v.muted = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    var n = nextSeen(i); if (n >= 0 && n !== i) load(vids[n]);   // get the next one ready
+  }
+  vids.forEach(function (v, i) {
+    v.addEventListener("ended", function () {
+      var n = nextSeen(i);
+      if (n < 0) { cur = -1; return; }
+      if (n === i) v.currentTime = 0;
+      play(n);
     });
   });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[vids.indexOf(e.target)] = e.isIntersecting; });
+    if (cur < 0 || !seen[cur]) { if (cur >= 0) vids[cur].pause(); play(nextSeen(cur < 0 ? -1 : cur)); }
+  }, { threshold: 0.5 });
+  vids.forEach(function (v) { io.observe(v); });
 })();

@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261217f">
-  <link rel="stylesheet" href="case-study.css?v=20261229s">
+  <link rel="stylesheet" href="case-study.css?v=20261230f">
   <link rel="stylesheet" href="alt.css?v=20261227f">
 </head>
 <body class="cs-page">
@@ -34,14 +34,11 @@
         <li><a href="#metadata" class="is-active">Project metadata</a></li>
         <li><a href="#project">Overview</a></li>
         <!-- Design process is hidden for now (restore together with its section below): <li><a href="#process">Design process</a></li> -->
-        <li><a href="#findings">Secondary research finding</a></li>
+        <li><a href="#findings">Research findings</a></li>
         <li><a href="#define">Defining the user</a></li>
-        <li><a href="#journey">User Journey mapping</a></li>
-        <li><a href="#hmw">How might we</a></li>
-        <li><a href="#problem">Problem statement</a></li>
+        <li><a href="#hmw">Problem statement</a></li>
         <li><a href="#ideate">Ideation</a></li>
         <li><a href="#solution">Final solution</a></li>
-        <li><a href="#how">How Breezy works</a></li>
       </ol>
     </aside>
 
@@ -167,9 +164,9 @@
       <section class="cs-group cs-market" id="market" data-phase="discover" data-title="What exists in the market">
         <h2 class="cs-about__h">What exists in the market</h2>
         <div class="cs-market__row">
-          <button type="button" class="cs-market__zoom" data-zoom aria-label="View the market comparison full size">
+          <button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the market comparison full size">
             <img class="cs-market__img" src="assets/breezy/market.webp?v=2" width="2000" height="1146" alt="A Venn diagram comparing the foreign market (digital gamification, brand specific devices, adaptive feedback, promotes psychological relief, highly expensive) with the Indian market (no gamification, widely available, sterile and boring, no psychological relief present, accessible pricing, imported devices are expensive), with devices such as Happlyz Lorio, Playphysio, OmniFlow, the 3-ball spirometer, Aerobika and Air Physio">
-          <span class="cs-market__hint">Tap to enlarge</span>
+            <span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span>
           </button>
           <p class="cs-market__lead">To understand what children were already using, we analysed Indian and international market solutions, revealing a clear divide between engaging but expensive technology and affordable yet monotonous clinical devices.</p>
         </div>
@@ -292,7 +289,7 @@
           </div>
         </div>
         <button type="button" class="cs-jm-img" data-zoom data-zoom-pan aria-label="Open the respiratory therapy journey map to zoom in">
-          <img src="assets/breezy/journey-map.webp" width="1536" height="1024" alt="Respiratory therapy journey map. Five stages: clinic visit, clinical assessment, exercise prescription, supervised practice and regular sessions, each with the child's activity, task list, feeling, thoughts, touchpoints and the opportunity it creates." decoding="async">
+          <img src="assets/breezy/journey-map.webp?v=2" width="1536" height="1024" alt="Respiratory therapy journey map. Five stages: clinic visit, clinical assessment, exercise prescription, supervised practice and regular sessions, each with the child's activity, task list, feeling, thoughts, touchpoints and the opportunity it creates." decoding="async">
           <span class="cs-jm-img__hint">Tap to enlarge</span>
         </button>
       </section>
@@ -315,35 +312,38 @@
       <section class="cs-group cs-ideate" id="ideate" data-phase="ideate" data-title="Ideation">
         <h2 class="cs-about__h">Ideation</h2>
         <p class="cs-define__lead">We explored different approaches to make breathing exercises more engaging, evaluating each concept’s strengths and limitations to refine our interactions and shape the final experience.</p>
-        <ul class="cs-ideas">
-          <li class="cs-idea">
-            <div class="cs-idea__photo">
-              <img src="assets/breezy/idea-video.webp" width="1672" height="941" alt="A boy watching a guided breathing video on a tablet: a woman sits cross-legged and the screen says Breathe in, 3" decoding="async">
-              <span class="cs-idea__tag">Video-guided breathing</span>
-            </div>
-            <p class="cs-idea__lead">Follow breathing exercises through videos.</p>
-            <ul class="cs-idea__pts cs-idea__pts--pro"><li>Easy-to-follow visual instructions</li><li>Guided breathing practice</li></ul>
-            <ul class="cs-idea__pts cs-idea__pts--con"><li>Passive participation</li><li>Simply replaces the instructor</li><li>Limited engagement</li></ul>
-          </li>
-          <li class="cs-idea">
-            <div class="cs-idea__photo">
-              <img src="assets/breezy/idea-bansuri.webp" width="1088" height="520" alt="A boy blowing into a bansuri-style flute that controls a lit LED maze" decoding="async">
-              <span class="cs-idea__tag">Bansuri- LED game</span>
-            </div>
-            <p class="cs-idea__lead">Control a light-based game through breathing.</p>
-            <ul class="cs-idea__pts cs-idea__pts--pro"><li>Combines breathing with play</li><li>Active participation</li></ul>
-            <ul class="cs-idea__pts cs-idea__pts--con"><li>Limited to light-based interactions</li><li>No meaningful performance feedback</li><li>Limited gameplay variety</li></ul>
-          </li>
-          <li class="cs-idea">
-            <div class="cs-idea__photo">
-              <img src="assets/breezy/idea-firefly.webp" width="1088" height="520" alt="Firefly Quest game home screen: a glowing firefly character with quests, power-ups and a Play button" decoding="async">
-              <span class="cs-idea__tag">Firefly Quest</span>
-            </div>
-            <p class="cs-idea__lead">Digital gameplay with a physical breath controller.</p>
-            <ul class="cs-idea__pts cs-idea__pts--pro"><li>Immersive digital environment</li><li>Breath-driven interactions</li><li>Scope for richer feedback</li></ul>
-            <ul class="cs-idea__pts cs-idea__pts--con"><li>Restricted to dusk and night settings</li><li>Single character type</li><li>Limited to flying movements</li></ul>
-          </li>
-        </ul>
+        <details class="cs-details cs-ideas-details" open>
+          <summary>See in detail</summary>
+          <ul class="cs-ideas">
+            <li class="cs-idea">
+              <div class="cs-idea__photo">
+                <img src="assets/breezy/idea-video.webp" width="1672" height="941" alt="A boy watching a guided breathing video on a tablet: a woman sits cross-legged and the screen says Breathe in, 3" decoding="async">
+                <span class="cs-idea__tag">Video-guided breathing</span>
+              </div>
+              <p class="cs-idea__lead">Follow breathing exercises through videos.</p>
+              <ul class="cs-idea__pts cs-idea__pts--pro"><li>Easy-to-follow visual instructions</li><li>Guided breathing practice</li></ul>
+              <ul class="cs-idea__pts cs-idea__pts--con"><li>Passive participation</li><li>Simply replaces the instructor</li><li>Limited engagement</li></ul>
+            </li>
+            <li class="cs-idea">
+              <div class="cs-idea__photo">
+                <img src="assets/breezy/idea-bansuri.webp" width="1088" height="520" alt="A boy blowing into a bansuri-style flute that controls a lit LED maze" decoding="async">
+                <span class="cs-idea__tag">Bansuri- LED game</span>
+              </div>
+              <p class="cs-idea__lead">Control a light-based game through breathing.</p>
+              <ul class="cs-idea__pts cs-idea__pts--pro"><li>Combines breathing with play</li><li>Active participation</li></ul>
+              <ul class="cs-idea__pts cs-idea__pts--con"><li>Limited to light-based interactions</li><li>No meaningful performance feedback</li><li>Limited gameplay variety</li></ul>
+            </li>
+            <li class="cs-idea">
+              <div class="cs-idea__photo">
+                <img src="assets/breezy/idea-firefly.webp" width="1088" height="520" alt="Firefly Quest game home screen: a glowing firefly character with quests, power-ups and a Play button" decoding="async">
+                <span class="cs-idea__tag">Firefly Quest</span>
+              </div>
+              <p class="cs-idea__lead">Digital gameplay with a physical breath controller.</p>
+              <ul class="cs-idea__pts cs-idea__pts--pro"><li>Immersive digital environment</li><li>Breath-driven interactions</li><li>Scope for richer feedback</li></ul>
+              <ul class="cs-idea__pts cs-idea__pts--con"><li>Restricted to dusk and night settings</li><li>Single character type</li><li>Limited to flying movements</li></ul>
+            </li>
+          </ul>
+        </details>
       </section>
       <section class="cs-group cs-ideate" id="solution" data-phase="ideate" data-title="Final solution">
         <h2 class="cs-about__h">Final solution</h2>
@@ -360,6 +360,61 @@
           </div>
           <div class="cs-laptop__base" aria-hidden="true"><i></i></div>
           <p class="cs-laptop__ask">Play the game on your laptop or tablet: <a href="https://breezy-sage.vercel.app/Breezy%20Home.dc" target="_blank" rel="noopener">click&nbsp;here</a></p>
+        </div>
+
+        <div class="cs-map">
+          <h3 class="cs-about__h">Mapping exercises to gameplay</h3>
+          <p class="cs-define__lead">I explored breathing exercises used in respiratory therapy and evaluated their suitability for children, compatibility with the recorder and measurable breath inputs to translate them into meaningful game mechanics.</p>
+          <div class="cs-map__grid">
+          <article class="cs-map__card" style="--chip-bg:#D4F0E4;--chip-fg:#1F6B45">
+            <div class="cs-map__stage">
+            <div class="cs-map__media">
+              <video class="cs-map__video" data-src="assets/breezy/games/lily.mp4" poster="assets/breezy/games/lily-poster.webp" muted playsinline preload="none" aria-label="Lilypad Hop: a frog hops across lily pads with each short puff"></video>
+            </div>
+            <span class="cs-map__tag" style="background:#8FD9C0">Lilypad hop</span>
+            <img class="cs-map__kid" src="assets/breezy/games/lily-kid.webp" width="500" height="348" alt="A child blowing short, sharp puffs into a recorder" decoding="async">
+            </div>
+            <h4 class="cs-map__t">Short, Sharp Puffs</h4>
+            <p class="cs-map__s">Little puffs, one after another</p>
+            <ul class="cs-map__chips"><li>Stronger diaphragm</li><li>Clears mucus blockages</li></ul>
+          </article>
+          <article class="cs-map__card" style="--chip-bg:#E6DEF8;--chip-fg:#5A3FB0">
+            <div class="cs-map__stage">
+            <div class="cs-map__media">
+              <video class="cs-map__video" data-src="assets/breezy/games/cave.mp4" poster="assets/breezy/games/cave-poster.webp" muted playsinline preload="none" aria-label="Cave Flight: an owl glides through a glowing cave on one long breath"></video>
+            </div>
+            <span class="cs-map__tag" style="background:#D8CCF3">Cave flight</span>
+            <img class="cs-map__kid" src="assets/breezy/games/cave-kid.webp" width="500" height="257" alt="A child blowing one long, steady breath into a recorder" decoding="async">
+            </div>
+            <h4 class="cs-map__t">Sustained Exhalation</h4>
+            <p class="cs-map__s">One long, steady breath</p>
+            <ul class="cs-map__chips"><li>Keeps airways open longer</li><li>Increases lung volume</li></ul>
+          </article>
+          <article class="cs-map__card" style="--chip-bg:#D3E8FA;--chip-fg:#1767B0">
+            <div class="cs-map__stage">
+            <div class="cs-map__media">
+              <video class="cs-map__video" data-src="assets/breezy/games/bird.mp4" poster="assets/breezy/games/bird-poster.webp" muted playsinline preload="none" aria-label="Bird Echo: a songbird on a stage sings a rhythm for the child to echo back"></video>
+            </div>
+            <span class="cs-map__tag" style="background:#A9D4F5">Bird echo</span>
+            <img class="cs-map__kid" src="assets/breezy/games/bird-kid.webp" width="500" height="265" alt="A child blowing a rhythm of breaths into a recorder" decoding="async">
+            </div>
+            <h4 class="cs-map__t">Rhythmic Breathing</h4>
+            <p class="cs-map__s">Echo back the bird’s song</p>
+            <ul class="cs-map__chips"><li>Stabilizes heart rate</li><li>Reduces anxiety</li></ul>
+          </article>
+          <article class="cs-map__card" style="--chip-bg:#FBE3CB;--chip-fg:#9A4D12">
+            <div class="cs-map__stage">
+            <div class="cs-map__media">
+              <video class="cs-map__video" data-src="assets/breezy/games/garden.mp4" poster="assets/breezy/games/garden-poster.webp" muted playsinline preload="none" aria-label="Garden Grow: a butterfly and flowers grow with each longer breath"></video>
+            </div>
+            <span class="cs-map__tag" style="background:#F8D2A8">Garden grow</span>
+            <img class="cs-map__kid" src="assets/breezy/games/garden-kid.webp" width="500" height="247" alt="A child blowing longer and longer breaths into a recorder" decoding="async">
+            </div>
+            <h4 class="cs-map__t">Progressive Breaths</h4>
+            <p class="cs-map__s">Longer breaths make it grow</p>
+            <ul class="cs-map__chips"><li>Improves respiratory stamina</li><li>Builds long-term lung health</li></ul>
+          </article>
+          </div>
         </div>
       </section>
 
@@ -439,101 +494,23 @@
         <div class="cs-ia">
           <h3 class="cs-about__h">Information architecture</h3>
           <div class="cs-ia__pair">
-            <button type="button" class="cs-ia__fig" data-kind="initial" aria-label="Initial information architecture: from splash and onboarding through the home hub to the three games, progress and rewards, settings and parent view. Open full size">
-              <img class="cs-ia__img" src="assets/breezy/ia-initial.webp" width="5656" height="4494" alt="" decoding="async">
+            <button type="button" class="cs-ia__fig" data-zoom data-zoom-pan aria-label="Open the initial information architecture to zoom in">
+              <img class="cs-ia__img" src="assets/breezy/ia-initial.webp" width="5656" height="4494" alt="The initial information architecture of the Breezy game, from splash and onboarding through the home hub to the three games, progress and rewards, settings and parent view" decoding="async">
               <span class="cs-ia__tag">Initial IA</span>
             </button>
-            <button type="button" class="cs-ia__fig" data-kind="final" aria-label="Final information architecture. sign in or sign up leads to Home, which opens Profile, Missions, Sound, Settings, How to Play and Play. Play offers How we breathe (flute and sensor, spacebar) and Choose a place (Lillypad Hop, The Cave, Songbird Echo, The Garden), then Warm Up, Play Game and Results, ending in Stars Earned, Breathe Again or Next Place. Open full size">
-              <svg class="cs-ia__svg" viewBox="0 0 552 642" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
-              <defs><marker id="ia-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l5.5 3L1 7" fill="none" stroke="#7c6068" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-              <g class="cs-ia__lines" fill="none" stroke="#7c6068" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M269 34V53" marker-end="url(#ia-arrow)"/>
-              <path d="M269 83V102"/>
-              <path d="M269 102H76Q68 102 68 110V121" marker-end="url(#ia-arrow)"/>
-              <path d="M269 102H176Q168 102 168 110V121" marker-end="url(#ia-arrow)"/>
-              <path d="M269 102H361Q369 102 369 110V121" marker-end="url(#ia-arrow)"/>
-              <path d="M269 102H461Q469 102 469 110V121" marker-end="url(#ia-arrow)"/>
-              <path d="M269 102V121" marker-end="url(#ia-arrow)"/>
-              <path d="M311 68H512Q520 68 520 76V179Q520 187 512 187H311" marker-end="url(#ia-arrow)"/>
-              <path d="M68 151V170" marker-end="url(#ia-arrow)"/>
-              <path d="M68 200V221" marker-end="url(#ia-arrow)"/>
-              <path d="M269 200V204"/>
-              <path d="M269 204H212Q204 204 204 212V221" marker-end="url(#ia-arrow)"/>
-              <path d="M269 204H320Q328 204 328 212V221" marker-end="url(#ia-arrow)"/>
-              <path d="M204 251V268" marker-end="url(#ia-arrow)"/>
-              <path d="M204 298V316" marker-end="url(#ia-arrow)"/>
-              <path d="M328 251V268" marker-end="url(#ia-arrow)"/>
-              <path d="M328 298V316" marker-end="url(#ia-arrow)"/>
-              <path d="M328 346V364" marker-end="url(#ia-arrow)"/>
-              <path d="M328 393V411" marker-end="url(#ia-arrow)"/>
-              <path d="M286 283H277Q269 283 269 291V457" marker-end="url(#ia-arrow)"/>
-              <path d="M269 487V503" marker-end="url(#ia-arrow)"/>
-              <path d="M269 533V549" marker-end="url(#ia-arrow)"/>
-              <path d="M269 579V586"/>
-              <path d="M269 586H166Q158 586 158 594V606" marker-end="url(#ia-arrow)"/>
-              <path d="M269 586V606" marker-end="url(#ia-arrow)"/>
-              <path d="M269 586H372Q380 586 380 594V606" marker-end="url(#ia-arrow)"/>
-              </g><g class="cs-ia__nodes" text-anchor="middle" font-weight="600" font-size="8.6">
-              <rect x="227" y="4" width="84" height="30" rx="6" fill="#F4C8E3"/>
-              <text x="269.0" y="22.0" fill="#2a1a2c">Sign In / Sign Up</text>
-              <rect x="227" y="53" width="84" height="30" rx="6" fill="#8E44B8"/>
-              <text x="269.0" y="71.0" fill="#fff">Home</text>
-              <rect x="26" y="121" width="84" height="30" rx="6" fill="#FF4F9E"/>
-              <text x="68.0" y="139.0" fill="#fff">Profile</text>
-              <rect x="126" y="121" width="84" height="30" rx="6" fill="#FF4F9E"/>
-              <text x="168.0" y="139.0" fill="#fff">Missions</text>
-              <rect x="227" y="121" width="84" height="30" rx="6" fill="#FF4F9E"/>
-              <text x="269.0" y="139.0" fill="#fff">Sound</text>
-              <rect x="327" y="121" width="84" height="30" rx="6" fill="#FF4F9E"/>
-              <text x="369.0" y="139.0" fill="#fff">Settings</text>
-              <rect x="427" y="121" width="84" height="30" rx="6" fill="#FF4F9E"/>
-              <text x="469.0" y="139.0" fill="#fff">How to Play</text>
-              <rect x="26" y="170" width="84" height="30" rx="6" fill="#F4C8E3"/>
-              <text x="68.0" y="188.0" fill="#2a1a2c">Name</text>
-              <rect x="26" y="221" width="84" height="36" rx="6" fill="#F4C8E3"/>
-              <text x="68.0" y="237.5" fill="#2a1a2c">Add / Change</text><text x="68.0" y="248.0" fill="#2a1a2c">Picture</text>
-              <rect x="227" y="170" width="84" height="30" rx="6" fill="#5E8C1A"/>
-              <text x="269.0" y="188.0" fill="#fff">Play</text>
-              <rect x="162" y="221" width="84" height="30" rx="6" fill="#F4C8E3"/>
-              <text x="204.0" y="239.0" fill="#2a1a2c">How we breathe</text>
-              <rect x="286" y="221" width="84" height="30" rx="6" fill="#F4C8E3"/>
-              <text x="328.0" y="239.0" fill="#2a1a2c">Choose a place</text>
-              <rect x="162" y="268" width="84" height="30" rx="6" fill="#E0CCE8"/>
-              <text x="204.0" y="286.0" fill="#2a1a2c">Flute + Sensor</text>
-              <rect x="162" y="316" width="84" height="30" rx="6" fill="#E0CCE8"/>
-              <text x="204.0" y="334.0" fill="#2a1a2c">Spacebar</text>
-              <rect x="286" y="268" width="84" height="30" rx="6" fill="#3F86BE"/>
-              <text x="328.0" y="286.0" fill="#fff">1. Lillypad Hop</text>
-              <rect x="286" y="316" width="84" height="30" rx="6" fill="#E0CCE8"/>
-              <text x="328.0" y="334.0" fill="#2a1a2c">2. The Cave</text>
-              <rect x="286" y="364" width="84" height="30" rx="6" fill="#E0CCE8"/>
-              <text x="328.0" y="382.0" fill="#2a1a2c">3. Songbird Echo</text>
-              <rect x="286" y="411" width="84" height="30" rx="6" fill="#E0CCE8"/>
-              <text x="328.0" y="429.0" fill="#2a1a2c">4. The Garden</text>
-              <rect x="227" y="457" width="84" height="30" rx="6" fill="#F4C8E3"/>
-              <text x="269.0" y="475.0" fill="#2a1a2c">Warm Up</text>
-              <rect x="227" y="503" width="84" height="30" rx="6" fill="#F4C8E3"/>
-              <text x="269.0" y="521.0" fill="#2a1a2c">Play Game</text>
-              <rect x="227" y="549" width="84" height="30" rx="6" fill="#5E8C1A"/>
-              <text x="269.0" y="567.0" fill="#fff">Results</text>
-              <rect x="116" y="606" width="84" height="30" rx="6" fill="#E4CDBC"/>
-              <text x="158.0" y="624.0" fill="#2a1a2c">Stars Earned</text>
-              <rect x="227" y="606" width="84" height="30" rx="6" fill="#E4CDBC"/>
-              <text x="269.0" y="624.0" fill="#2a1a2c">Breathe Again</text>
-              <rect x="338" y="606" width="84" height="30" rx="6" fill="#E4CDBC"/>
-              <text x="380.0" y="624.0" fill="#2a1a2c">Next Place</text>
-              </g></svg>
+            <button type="button" class="cs-ia__fig" data-zoom data-zoom-pan aria-label="Open the final information architecture to zoom in">
+              <img class="cs-ia__img" src="assets/breezy/ia-final.svg" width="1104" height="1284" alt="The final information architecture of the Breezy game: sign in or sign up leads to Home, which opens Profile, Missions, Sound, Settings, How to Play and Play. Play offers How we breathe (flute and sensor, spacebar) and Choose a place (Lillypad Hop, The Cave, Songbird Echo, The Garden), then Warm Up, Play Game and Results, ending in Stars Earned, Breathe Again or Next Place." decoding="async">
               <span class="cs-ia__tag">Final IA</span>
             </button>
           </div>
-          <p class="cs-ia__cap">Click the image to open the full size</p>
+          <p class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap an image to enlarge</span><span class="cs-zoomhint__click">Click an image to enlarge</span></p>
         </div>
       </section>
     </main>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261229f"></script>
+  <script src="case-study.js?v=20261230a"></script>
   <script src="tabbar.js?v=2"></script>
 </body>
 </html>
