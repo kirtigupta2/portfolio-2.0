@@ -217,7 +217,7 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 @media (min-width: 801px) { .card__desc { line-height: 22px; } }   /* project descriptions: 22px between lines on laptops and wider (phones keep 20px) */
 .card__footer { display: flex; align-items: center; justify-content: space-between; }
 .card__tags { list-style: none; padding: 0; display: flex; gap: 8px; }
-.card__tags li { background: var(--tag-bg); color: var(--text); font-size: 14px; font-weight: 500; padding: 6px 8px; border-radius: 6px; }
+.card__tags li { background: rgba(20, 20, 20, .09); color: #141414; font-size: 14px; font-weight: 500; padding: 6px 8px; border-radius: 6px; }
 .card__links { display: flex; gap: 16px; align-items: center; }
 .card__links a { display: flex; position: relative; z-index: 2; }
 
@@ -436,3 +436,6 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 
 /* the Work page is a plain list: it opens at the very top and does not snap to sections */
 html.no-snap { scroll-snap-type: none; }
+
+/* no blue/grey flash when something is tapped on a phone */
+* { -webkit-tap-highlight-color: transparent; }

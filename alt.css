@@ -214,7 +214,6 @@ body { overflow-x: clip; }
 
 /* ---- phones: the top nav becomes a floating tab bar at the bottom of the screen (icons only, same palette as the rest of the site) ---- */
 .nav__ico { display: none; }
-.nav__item--mob { display: none; }
 @media (max-width: 700px) {
   .nav { position: static; height: 0; background: transparent; border-bottom: 0; box-shadow: none; }
   .nav__inner { height: 0; padding: 0; }
