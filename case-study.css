@@ -598,7 +598,7 @@
 /* journey map as a tappable picture on narrow screens (the table needs about 1180px to read well) */
 .cs-jm-img { display: none; width: 100%; margin: 24px 0 0; padding: 0; border: 0; border-radius: 12px; background: none; cursor: zoom-in; font: inherit; text-align: center; overflow: hidden; }
 .cs-jm-img img { display: block; width: 100%; height: auto; border-radius: 0; background: none; }
-.cs-jm-img__hint { display: block; margin-top: calc(-6.9% - 5px); padding: 8px 0 10px; color: var(--muted); font-size: 8px; line-height: 18px; font-weight: 500; }
+.cs-jm-img__hint { display: block; margin-top: 4px; padding: 6px 0 8px; color: var(--muted); font-size: 8px; line-height: 18px; font-weight: 500; }
 .cs-jm-img:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 4px; }
 /* pannable pictures open whole, fitted to the screen, and can be pinched or dragged */
 .cs-zoom__hint { display: none; }
@@ -1300,3 +1300,28 @@
   html.cs-scrolled .cs-tldr-fab:hover, html.cs-scrolled .cs-top:hover { transform: none; border-color: rgba(20, 20, 20, .09); background: rgba(248, 248, 255, .86); color: var(--nav); }
   html.cs-scrolled .cs-tldr-fab:active, html.cs-scrolled .cs-top:active, html.cs-scrolled .cs-tldr-fab[aria-expanded="true"] { background: rgba(242, 113, 28, .14); color: #F2711C; border-color: rgba(20, 20, 20, .09); }
 }
+/* TL;DR on phones: the pictures are centred in the card */
+@media (max-width: 760px) { .cs-tldr__img { margin-left: auto; margin-right: auto; } }
+/* TL;DR learnings on phones: numbers 1 to 4 instead of the illustrations */
+@media (max-width: 760px) {
+  .cs-tldr__learn { counter-reset: learn; gap: 12px; }
+  .cs-tldr__learn li { grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; counter-increment: learn; }
+  .cs-tldr__learn li::before { content: counter(learn) "."; font-size: 16px; line-height: 24px; font-weight: 600; color: #141414; text-align: left; }
+  .cs-tldr__learn img { display: none; }
+}
+/* clinics visited on phones: the three cards sit in a swipeable row, like the ideation cards */
+@media (max-width: 700px) {
+  .cs-docs { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin-left: -16px; margin-right: -16px; padding: 4px 16px 12px; scroll-padding-left: 16px; scrollbar-width: none; }
+  .cs-docs::-webkit-scrollbar { display: none; }
+  .cs-docs > .cs-docs__card { flex: 0 0 min(72vw, 264px); scroll-snap-align: start; }
+}
+/* decisions on phones: the three explored obstacle pictures use the full text width, still in one row */
+@media (max-width: 860px) {
+  .cs-group .cs-dec__row .cs-dec__media:has(.cs-dec__explored) { max-width: none; width: 100%; }
+  .cs-group .cs-dec__row .cs-dec__explored ul { gap: 10px; }
+  .cs-group .cs-dec__row .cs-dec__explored span { display: block; text-align: center; }
+}
+
+/* decisions: the play / pause button sits on the corner of each cave clip */
+.cs-dec__vwrap { position: relative; }
+.cs-dec__vwrap .cs-dec__video { display: block; }

@@ -364,17 +364,31 @@
 })();
 
 
-/* decisions: the two cave clips play side by side, only while on screen */
+/* decisions: the two cave clips play side by side, only while on screen; each has a play / pause button */
 (function () {
   var vids = [].slice.call(document.querySelectorAll(".cs-dec__video"));
   if (!vids.length) return;
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
   if (still || !("IntersectionObserver" in window)) { vids.forEach(function (v) { load(v); v.controls = true; v.loop = false; }); return; }
+  var held = vids.map(function () { return false; });   // paused by the visitor: stays paused until they press play
+  vids.forEach(function (v, i) {
+    var wrap = document.createElement("div"); wrap.className = "cs-dec__vwrap";
+    v.parentNode.insertBefore(wrap, v); wrap.appendChild(v);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cs-map__play";
+    b.setAttribute("aria-label", "Play video"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="cs-map__ico-play" d="M8 5.5v13l11-6.5z"/><path class="cs-map__ico-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    wrap.appendChild(b);
+    b.addEventListener("click", function () {
+      if (v.paused) { held[i] = false; load(v); v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { held[i] = true; v.pause(); }
+    });
+    function sync() { var on = !v.paused && !v.ended; b.classList.toggle("is-playing", on); b.setAttribute("aria-label", on ? "Pause video" : "Play video"); }
+    v.addEventListener("play", sync); v.addEventListener("pause", sync); v.addEventListener("ended", sync); sync();
+  });
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { load(v); v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      var v = e.target, i = vids.indexOf(v);
+      if (e.isIntersecting) { if (held[i]) return; load(v); v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     });
   }, { threshold: 0.4 });
   vids.forEach(function (v) { io.observe(v); });
