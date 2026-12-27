@@ -1,3 +1,5 @@
+/* the recordings are WebM; a browser that cannot play it gets the MP4 next to it */
+function csVsrc(v) { var s = v.dataset.src; if (/\.webm$/.test(s) && !document.createElement("video").canPlayType('video/webm; codecs="vp9"')) s = s.replace(/\.webm$/, ".mp4"); return s; }
 // Index: smooth-scroll to a section, highlight the section being read, phone sheet toggle
 (function () {
   const links = [...document.querySelectorAll('#toc a')];
@@ -319,11 +321,11 @@
   if (!vids.length) return;
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (still || !("IntersectionObserver" in window)) {
-    vids.forEach(function (v) { v.src = v.dataset.src; v.controls = true; v.preload = "none"; });
+    vids.forEach(function (v) { v.src = csVsrc(v); v.controls = true; v.preload = "none"; });
     return;
   }
   var seen = vids.map(function () { return false; }), held = vids.map(function () { return false; }), cur = -1;
-  function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
+  function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = csVsrc(v); } }
   function nextSeen(from) {
     for (var k = 1; k <= vids.length; k++) { var i = (from + k + vids.length) % vids.length; if (seen[i] && !held[i]) return i; }
     return -1;
@@ -369,7 +371,7 @@
   var vids = [].slice.call(document.querySelectorAll(".cs-dec__video"));
   if (!vids.length) return;
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
+  function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = csVsrc(v); } }
   if (still || !("IntersectionObserver" in window)) { vids.forEach(function (v) { load(v); v.controls = true; v.loop = false; }); return; }
   var held = vids.map(function () { return false; });   // paused by the visitor: stays paused until they press play
   vids.forEach(function (v, i) {
@@ -418,7 +420,7 @@
   // the four game recordings: each loads and plays only while it is on screen inside the summary, and all stop when it closes
   var tv = [].slice.call(box.querySelectorAll(".cs-tldr__video"));
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function tload(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
+  function tload(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = csVsrc(v); } }
   if (still || !("IntersectionObserver" in window)) {
     tv.forEach(function (v) { v.controls = true; v.addEventListener("play", function () { tload(v); }, { once: true }); v.addEventListener("click", function () { tload(v); }); });
   } else {

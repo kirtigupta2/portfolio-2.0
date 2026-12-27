@@ -78,12 +78,12 @@ h2 { font-family: Roboto, system-ui, sans-serif; font-weight: 700; }
 }
 @property --p { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
 .nav__links { display: flex; align-items: center; gap: 31px; position: relative; }
-/* Hand-drawn circle (assets/circle.png as a mask) that a conic mask "draws" around the clicked item */
+/* Hand-drawn circle (assets/circle.webp as a mask) that a conic mask "draws" around the clicked item */
 .nav__circle { position: absolute; pointer-events: none; opacity: 0; z-index: 0; background: #D20328;
   --p: 360deg;
-  -webkit-mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  -webkit-mask: url(assets/circle.webp) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
   -webkit-mask-composite: source-in;
-  mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  mask: url(assets/circle.webp) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
   mask-composite: intersect; }
 .nav__item { position: relative; z-index: 1; }
 .nav__item { font-size: 18px; font-weight: 500; color: var(--nav); display: flex; align-items: center; gap: 5px; }
@@ -293,9 +293,9 @@ html[data-theme="light"] .hero__ellipse { top: 71.2%; }
 /* Same hand-drawn red circle as the nav: the pen draws it round the button on hover / keyboard focus */
 .resume-modal__btn::after { content: ""; position: absolute; left: -12px; right: -12px; top: -9px; bottom: -9px; pointer-events: none; opacity: 0; background: #D20328;
   --p: 360deg;
-  -webkit-mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  -webkit-mask: url(assets/circle.webp) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
   -webkit-mask-composite: source-in;
-  mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  mask: url(assets/circle.webp) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
   mask-composite: intersect; }
 .resume-modal__btn:hover::after, .resume-modal__btn:focus-visible::after { opacity: 1; animation: btn-pen .65s cubic-bezier(.45,.05,.3,1) both; }
 .resume-modal__btn:focus-visible { outline: none; }
@@ -424,9 +424,9 @@ html { scroll-snap-type: y proximity; }   /* "proximity" = snaps when you stop n
 .work-all:focus-visible { outline: none; }
 .work-all::after { content: ""; position: absolute; left: -12px; right: -12px; top: -9px; bottom: -9px; pointer-events: none; opacity: 0; background: #D20328;
   --p: 360deg;
-  -webkit-mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  -webkit-mask: url(assets/circle.webp) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
   -webkit-mask-composite: source-in;
-  mask: url(assets/circle.png) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
+  mask: url(assets/circle.webp) center / 100% 100% no-repeat, conic-gradient(from 200deg at 50% 50%, #000 var(--p), transparent 0);
   mask-composite: intersect; }
 .work-all:hover::after, .work-all:focus-visible::after { opacity: 1; animation: btn-pen .65s cubic-bezier(.45,.05,.3,1) both; }
 .stack__pin .work-all { position: absolute; left: 50%; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
