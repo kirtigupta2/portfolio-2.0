@@ -1108,3 +1108,31 @@
 .cs-dec__row .cs-dec__cast { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 .cs-dec__row .cs-dec__cast img { height: 72px; }
 .cs-dec__row .cs-dec__cast b { font-size: 13px; line-height: 18px; }
+
+/* reflection: four lessons in running text, then limitations and future scope */
+.cs-ref { margin-top: 50px; }
+.cs-ref__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; margin-top: 28px; max-width: 860px; }
+.cs-ref__pt { min-width: 0; }
+.cs-ref__t { margin: 0 0 4px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text); text-wrap: balance; }
+.cs-ref__pt p { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted); text-wrap: pretty; }
+.cs-ref__sub { margin-top: 56px; }
+@media (max-width: 760px) { .cs-ref { margin-top: 40px; } .cs-ref__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cs-ref__sub { margin-top: 44px; } }
+.cs-ref__img { display: block; width: auto; height: 72px; max-width: 100%; margin: 0 0 12px; object-fit: contain; background: none; border-radius: 0; }
+.cs-group .cs-ref__img { width: auto; height: 72px; max-width: 100%; background: none; border-radius: 0; }
+
+/* play / pause button on each game recording */
+.cs-map__play { position: absolute; right: 12px; bottom: 12px; z-index: 3; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .82); color: #141414; display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 10px rgba(20, 20, 20, .22); transition: background .15s ease, transform .15s ease; }
+.cs-map__play:hover { background: #fff; transform: scale(1.06); }
+.cs-map__play:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 2px; }
+.cs-map__play svg { width: 20px; height: 20px; fill: currentColor; }
+.cs-map__play .cs-map__ico-pause { display: none; }
+.cs-map__play.is-playing .cs-map__ico-play { display: none; }
+.cs-map__play.is-playing .cs-map__ico-pause { display: block; }
+@media (max-width: 700px) { .cs-map__play { right: 8px; bottom: 8px; width: 34px; height: 34px; } .cs-map__play svg { width: 17px; height: 17px; } }
+
+/* reflection lessons as four outlined blocks in a 2x2 grid */
+.cs-ref__grid { gap: 16px; max-width: none; }
+.cs-ref__pt { padding: 16px; border: 1px solid rgba(20, 20, 20, .14); border-radius: 12px; }
+.cs-ref__t { font-size: 15px; line-height: 22px; margin: 0 0 8px; }
+.cs-ref__pt p { font-size: 15px; line-height: 24px; color: var(--text); }
+@media (max-width: 760px) { .cs-ref__grid { gap: 12px; } }

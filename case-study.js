@@ -323,7 +323,7 @@
 })();
 
 
-/* mapping exercises to gameplay: the recordings play one at a time, in order, and only while on screen */
+/* mapping exercises to gameplay: the recordings play one at a time, in order, and only while on screen; each has a play / pause button */
 (function () {
   var vids = [].slice.call(document.querySelectorAll(".cs-map__video"));
   if (!vids.length) return;
@@ -332,10 +332,10 @@
     vids.forEach(function (v) { v.src = v.dataset.src; v.controls = true; v.preload = "none"; });
     return;
   }
-  var seen = vids.map(function () { return false; }), cur = -1;
+  var seen = vids.map(function () { return false; }), held = vids.map(function () { return false; }), cur = -1;
   function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
   function nextSeen(from) {
-    for (var k = 1; k <= vids.length; k++) { var i = (from + k + vids.length) % vids.length; if (seen[i]) return i; }
+    for (var k = 1; k <= vids.length; k++) { var i = (from + k + vids.length) % vids.length; if (seen[i] && !held[i]) return i; }
     return -1;
   }
   function play(i) {
@@ -346,6 +346,18 @@
     var p = v.play(); if (p && p.catch) p.catch(function () {});
     var n = nextSeen(i); if (n >= 0 && n !== i) load(vids[n]);   // get the next one ready
   }
+  var btns = vids.map(function (v, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cs-map__play";
+    b.setAttribute("aria-label", "Play video"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="cs-map__ico-play" d="M8 5.5v13l11-6.5z"/><path class="cs-map__ico-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    v.parentNode.appendChild(b);
+    b.addEventListener("click", function () {
+      if (v.paused) { held[i] = false; play(i); } else { held[i] = true; v.pause(); }
+    });
+    function sync() { var on = !v.paused && !v.ended; b.classList.toggle("is-playing", on); b.setAttribute("aria-label", on ? "Pause video" : "Play video"); }
+    v.addEventListener("play", sync); v.addEventListener("pause", sync); v.addEventListener("ended", sync); sync();
+    return b;
+  });
   vids.forEach(function (v, i) {
     v.addEventListener("ended", function () {
       var n = nextSeen(i);
