@@ -804,10 +804,6 @@
 .cs-hwflow + .cs-hw__cap { margin-top: 20px; }
 @media (max-width: 860px) { .cs-how__row { grid-template-columns: minmax(0, 1fr); margin-top: 40px; } }
 @media (max-width: 700px) {
-  .cs-hw__lab, .cs-hw__arrow { display: none !important; }
-  .cs-hw__stage { aspect-ratio: 1710 / 870; max-width: none; }
-  .cs-group .cs-hw__stage > img:first-child { left: 0; top: 0; width: 100%; }
-  .cs-hw__legend { display: flex; }
   .cs-hwflow { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-left: auto; margin-right: auto; }
   .cs-hwflow__arrow { height: 36px; }
   .cs-hwflow__arrow::before { transform: rotate(90deg); }
@@ -1150,3 +1146,116 @@
 .cs-ref__pt .cs-ref__t { grid-column: 2; grid-row: 1; align-self: end; }
 .cs-ref__pt p { grid-column: 2; grid-row: 2; }
 @media (max-width: 760px) { .cs-ref__pt { grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; } .cs-group .cs-ref__pt .cs-ref__img { width: 64px; height: 50px; } }
+
+/* TL;DR: a button under the index opens a full-page summary */
+.cs-tldr-btn { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0 0; padding: 10px 18px; border: 1px solid #141414; border-radius: 999px; background: transparent; color: #141414; font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease; }
+.cs-tldr-btn:hover, .cs-tldr-btn:focus-visible { border-color: #F2711C; color: #F2711C; }
+.cs-tldr-btn:active { background: #D4590A; border-color: #D4590A; color: #fff; transform: scale(.97); }
+.cs-tldr-btn:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+.cs-tldr { position: fixed; inset: 0; z-index: 1000; background: #F8F8FF; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.cs-tldr[hidden] { display: none; }
+.cs-tldr.is-in { animation: cs-tldr-in .22s ease both; }
+@keyframes cs-tldr-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-tldr.is-in { animation: none; } }
+.cs-tldr__x { position: fixed; top: 18px; right: 18px; z-index: 2; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #F8F8FF; color: #141414; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(20, 20, 20, .18); transition: background .15s ease, color .15s ease, transform .15s ease; }
+.cs-tldr__x:hover, .cs-tldr__x:focus-visible { background: #F2711C; color: #fff; }
+.cs-tldr__x:active { background: #D4590A; transform: scale(.94); }
+.cs-tldr__x:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+.cs-tldr__page { max-width: 960px; margin: 0 auto; padding: 72px 28px 96px; }
+.cs-tldr__kicker { margin: 0 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cs-tldr__title { margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.01em; color: #141414; text-wrap: balance; }
+.cs-tldr__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 16px 56px; align-items: center; margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(20, 20, 20, .16); }
+.cs-tldr__row--solo { grid-template-columns: minmax(0, 1fr); }
+.cs-tldr__text { min-width: 0; }
+.cs-tldr__h { margin: 0 0 12px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--muted); }
+.cs-tldr__text p { margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 500; color: #141414; text-wrap: pretty; }
+.cs-tldr__ol, .cs-tldr__ul { margin: 0 0 4px; padding-left: 20px; }
+.cs-tldr__ol li, .cs-tldr__ul li { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 500; color: #141414; text-wrap: pretty; }
+.cs-tldr__ul li b { font-weight: 600; }
+.cs-tldr__quote { margin: 4px 0 0; font-size: 24px; line-height: 34px; font-weight: 600; color: #141414; text-wrap: balance; }
+.cs-tldr__img { display: block; width: 100%; height: auto; border-radius: 12px; background: none; }
+.cs-tldr__stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0 0 16px; }
+.cs-tldr__text .cs-tldr__stat { margin: 0; display: grid; gap: 2px; }
+.cs-tldr__stat strong { font-size: 44px; line-height: 48px; font-weight: 600; color: #141414; }
+.cs-tldr__stat span { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.cs-tldr__learn { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cs-tldr__learn li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; font-size: 16px; line-height: 24px; font-weight: 500; color: #141414; text-wrap: pretty; }
+.cs-tldr__learn img { width: 72px; height: 56px; object-fit: contain; background: none; border-radius: 0; }
+@media (max-width: 760px) {
+  .cs-tldr__page { padding: 68px 16px 72px; }
+  .cs-tldr__x { top: 12px; right: 12px; width: 42px; height: 42px; }
+  .cs-tldr__title { font-size: 24px; line-height: 32px; }
+  .cs-tldr__row { grid-template-columns: minmax(0, 1fr); margin-top: 32px; padding-top: 22px; }
+  .cs-tldr__img { max-width: 420px; }
+  .cs-tldr__learn li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .cs-tldr__learn img { width: 64px; height: 50px; }
+}
+/* phones: no index, so the TL;DR button joins the back-to-top button once the page has been scrolled (the section bar is stuck on top) */
+.cs-tldr-fab { display: none; }
+@media (max-width: 700px) {
+  html.cs-scrolled .cs-tldr-fab { display: inline-flex; position: fixed; right: 76px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 20; height: 46px; margin: 0; padding: 0 18px; border: 0; background: #F8F8FF; color: #141414; box-shadow: 0 6px 18px rgba(20, 20, 20, .16); align-items: center; }
+  html.cs-scrolled .cs-tldr-fab:hover, html.cs-scrolled .cs-tldr-fab:active { background: #F2711C; color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(242, 113, 28, .38); }
+}
+
+/* TL;DR button: no icon; in the index it is as wide as the index */
+.cs-toc .cs-tldr-btn { display: flex; width: 100%; box-sizing: border-box; justify-content: center; }
+
+/* phones: the tab bar sits the same distance from the text above and the section below */
+@media (max-width: 700px) {
+  .cs-tabs--phases { margin-top: 36px; }
+  .cs-tabs--phases + section.cs-group[data-phase] { margin-top: 36px; }
+}
+
+/* how Breezy works: the labelled arrows stay on phones too (the picture just scales down, labels scale with it) */
+.cs-hw__stage { container-type: inline-size; }
+.cs-hw__lab { font-size: clamp(9px, 2.5cqw, 13px); }
+.cs-hw__legend { display: none !important; }
+
+/* ideation on phones: no dropdown, the three cards sit in a smaller, swipeable row */
+.cs-ideas-details > summary { display: none !important; }
+@media (max-width: 700px) {
+  .cs-ideas-details { margin-top: 20px; }
+  .cs-ideas-details > .cs-ideas { margin-top: 20px; }
+  .cs-ideas { display: flex; grid-template-columns: none; max-width: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin-left: -16px; margin-right: -16px; padding: 4px 16px 12px; scrollbar-width: none; }
+  .cs-ideas::-webkit-scrollbar { display: none; }
+  .cs-ideas > .cs-idea { flex: 0 0 min(72vw, 264px); scroll-snap-align: start; padding-bottom: 16px; }
+  .cs-idea__photo { margin-bottom: 28px; }
+  .cs-idea__tag { left: 14px; bottom: -18px; padding: 6px 14px; font-size: 12px; line-height: 16px; border-radius: 14px; }
+  .cs-idea__lead, .cs-idea__pts { margin-left: 14px; margin-right: 14px; font-size: 13px; line-height: 19px; }
+  .cs-idea__lead { margin-bottom: 10px; }
+  .cs-idea__pts { margin-bottom: 10px; }
+  .cs-idea__pts li { padding-left: 15px; }
+}
+
+/* decisions on phones: write the point first, then a smaller picture under it, in every decision */
+@media (max-width: 860px) {
+  .cs-group .cs-dec__row { grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+  .cs-group .cs-dec__row .cs-dec__media { max-width: 240px; margin: 0; }
+  .cs-group .cs-dec__row .cs-dec__media:has(.cs-dec__fig) { max-width: 260px; }
+  .cs-group .cs-dec__row .cs-dec__cast { max-width: 260px; }
+  .cs-group .cs-dec__row .cs-dec__chipbox, .cs-group .cs-dec__row .cs-dec__say { max-width: 100%; }
+}
+.cs-hw__lab { font-size: clamp(10px, 2.8cqw, 13px); }
+@media (max-width: 700px) { .cs-ideas { scroll-padding-left: 16px; } }
+
+/* TL;DR as a large card over the blurred case study (not a full page) */
+.cs-tldr { background: rgba(20, 20, 20, .38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 0 clamp(12px, 6vw, 96px); }
+.cs-tldr__page { position: relative; max-width: 1080px; margin: clamp(12px, 5vh, 46px) auto 0; min-height: calc(100% - clamp(12px, 5vh, 46px)); box-sizing: border-box; padding: 64px clamp(20px, 6vw, 96px) 88px; background: #F8F8FF; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 60px rgba(0, 0, 0, .22); }
+.cs-tldr .cs-tldr__x { position: sticky; top: 14px; right: auto; z-index: 3; display: grid; margin: -42px -4px -4px auto; box-shadow: 0 4px 14px rgba(20, 20, 20, .16); border: 1px solid #E4E1EA; }
+@media (max-width: 760px) { .cs-tldr { padding: 0 10px; } .cs-tldr__page { padding: 60px 16px 72px; border-radius: 14px 14px 0 0; } .cs-tldr .cs-tldr__x { margin-top: -40px; } }
+/* wide screens: the close button sits outside the card, on the blurred page to its right */
+@media (min-width: 1000px) { .cs-tldr .cs-tldr__x { margin: -42px calc(-1 * (clamp(20px, 6vw, 96px) + 58px)) -4px auto; border: 0; background: #F8F8FF; box-shadow: 0 6px 18px rgba(20, 20, 20, .25); } }
+
+/* Result: the three numbers and the sentence under them are centred */
+.cs-tldr__row--solo .cs-tldr__stats { max-width: 640px; margin: 8px auto 20px; text-align: center; }
+.cs-tldr__stats .cs-tldr__stat { justify-items: center; text-align: center; }
+.cs-tldr__row--solo .cs-tldr__stats + p { max-width: 640px; margin-left: auto; margin-right: auto; text-align: center; }
+
+/* TL;DR: recordings of the four games under the solution */
+.cs-tldr__vids { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.cs-tldr__vid { margin: 0; min-width: 0; }
+.cs-tldr__video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #8FD3F4; }
+.cs-tldr__vid figcaption { margin-top: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); text-align: center; }
+@media (max-width: 760px) { .cs-tldr__vids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+/* Result: only the three numbers stay centred; the sentence under them is left aligned */
+.cs-tldr__row--solo .cs-tldr__stats + p { max-width: none; margin-left: 0; margin-right: 0; text-align: left; }

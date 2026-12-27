@@ -191,7 +191,7 @@
   const pts = new Map();
   let g = null, lastTap = 0;
   const MAX = 5;
-  const apply = () => { big.style.transform = pan ? 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')' : ''; };
+  const apply = () => { big.style.transform = pan ? 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')' : ''; const h = box.querySelector('.cs-zoom__hint'); if (h) h.style.opacity = (pan && s > 1.02) ? '0' : ''; };   // the instructions would sit on top of a zoomed picture
   const clamp = () => {
     if (s <= 1) { s = 1; tx = 0; ty = 0; return; }
     const w = big.offsetWidth, h = big.offsetHeight, mx = (w * s - w) / 2 + 40, my = (h * s - h) / 2 + 40;
@@ -289,16 +289,6 @@
   queue();
 })();
 
-// Phones: the three ideation cards sit under "See in detail" (closed to start); on larger screens they are always shown.
-(() => {
-  const d = document.querySelector('.cs-ideas-details');
-  if (!d) return;
-  const mq = matchMedia('(max-width: 700px)');
-  const sync = () => { if (!mq.matches) d.setAttribute('open', ''); };
-  if (mq.matches) d.removeAttribute('open');
-  (mq.addEventListener ? mq.addEventListener('change', e => { if (e.matches) d.removeAttribute('open'); else sync(); }) : mq.addListener(sync));
-})();
-
 // Phones: Project metadata starts closed (tap to open); on larger screens it stays open.
 (function () {
   const d = document.getElementById('metadata');
@@ -388,4 +378,55 @@
     });
   }, { threshold: 0.4 });
   vids.forEach(function (v) { io.observe(v); });
+})();
+
+
+/* TL;DR: the button under the index opens a full-page summary; Esc or the close button returns to the case study */
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".cs-tldr-btn")), box = document.getElementById("tldr"), btn = btns[0];
+  if (!btn || !box) return;
+  var x = box.querySelector(".cs-tldr__x"), prevOverflow = "";
+  function open() {
+    var sheet = document.getElementById("toc"), tbtn = document.getElementById("toc-btn");
+    if (tbtn && tbtn.getAttribute("aria-expanded") === "true") tbtn.click();   // close the phone index sheet first
+    box.hidden = false; box.scrollTop = 0;
+    prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
+    box.classList.remove("is-in"); void box.offsetWidth; box.classList.add("is-in");
+    btns.forEach(function (b) { b.setAttribute("aria-expanded", "true"); }); x.focus({ preventScroll: true });
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true; document.documentElement.style.overflow = prevOverflow;
+    btns.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    var back = [].slice.call(document.querySelectorAll(".cs-tldr-btn")).filter(function (b) { return b.getClientRects().length > 0; })[0]; if (back) back.focus({ preventScroll: true });
+  }
+  btns.forEach(function (b) { b.setAttribute("aria-expanded", "false"); b.addEventListener("click", open); });
+  // the four game recordings: each loads and plays only while it is on screen inside the summary, and all stop when it closes
+  var tv = [].slice.call(box.querySelectorAll(".cs-tldr__video"));
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tload(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
+  if (still || !("IntersectionObserver" in window)) {
+    tv.forEach(function (v) { v.controls = true; v.addEventListener("play", function () { tload(v); }, { once: true }); v.addEventListener("click", function () { tload(v); }); });
+  } else {
+    var tio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (box.hidden) { v.pause(); return; }
+        if (e.isIntersecting) { tload(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+    }, { root: box, threshold: 0.4 });
+    tv.forEach(function (v) { tio.observe(v); });
+    new MutationObserver(function () { if (box.hidden) tv.forEach(function (v) { v.pause(); }); }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  x.addEventListener("click", close);
+  box.addEventListener("mousedown", function (e) { if (e.target === box) close(); });   // a click on the blurred page behind closes it
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !box.hidden) { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === "Tab" && !box.hidden) {   // keep focus inside the summary
+      var f = [].slice.call(box.querySelectorAll("button, a[href]")).filter(function (n) { return n.getClientRects().length > 0; });
+      if (!f.length) return; var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  }, true);
 })();

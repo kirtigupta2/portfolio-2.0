@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261231c">
-  <link rel="stylesheet" href="case-study.css?v=20261233j">
+  <link rel="stylesheet" href="case-study.css?v=20261235i">
   <link rel="stylesheet" href="alt.css?v=20261231e">
 </head>
 <body class="cs-page">
@@ -42,6 +42,7 @@
         <li><a href="#decisions">Design decisions</a></li>
         <li><a href="#reflect">Reflection</a></li>
       </ol>
+      <button class="cs-tldr-btn" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
     </aside>
 
     <main class="cs-main">
@@ -644,10 +645,107 @@
         <p class="cs-define__lead">Parental consent constraints limited direct user research. The next step would be supervised testing with children and clinical validation of the breathing mechanics.</p>
       </section>
     </main>
+
+    <button class="cs-tldr-btn cs-tldr-fab" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
+    <div class="cs-tldr" id="tldr" role="dialog" aria-modal="true" aria-labelledby="tldr-h" hidden>
+      <div class="cs-tldr__page">
+        <button class="cs-tldr__x" type="button" aria-label="Close TL;DR"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="cs-tldr__kicker">TL;DR</p>
+        <h2 class="cs-tldr__title" id="tldr-h">Breezy: A breath-controlled game for&nbsp;children</h2>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Overview</h3>
+            <ol class="cs-tldr__ol">
+              <li>Conducted expert interviews, secondary research and competitive analysis to identify behavioural and emotional barriers.</li>
+              <li>Mapped the clinical journey to identify pain points and design opportunities.</li>
+              <li>Iterated from guided videos and LED games to breath-controlled digital gameplay.</li>
+              <li>Developed a functional digital-physical prototype with adaptive interactions.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Problem</h3>
+            <p>Children aged 5–10 with mild breathing difficulties or clinical anxiety face three key barriers:</p>
+            <ul class="cs-tldr__ul">
+              <li>Repetitive exercises lead to low engagement and poor adherence.</li>
+              <li>Intimidating clinical environments increase anxiety.</li>
+              <li>Complex instructions increase cognitive load and reliance on adults.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/breezy/problem-2.webp?v=1" width="824" height="472" alt="Two children struggling with breathing devices" decoding="async">
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">The reframe</h3>
+            <p>Instead of asking children to complete breathing exercises, we asked:</p>
+            <p class="cs-tldr__quote">What if breathing itself became a way to play?</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Solution</h3>
+            <p>Designed Breezy, a digital-physical gaming ecosystem that makes respiratory exercises engaging, intuitive and habit-building.</p>
+            <ul class="cs-tldr__ul">
+              <li>Developed a pressure sensor-enabled recorder that translates breath into real-time game interactions.</li>
+              <li>Mapped four breathing exercises to four distinct characters, environments and gameplay mechanics.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/breezy/overview-game.webp?v=1" width="1672" height="941" alt="The Breezy game on a laptop beside the recorder controller" decoding="async">
+          <div class="cs-tldr__vids" aria-label="Recordings of the four games">
+            <figure class="cs-tldr__vid"><video class="cs-tldr__video" data-src="assets/breezy/games/lily.mp4" poster="assets/breezy/games/lily-poster.webp" muted loop playsinline preload="none" aria-label="Lilypad Hop: a frog hops across lily pads with each short puff"></video><figcaption>Lilypad hop</figcaption></figure>
+            <figure class="cs-tldr__vid"><video class="cs-tldr__video" data-src="assets/breezy/games/cave.mp4" poster="assets/breezy/games/cave-poster.webp" muted loop playsinline preload="none" aria-label="Cave Flight: an owl glides through a glowing cave on one long breath"></video><figcaption>Cave flight</figcaption></figure>
+            <figure class="cs-tldr__vid"><video class="cs-tldr__video" data-src="assets/breezy/games/bird.mp4" poster="assets/breezy/games/bird-poster.webp" muted loop playsinline preload="none" aria-label="Bird Echo: the player echoes the bird’s song in the same rhythm"></video><figcaption>Bird echo</figcaption></figure>
+            <figure class="cs-tldr__vid"><video class="cs-tldr__video" data-src="assets/breezy/games/garden.mp4" poster="assets/breezy/games/garden-poster.webp" muted loop playsinline preload="none" aria-label="Garden Grow: longer breaths grow a plant until it blooms"></video><figcaption>Garden grow</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Key design decisions</h3>
+            <ul class="cs-tldr__ul">
+              <li><b>Intuitive interaction:</b> Eliminated musical notes and finger movements to reduce cognitive load.</li>
+              <li><b>Natural mapping:</b> Replaced a single firefly character with four animals whose natural movements align with gameplay mechanics.</li>
+              <li><b>Adaptive interaction:</b> Replaced fixed pressure thresholds with personalised calibration using two comfortable breaths.</li>
+              <li><b>Emotional design:</b> Replaced sharp obstacles with bubbles to retain the challenge without intimidation.</li>
+              <li><b>Non-punitive feedback:</b> A weaker breath slows progress rather than triggering failure.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Result</h3>
+            <div class="cs-tldr__stats">
+              <p class="cs-tldr__stat"><strong>4</strong><span>Interactive game worlds</span></p>
+              <p class="cs-tldr__stat"><strong>4</strong><span>Breathing exercises</span></p>
+              <p class="cs-tldr__stat"><strong>1</strong><span>Functional breath controller</span></p>
+            </div>
+            <p>End-to-end functional prototype developed. Usability testing with children and clinical validation remain pending.</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Learnings</h3>
+            <ul class="cs-tldr__learn">
+              <li><img src="assets/breezy/decisions/ref-technology.webp?v=1" width="467" height="289" alt="" decoding="async"><span>Designing for children requires intuitive affordances and natural mapping rather than relying on explicit instructions.</span></li>
+              <li><img src="assets/breezy/decisions/ref-personal.webp?v=1" width="413" height="291" alt="" decoding="async"><span>A universal interaction threshold can exclude users with different physical abilities; adaptive interactions make experiences more inclusive.</span></li>
+              <li><img src="assets/breezy/decisions/ref-gamification.webp?v=1" width="444" height="306" alt="" decoding="async"><span>Gamification is more meaningful when the core activity drives gameplay rather than being a prerequisite for rewards.</span></li>
+              <li><img src="assets/breezy/decisions/ref-emotional.webp?v=1" width="388" height="285" alt="" decoding="async"><span>In healthcare experiences, visual design, microcopy and feedback mechanisms must support emotional comfort alongside functional usability.</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <script src="resume.js?v=20261130i"></script>
-  <script src="case-study.js?v=20261233a"></script>
+  <script src="case-study.js?v=20261235g"></script>
   <script src="tabbar.js?v=2"></script>
 </body>
 </html>
