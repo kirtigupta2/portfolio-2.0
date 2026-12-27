@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261237a">
-  <link rel="stylesheet" href="case-study.css?v=20261236h">
+  <link rel="stylesheet" href="case-study.css?v=20261238g">
   <link rel="stylesheet" href="alt.css?v=20261231e">
 </head>
 <body class="cs-page">
@@ -23,7 +23,7 @@
     </div>
   </header>
 
-  <div class="cs">
+  <div class="cs cs--sv">
     <!-- Index: sticky sidebar on desktop, floating button + sheet on phones -->
     <button class="cs-toc-btn" id="toc-btn" type="button" aria-label="Open case study index" aria-expanded="false" aria-controls="toc">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h.01M3 10h.01M3 15h.01M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -31,16 +31,17 @@
     <aside class="cs-toc" id="toc" aria-label="Case study index">
       <p class="cs-toc__label">Index</p>
       <ol>
-        <li><a href="#overview" class="is-active">Overview</a></li>
-        <li><a href="#context">Context</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#opportunity">Opportunity</a></li>
-        <li><a href="#user">User</a></li>
+        <li><a href="#metadata" class="is-active">Project metadata</a></li>
+        <li><a href="#project">Overview</a></li>
+        <li><a href="#findings">Research findings</a></li>
+        <li><a href="#define">Defining the need</a></li>
+        <li><a href="#problem">Problem statement</a></li>
         <li><a href="#solution">Solution</a></li>
         <li><a href="#iteration">Process &amp; iteration</a></li>
         <li><a href="#visual">Visual language</a></li>
-        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#reflect">Reflection</a></li>
       </ol>
+      <button class="cs-tldr-btn" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
     </aside>
 
     <main class="cs-main">
@@ -48,61 +49,340 @@
       <h1 class="cs-title">Svaroots Ops: an operations dashboard for a modular sneaker&nbsp;brand</h1>
       <p class="cs-sub">A modular brand breaks the metrics every commerce dashboard assumes. We designed the three that were missing, proved the gap in a live Shopify store, and shipped it.</p>
 
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>UX/UI Design, Data Visualisation, Prototyping</dd></div>
-        <div><dt>Team</dt><dd>Kirti Gupta &amp; Digvijay Shelar</dd></div>
-        <div><dt>Tools</dt><dd>Figma, Figma Make, GitHub, Vercel</dd></div>
-      </dl>
+      <details class="cs-details" id="metadata" data-title="Project metadata" open>
+        <summary>Project metadata</summary>
+        <dl class="cs-meta cs-meta--cards">
+          <div><dt>Scope</dt><dd>UX/UI design, data visualisation and&nbsp;prototyping</dd></div>
+          <div><dt>Industry</dt><dd>Footwear / E-commerce</dd></div>
+          <div><dt>Duration</dt><dd>
+            <div class="dur" role="img" aria-label="Completed in 4 weeks">
+              <div class="dur__row"><span>Course project</span><b>4&nbsp;weeks</b></div>
+              <div class="dur__bar dur__bar--done"><i style="--w:100%"></i></div>
+            </div>
+          </dd></div>
+          <div><dt>Tools</dt><dd>
+            <ul class="tools">
+              <li><img src="assets/tools/figma.svg" width="16" height="24" alt=""><span>Figma</span></li>
+              <li><img src="assets/tools/figma.svg" width="16" height="24" alt=""><span>Figma Make</span></li>
+              <li><img src="assets/tools/github.svg" width="22" height="22" alt=""><span>GitHub</span></li>
+              <li><img src="assets/tools/vercel.svg" width="22" height="22" alt=""><span>Vercel</span></li>
+            </ul>
+          </dd></div>
+        </dl>
 
-      <!-- Each group is one index entry; the images are the case-study sections, in order -->
-      <section class="cs-group" id="overview" data-title="Overview">
-        <img src="assets/svaroots/01.webp" width="1400" height="900" alt="Svaroots Ops cover: Three numbers. One operator. One dashboard. An operations dashboard for Svaroots, a modular sneaker brand rooted in Indian craft.">
-        <img src="assets/svaroots/02.webp" width="1400" height="1042" alt="Need and About: “Three numbers run this business. None of them are on my dashboard.” Persona Rahul, E-commerce Operations Manager. Category: Operations Dashboard. Tools: Figma, Figma Make, GitHub, Vercel. Team: Kirti Gupta and Digvijay Shelar. Role: UX/UI Design, Data Visualisation, Prototyping.">
-        <img src="assets/svaroots/03.webp" width="1400" height="880" alt="Svaroots Ops: operations dashboard for modular sneakers, shown on a monitor.">
-        <img src="assets/svaroots/04.webp" width="1400" height="542" alt="It shipped. Try the dashboard. Designed in Figma, built with Figma Make, pushed to GitHub and deployed on Vercel at svarootsdashboard.vercel.app.">
+        <div class="cs-role">
+          <h2>My role</h2>
+          <p>I worked with Digvijay Shelar to design and build the dashboard: the information architecture, the three missing metrics, the data visualisation and the interface, taken from Figma to a working prototype.</p>
+          <p class="vt-note">Part of the Visual Interface Design &amp; Design Management course. Brand identity, storefront and packaging were developed collaboratively; the dashboard was designed and built by Kirti Gupta and Digvijay Shelar.</p>
+        </div>
+      </details>
+      <img class="cs-cover" src="assets/svaroots/cover.webp" width="981" height="470" alt="The Svaroots Ops dashboard on a monitor: greetings for Rahul, a dead stock alert, revenue, orders and traffic charts.">
+
+      <section class="cs-group cs-about" id="project" data-title="Overview">
+        <h2 class="cs-about__h">Overview</h2>
+        <div class="cs-about__text">
+            <h3>About the project</h3>
+            <p>Svaroots Ops is an operations dashboard for Svaroots, a conceptual modular shoe brand where one base shoe takes swappable textile patches inspired by Indian craft. It brings orders, inventory and three brand-specific metrics into one place for a solo e-commerce operator.</p>
+            <h3>The need</h3>
+            <p>“Three numbers run this business. None of them are on my dashboard.” This is how Rahul, our e-commerce operations manager persona, describes the problem.</p>
+            <h3 class="ov-role">My role</h3>
+            <p class="ov-role">I worked with Digvijay Shelar to design and build the dashboard: the information architecture, the three missing metrics, the data visualisation and the interface, taken from Figma to a working prototype.</p>
+            <p class="ov-role vt-note">Part of the Visual Interface Design &amp; Design Management course. Brand identity, storefront and packaging were developed collaboratively; the dashboard was designed and built by Kirti Gupta and Digvijay Shelar.</p>
+        </div>
+        <ul class="vt-three" aria-label="What we did, in three steps">
+          <li class="vt-card"><small>01</small><h3>Proved the gap</h3><p>Tested a live Shopify store and found that none of the three numbers are reported.</p></li>
+          <li class="vt-card"><small>02</small><h3>Designed the missing metrics</h3><p>Placed them where the operator already looks, each one ending in an action.</p></li>
+          <li class="vt-card"><small>03</small><h3>Built and shipped it</h3><p>Designed in Figma, built with Figma Make, pushed to GitHub and deployed on Vercel.</p></li>
+        </ul>
+        <p class="sv-live"><a class="sv-live__btn" href="https://svarootsdashboard.vercel.app" target="_blank" rel="noopener">Try the live dashboard<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span>svarootsdashboard.vercel.app</span></p>
       </section>
 
-      <section class="cs-group" id="context" data-title="Context">
-        <img src="assets/svaroots/05.webp" width="1400" height="1805" alt="Context, one shoe, many stories. Every order is a base sneaker plus one or more textile patches, so inventory is two linked stockpiles and a pair only ships when both are in stock.">
+      <section class="cs-group cs-findings" id="findings" data-phase="discover" data-title="Research findings">
+        <h2 class="cs-about__h">Research findings</h2>
+        <p class="cs-define__lead">Every Svaroots order is a combination: a base sneaker in a size, plus one or more textile patches drawn from Indian regional crafts. That means inventory isn’t one stockpile but two linked ones. A pair only ships when both are in&nbsp;stock.</p>
+        <figure class="vt-pic sv-pic"><button type="button" class="" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/parts.webp" width="1400" height="780" alt="A base sneaker, a Gamusa patch with its left and right quarter panels and vamp or toe overlay, and the finished sneaker with the patch applied." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></figure>
+        <h3 class="vt-sub">Questions this created</h3>
+        <ul class="sv-four" aria-label="Questions this created">
+          <li class="vt-card"><small>01</small><p>Are customers actually using the customisation system?</p></li>
+          <li class="vt-card"><small>02</small><p>How many patches are being sold per sneaker?</p></li>
+          <li class="vt-card"><small>03</small><p>How many complete bundles can we fulfil?</p></li>
+          <li class="vt-card"><small>04</small><p>Which inventory is becoming dead stock?</p></li>
+        </ul>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Can a standard dashboard run a modular brand?</h3>
+          <p class="cs-define__lead">We set up a live Shopify store with the Svaroots catalogue to test whether off-the-shelf reporting could handle sneakers and patches sold separately.</p>
+          <div class="vt-two sv-two">
+            <div>
+              <h3>What the customer sees</h3>
+              <ul><li><b>Ajrakh bundle · 9</b><span>Sneaker + patch</span></li><li><b>Sold out</b><span>A clear answer: this pair can’t be bought.</span></li></ul>
+            </div>
+            <div>
+              <h3>What the operator sees</h3>
+              <ul><li><b>Ajrakh bundle · 9: sold out</b><span>Sneaker size 9: in stock. Patch Ajrakh: in stock.</span></li><li><b>Which half ran out? Which size?</b><span>No report answers either question.</span></li></ul>
+            </div>
+          </div>
+          <p class="vt-callout sv-call"><b>Shopify runs the bundle calculation.</b>It never reports it.</p>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">The evidence</h3>
+          <p class="cs-define__lead">Shopify’s own report library has no reports on bundles, patch attach rate or the patch-to-sneaker ratio. Checked on 5 September 2026.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/evidence.webp" width="1400" height="1594" alt="Three Shopify screens. The report library filtered to Inventory shows sixteen reports, none about bundles. Searching bundle returns four results, all tagged Sales. Searching attach returns zero results." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+          <div class="vt-rules sv-rules" role="table" aria-label="Metric by metric, what Shopify does">
+            <span role="columnheader">Metric</span><span role="columnheader">What Shopify does</span><span role="columnheader">Verdict</span>
+            <div><b>Patch-to-sneaker ratio</b></div><div>No default report expresses a ratio between two product categories.</div><div>Not reported</div>
+            <div><b>Customisation rate</b></div><div>Only reachable through custom exploration, never as a standing metric.</div><div>Not reported</div>
+            <div><b>Bundle readiness</b></div><div>Calculated to gate the storefront, but never shown in any inventory report.</div><div>Hidden</div>
+            <div><b>Dead stock</b></div><div>Measured, but with no reason, status or threshold alert.</div><div>Not managed</div>
+          </div>
+          <p class="vt-note">The one surprise was dead stock: Shopify already measures it; it just doesn’t manage it. Zoho, Katana and third-party bundle apps were not tested.</p>
+        </div>
       </section>
 
-      <section class="cs-group" id="research" data-title="Research">
-        <img src="assets/svaroots/06.webp" width="1400" height="937" alt="Research, Shopify audit. Can a standard dashboard run a modular brand? A live Shopify store with the Svaroots catalogue showed that Shopify runs the bundle calculation but never reports it.">
-        <img src="assets/svaroots/07.webp" width="1400" height="2400" alt="The evidence: Shopify’s own report library has no reports on bundles, patch attach rate or the patch-to-sneaker ratio. Checked on 5 Sept 2026.">
+      <section class="cs-group cs-define" id="define" data-phase="define" data-title="Defining the need">
+        <h2 class="cs-about__h">Defining the need</h2>
+        <p class="cs-define__lead">The audit left three numbers this brand runs on, and none of them exist in a standard dashboard.</p>
+        <figure class="vt-pic sv-pic"><img src="assets/svaroots/numbers.webp" width="1200" height="675" alt="A round display of sneakers in boxes, with three floating cards: patch-to-sneaker ratio 2.4, customisation rate 68% and bundle readiness 195." decoding="async"></figure>
+        <ul class="vt-three" aria-label="The three missing numbers">
+          <li class="vt-card"><small>Analytics</small><h3>Patch-to-sneaker ratio: 2.4</h3><p>Patches sold per sneaker.</p></li>
+          <li class="vt-card"><small>Operational insights</small><h3>Customisation rate: 68%</h3><p>Customers using the modular option.</p></li>
+          <li class="vt-card"><small>Inventory</small><h3>Bundle readiness: 195</h3><p>Complete pairs ready to ship.</p></li>
+        </ul>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Meet Rahul</h3>
+          <div class="sv-persona">
+            <figure class="vt-pic"><img src="assets/svaroots/persona.webp" width="530" height="750" alt="Persona card for Rahul, E-commerce Operations Manager. Context: one online store, one warehouse, a small team and no analyst. Goal: keep the business running smoothly and act fast on anything that needs attention. Frustration: information is scattered across operational areas, so it is hard to know what needs attention first. Works across orders, inventory, customers and performance." decoding="async"></figure>
+            <div>
+              <p class="vt-mom__d"><b>One operator. No analyst.</b> Rahul runs operations on his own, so the dashboard has to do the analyst’s job of pointing him at what matters.</p>
+              <ul class="sv-setup" aria-label="The assumed setup">
+                <li><b>One online store</b><span>No physical retail</span></li>
+                <li><b>One warehouse</b><span>Everything ships from here</span></li>
+                <li><b>Small team</b><span>No analyst, no ops team</span></li>
+                <li class="is-key"><b>One operator</b><span>Runs the whole system alone</span></li>
+              </ul>
+              <h3 class="vt-sub">His daily loop</h3>
+              <ol class="sv-loop"><li>Check the business</li><li>Spot an issue</li><li>Understand why</li><li>Take action</li></ol>
+              <p class="vt-note">The dashboard had to fit inside this loop.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="cs-group" id="opportunity" data-title="Opportunity">
-        <img src="assets/svaroots/08.webp" width="1400" height="919" alt="Three numbers this brand runs on. None of them exist in a standard dashboard.">
-        <img src="assets/svaroots/09.webp" width="1400" height="380" alt="The design challenge: How might we design an operations dashboard around the decisions created by Svaroots’ modular business model?">
+      <section class="cs-group cs-define cs-problem" id="problem" data-phase="define" data-title="Problem statement">
+        <h2 class="cs-about__h">Problem statement</h2>
+        <div class="cs-problem__box">
+          <p>How might we design an operations dashboard around the decisions created by Svaroots’ modular business model?</p>
+        </div>
+        <p class="cs-define__lead sv-after">Everything that follows comes from one assumption: one person, no analyst, so the dashboard had to answer, not just report.</p>
       </section>
 
-      <section class="cs-group" id="user" data-title="User">
-        <img src="assets/svaroots/10.webp" width="1400" height="484" alt="The assumed setup: one person, no analyst, so the dashboard had to answer, not just report.">
-        <img src="assets/svaroots/11.webp" width="1400" height="994" alt="Meet Rahul, E-commerce Operations Manager. One online store, one warehouse, a small team, and no analyst.">
-        <img src="assets/svaroots/12.webp" width="1400" height="446" alt="Clarity in every operational decision.">
+      <section class="cs-group cs-define" id="solution" data-phase="ideate" data-title="Solution">
+        <h2 class="cs-about__h">Solution</h2>
+        <p class="cs-define__lead">Six operational areas plus settings, organised as a tabbed workspace. Brand-specific logic lives where the operator already looks: inside Inventory and Analytics.</p>
+        <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/flow.webp" width="1210" height="1170" alt="User flow. Open Svaroots Ops leads to a Command Center with Dashboard, Orders, Inventory, Users, Content and CMS, Analytics and Settings. Inventory and Analytics hold the brand-specific logic: stock KPIs, size run health, dead stock, bundle readiness, sales, by category, top products and returns." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Standard metrics covered most of the business</h3>
+          <p class="cs-define__lead">That includes spotting slow stock. The modular half needed three that no report provides, and those moved the dashboard from reporting sales to showing whether the business model is actually working.</p>
+          <p class="vt-note">Concepts we had to learn: customer lifetime value, VIP and dormant customers, inventory runway, return rate, revenue, product performance.</p>
+        <article class="vt-mom sv-mom">
+          <div><span class="vt-mom__k">Analytics</span><h3>2.4 patches per sneaker</h3><p class="vt-mom__d">The patch-to-sneaker ratio sits beside revenue, LTV and conversion, so the modular signal is read with the standard ones.</p></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this metric full size"><img src="assets/svaroots/m1.webp" width="620" height="340" alt="Analytics cards: conversion rate 3.7% and patch attach rate 2.4 per sneaker." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+        <article class="vt-mom sv-mom">
+          <div><span class="vt-mom__k">Operational insights</span><h3>68% of sneakers leave wearing a patch</h3><p class="vt-mom__d">The customisation rate sits in Operational insights, alongside top selling size, low rotation SKUs and campaign impact.</p></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this metric full size"><img src="assets/svaroots/m2.webp" width="640" height="390" alt="Operational insights: customisation rate 68%, top selling size IND 9, low rotation SKUs 12%, campaign impact plus 18%." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+        <article class="vt-mom sv-mom">
+          <div><span class="vt-mom__k">Inventory</span><h3>195 pairs ready to ship</h3><p class="vt-mom__d">Bundle readiness shows how many complete pairs can actually ship today.</p></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this metric full size"><img src="assets/svaroots/m3.webp" width="620" height="340" alt="Bundle readiness card: 195 complete pairs ready to ship." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Stock you own is not stock you can sell</h3>
+          <p class="cs-define__lead">Sneakers, patches and bundles all sell separately, so every patch sold on its own quietly reduces how many bundles are left to ship.</p>
+          <div class="sv-eq" aria-label="One sneaker plus one patch equals one bundle"><span><b>1</b>sneaker</span><i>+</i><span><b>1</b>patch</span><i>=</i><span><b>1</b>bundle</span></div>
+          <div class="sv-flow" aria-label="From warehouse stock to complete bundles">
+            <div><small>In the warehouse</small><b>1 sneaker + 3 patches</b><span>Everything you own</span></div>
+            <i aria-hidden="true">→</i>
+            <div><small>In stock</small><b>4</b><span>Individual items</span></div>
+            <i aria-hidden="true">→</i>
+            <div class="is-out"><small>Can ship</small><b>1</b><span>Complete bundle</span></div>
+          </div>
+          <p class="cs-define__lead">Four items in stock, one bundle can ship. And the other patches keep selling on their own, so this number moves without anyone touching a bundle. That’s why the operator needs it as a live view, not a checkout rule.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/bundle.webp" width="1210" height="640" alt="Bundle readiness table by size. For IND 9 (UK 8) there are 10 base sneakers and 62 patches, so 10 can ship today. 195 bundles ready to ship in total." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+          <ol class="sv-notes"><li>Sneakers and patches are counted separately.</li><li>“Can ship today” is the smaller of the two counts.</li><li>IND 9 holds 62 patches but only 10 sneakers, so 10 pairs.</li></ol>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Every chart ends in a button</h3>
+          <p class="cs-define__lead">A dashboard that only reports leaves the hard part to the operator. Every insight here carries its action: data, insight and action on one screen.</p>
+          <div class="sv-split">
+            <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/donut.webp" width="650" height="520" alt="Stock breakdown donut chart with active, dead and reserved stock. Dead stock at 23.9 percent, 2 times the healthy threshold, with a Manage button." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+            <dl class="vt-facts"><div><dt>1 Data</dt><dd>The chart shows how big the problem is.</dd></div><div><dt>2 Insight</dt><dd>The line underneath says whether it needs attention.</dd></div><div><dt>3 Action</dt><dd>One button opens the SKUs themselves, already grouped.</dd></div></dl>
+          </div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Fix causes, not symptoms</h3>
+          <p class="cs-define__lead">Shopify’s sell-through report shows how quickly stock sells, by product, variant and SKU. You get a number and nothing to do with it: no reason, no status, no action. Here, reason and status are separate columns, so the operator acts on the cause.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/deadstock.webp" width="1180" height="660" alt="Dead stock management table with SKU, name, units, unit price, reason, status and actions columns." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+          <ol class="sv-notes"><li>Reason comes first: why it stopped selling.</li><li>Status is the triage state, waiting for a decision.</li><li>The response sits on the same row as the reason.</li></ol>
+        </div>
       </section>
 
-      <section class="cs-group" id="solution" data-title="Solution">
-        <img src="assets/svaroots/13.webp" width="1400" height="1479" alt="User flow: structured around how an operator works. Six operational areas plus settings, organised as a tabbed workspace.">
-        <img src="assets/svaroots/14.webp" width="1400" height="1668" alt="Where the new metrics live: patch-to-sneaker ratio (2.4 patches per sneaker), customisation rate (68% of sneakers leave wearing a patch) and bundle readiness (195 pairs ready to ship).">
-        <img src="assets/svaroots/15.webp" width="1400" height="1656" alt="Stock you own is not stock you can sell. Sneakers and patches are counted separately and “can ship today” is the smaller of the two counts.">
-        <img src="assets/svaroots/16.webp" width="1400" height="1981" alt="Every chart ends in a button: data, insight and action on one screen, including the dead stock view with reason and status as separate columns.">
+      <section class="cs-group cs-define" id="iteration" data-phase="ideate" data-title="Process &amp; iteration">
+        <h2 class="cs-about__h">Process &amp; iteration</h2>
+        <p class="cs-define__lead">We got three things wrong first. Each fix came from a specific failure.</p>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Iteration 01: one long page became tabs</h3>
+          <div class="sv-steps">
+            <div><small>Version 1</small><b>Everything stacked vertically</b><span>KPIs, charts, insights and actions on a single page.</span></div>
+            <i aria-hidden="true">→</i>
+            <div class="is-prob"><small>Problem</small><b>Too much scrolling, competing information</b><span>We reviewed the layout with a peer experienced in data visualisation.</span></div>
+            <i aria-hidden="true">→</i>
+            <div><small>Version 2</small><b>Tables and tabs</b><span>Related information within the same workspace.</span></div>
+          </div>
+          <p class="cs-define__lead">More information doesn’t mean better visibility. From scrolling to structure: related information in one workspace, without a longer page.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/it1.webp" width="820" height="790" alt="Inventory management screen with tabs for Inventory, Dead Stock and Bundle Readiness replacing a long scroll." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Iteration 02: fewer visible actions</h3>
+          <p class="cs-define__lead">Tables exposed every action at once. We cut it to two per row, with the rest in an overflow menu.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/it2.webp" width="1150" height="570" alt="Before: every action at once on a dead stock table. After: two actions per row and an overflow menu." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Iteration 03: the dashboard speaks first</h3>
+          <p class="cs-define__lead">The alert sits above revenue with its action attached, so the problem finds the operator.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/it3.webp" width="1160" height="670" alt="The Svaroots dashboard home. A dead stock alert at the top reads: dead stock is 23.9 percent of inventory, 2 times the healthy threshold, with a Review dead stock button, above revenue, orders and traffic charts." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </div>
       </section>
 
-      <section class="cs-group" id="iteration" data-title="Process &amp; iteration">
-        <img src="assets/svaroots/17.webp" width="1400" height="3201" alt="Three things we got wrong first: everything stacked vertically, tables that exposed every action at once, and alerts that did not lead with the problem.">
+      <section class="cs-group cs-define" id="visual" data-phase="ideate" data-title="Visual language">
+        <h2 class="cs-about__h">Visual language</h2>
+        <p class="cs-define__lead">The dashboard borrows the Svaroots brand: earthy craft colours from the brand guideline, Nunito Sans for clear, dense data, and Atma for the brand voice.</p>
+        <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/svaroots/palette.webp" width="1150" height="1090" alt="Typography and brand palette. Nunito Sans for the interface, Atma for the wordmark. Terracotta Red A42100, Indigo Blue 263661, Earthy Green 048419, Harvest Yellow E0B23F, Powder White F5F2EB and Midnight Black 151515." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
       </section>
 
-      <section class="cs-group" id="visual" data-title="Visual language">
-        <img src="assets/svaroots/18.webp" width="1400" height="1429" alt="Design with typography and colour. Earthy craft colours from the brand guideline, Nunito Sans for data and Atma for the brand voice.">
-      </section>
-
-      <section class="cs-group" id="reflection" data-title="Reflection">
-        <img src="assets/svaroots/19.webp" width="1400" height="1487" alt="We built it, not just designed it, and what we’d test with real operators. We started with “What should we put on the dashboard?” and ended with “What decision should this information help someone make?”">
-        <img src="assets/svaroots/20.webp" width="1400" height="828" alt="Thanks for scrolling. Svaroots Ops is an operations dashboard for modular sneakers. Live prototype on Vercel.">
+      <section class="cs-group cs-define" id="reflect" data-phase="reflect" data-title="Reflection">
+        <h2 class="cs-about__h">Reflection</h2>
+        <p class="cs-define__lead">We built it, not just designed it. Seven Figma screens are not seven working screens, and building the prototype forced the details.</p>
+        <p class="vt-note sv-chiplead">What building it forced us to decide</p>
+        <ul class="sv-chips"><li>Navigation</li><li>Date ranges</li><li>Tables</li><li>Actions</li><li>Dashboard states</li><li>Interactions</li></ul>
+        <div class="vt-block">
+          <h3 class="vt-sub">What we’d test with real operators</h3>
+          <p class="cs-define__lead">The tooling question is answered. The human one isn’t: nothing here has met a real warehouse yet.</p>
+          <ol class="vt-refl sv-refl">
+            <li><div><span>Speak with e-commerce operators and warehouse teams.</span></div></li>
+            <li><div><span>How they actually monitor inventory.</span></div></li>
+            <li><div><span>How they define dead stock.</span></div></li>
+            <li><div><span>How they evaluate performance and decide what needs immediate action.</span></div></li>
+            <li><div><span>Whether Bundle Readiness and Customisation Rate are useful day to day.</span></div></li>
+            <li><div><span>Whether a third-party bundle app already surfaces component readiness.</span></div></li>
+            <li><div><span>Pressure-test the dead-stock threshold with someone who has traded a bundle catalogue.</span></div></li>
+          </ol>
+          <p class="vt-callout"><b>The biggest learning.</b>We started with “What should we put on the dashboard?” and ended with “What decision should this information help someone make?” That shift, from displaying data to designing for decisions, was the biggest learning from the project.</p>
+        </div>
       </section>
 
     </main>
+
+    <button class="cs-tldr-btn cs-tldr-fab" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
+    <div class="cs-tldr" id="tldr" role="dialog" aria-modal="true" aria-labelledby="tldr-h" hidden>
+      <div class="cs-tldr__page">
+        <button class="cs-tldr__x" type="button" aria-label="Close TL;DR"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="cs-tldr__kicker">TL;DR</p>
+        <h2 class="cs-tldr__title" id="tldr-h">Svaroots Ops: an operations dashboard for a modular sneaker&nbsp;brand</h2>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Overview</h3>
+            <ol class="cs-tldr__ol">
+              <li>Tested a live Shopify store and found that none of the three numbers a modular brand runs on are reported.</li>
+              <li>Defined the user: one operator, no analyst, so the dashboard has to answer, not just report.</li>
+              <li>Designed the missing metrics inside Inventory and Analytics, each ending in an action.</li>
+              <li>Built it in Figma Make, pushed it to GitHub and shipped it on Vercel.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Problem</h3>
+            <p>A modular brand sells a base sneaker plus swappable patches, which breaks what a standard dashboard assumes:</p>
+            <ul class="cs-tldr__ul">
+              <li>Inventory is two linked stockpiles, and a pair ships only when both are in stock.</li>
+              <li>Shopify runs the bundle calculation but never reports it.</li>
+              <li>One operator with no analyst cannot piece it together by hand.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/svaroots/numbers.webp" width="1200" height="675" alt="Sneakers in boxes with three floating metric cards: 2.4, 68% and 195." decoding="async">
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">The reframe</h3>
+            <p>Instead of asking what to put on the dashboard, we asked:</p>
+            <p class="cs-tldr__quote">What decision should this information help someone make?</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Solution</h3>
+            <p>An operations dashboard where the brand’s three numbers sit beside the standard ones:</p>
+            <ul class="cs-tldr__ul">
+              <li>Patch-to-sneaker ratio, customisation rate and bundle readiness, shown as live views.</li>
+              <li>Every chart ends in a button, so data, insight and action share one screen.</li>
+              <li>The dashboard speaks first: the alert sits above revenue with its action attached.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/svaroots/cover.webp" width="981" height="470" alt="The Svaroots Ops dashboard on a monitor." decoding="async">
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Key design decisions</h3>
+            <ul class="cs-tldr__ul">
+              <li><b>A live view, not a checkout rule:</b> “Can ship today” is the smaller of the sneaker and patch counts.</li>
+              <li><b>Causes, not symptoms:</b> Dead stock shows reason and status as separate columns.</li>
+              <li><b>Fewer visible actions:</b> Two per row, with the rest in an overflow menu.</li>
+              <li><b>Tabs over scrolling:</b> Related information in one workspace instead of a longer page.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Result</h3>
+            <div class="cs-tldr__stats">
+              <p class="cs-tldr__stat"><strong>3</strong><span>Missing metrics designed</span></p>
+              <p class="cs-tldr__stat"><strong>6</strong><span>Operational areas plus settings</span></p>
+              <p class="cs-tldr__stat"><strong>1</strong><span>Live prototype on Vercel</span></p>
+            </div>
+            <p>Shipped as a working prototype. Testing with real operators and warehouse teams remains pending.</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Learnings</h3>
+            <ul class="cs-tldr__ul">
+              <li>Building the prototype forced details that seven Figma screens never did.</li>
+              <li>Designing for decisions matters more than displaying data.</li>
+              <li>The tooling question is answered; whether it works in a real warehouse is not.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <script src="resume.js?v=20261130i"></script>

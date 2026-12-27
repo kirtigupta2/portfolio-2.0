@@ -7,7 +7,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261237a">
-  <link rel="stylesheet" href="case-study.css?v=20261236h">
+  <link rel="stylesheet" href="case-study.css?v=20261238g">
   <link rel="stylesheet" href="alt.css?v=20261231e">
 </head>
 <body class="cs-page">
@@ -31,85 +31,353 @@
     <aside class="cs-toc" id="toc" aria-label="Case study index">
       <p class="cs-toc__label">Index</p>
       <ol>
-        <li><a href="#overview" class="is-active">Overview</a></li>
-        <li><a href="#idea">What Vitta does</a></li>
-        <li><a href="#why">Why</a></li>
-        <li><a href="#need">The need</a></li>
+        <li><a href="#metadata" class="is-active">Project metadata</a></li>
+        <li><a href="#project">Overview</a></li>
+        <li><a href="#findings">Research findings</a></li>
+        <li><a href="#define">Defining the need</a></li>
+        <li><a href="#problem">Problem statement</a></li>
         <li><a href="#behaviour">How Vitta behaves</a></li>
         <li><a href="#interaction">Interaction design</a></li>
-        <li><a href="#meaning">For customers &amp; banks</a></li>
-        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#value">Value</a></li>
+        <li><a href="#reflect">Reflection</a></li>
       </ol>
+      <button class="cs-tldr-btn" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
     </aside>
 
     <main class="cs-main">
       <p class="cs-crumb"><a href="work.html">Work</a> / Vitta</p>
       <h1 class="cs-title">Vitta: An AI banking&nbsp;assistant</h1>
-      <p class="cs-sub">From 12 fields to retype to 6 pre-filled fields to review. Vitta shows customers how a credit card’s benefits fit their spending &amp; saves their progress, so they can return to your application right where you left off.</p>
+      <p class="cs-sub">From 12 fields to retype to 6 pre-filled fields to review. Vitta shows customers how a credit card’s benefits fit their spending &amp; saves their progress, so they can return to their application right where they left off.</p>
 
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>UX Analyst Intern</dd></div>
-        <div><dt>Industry</dt><dd>FinTech / Banking</dd></div>
-        <div><dt>Duration</dt><dd>2 weeks, 2026</dd></div>
-        <div><dt>Platform</dt><dd>Mobile banking app</dd></div>
-        <div><dt>Tools</dt><dd>Figma, FigJam, Figma Make, GitHub</dd></div>
-      </dl>
+      <details class="cs-details" id="metadata" data-title="Project metadata" open>
+        <summary>Project metadata</summary>
+        <dl class="cs-meta cs-meta--cards">
+          <div><dt>Scope</dt><dd>Agentic AI, adaptive interface design, mobile banking&nbsp;app</dd></div>
+          <div><dt>Industry</dt><dd>FinTech / Banking</dd></div>
+          <div><dt>Duration</dt><dd>
+            <div class="dur" role="img" aria-label="Completed in 2 weeks">
+              <div class="dur__row"><span>Internship project</span><b>2&nbsp;weeks</b></div>
+              <div class="dur__bar dur__bar--done"><i style="--w:100%"></i></div>
+            </div>
+          </dd></div>
+          <div><dt>Tools</dt><dd>
+            <ul class="tools">
+              <li><img src="assets/tools/figma.svg" width="16" height="24" alt=""><span>Figma</span></li>
+              <li><img src="assets/tools/figjam.svg" width="22" height="22" alt=""><span>FigJam</span></li>
+              <li><img src="assets/tools/figma.svg" width="16" height="24" alt=""><span>Figma Make</span></li>
+              <li><img src="assets/tools/github.svg" width="22" height="22" alt=""><span>GitHub</span></li>
+            </ul>
+          </dd></div>
+        </dl>
 
-      <!-- Each group is one index entry; the images are the case-study sections, in order -->
-      <section class="cs-group" id="overview" data-title="Overview">
-        <img src="assets/vitta/01.webp" width="1600" height="1005" alt="Vitta cover: Too many cards. Too many questions. A person overwhelmed by credit card offers, surrounded by terms like APR, annual fee and hard inquiry.">
-        <img src="assets/vitta/02.webp" width="1600" height="1072" alt="Project snapshot. Role: UX Analyst Intern. Industry: FinTech / Banking. Duration: 2 weeks. Platform: Mobile banking app. Year: 2026. The brief and my contribution, with a note that this is an independently recreated concept.">
+        <div class="cs-role">
+          <h2>My role</h2>
+          <p>In a four-member team, I mapped competitor journeys and friction points, proposed the agentic architecture, and translated the journey and information architecture into an adaptive UI and interactive prototype.</p>
+          <p class="vt-note">Created during my internship. The work shown is an independently recreated concept and differs from the confidential deliverables produced during the engagement.</p>
+        </div>
+      </details>
+      <img class="cs-cover" src="assets/vitta/cover.webp" width="1360" height="769" alt="A person overwhelmed by credit card offers, surrounded by terms like APR, annual fee and hard inquiry. Too many cards. Too many questions.">
+
+      <section class="cs-group cs-about" id="project" data-title="Overview">
+        <h2 class="cs-about__h">Overview</h2>
+        <div class="cs-about__row">
+          <figure class="vt-pic"><img src="assets/vitta/phone.webp" width="1360" height="763" alt="The Vitta assistant inside a banking app on a phone, surrounded by bank logos" decoding="async"></figure>
+          <div class="cs-about__text">
+            <h3>About the project</h3>
+            <p>Vitta is an AI assistant within a bank’s app that helps existing customers understand their credit card options and move through an application, with clear explanations and control over important actions.</p>
+            <h3>Problem</h3>
+            <p>Choosing a credit card involves more than the application. Customers compare cards, work out what the benefits are worth and then face a long form, and the uncertainty between those steps is where they struggle.</p>
+            <h3>Goal</h3>
+            <p>Explore how agentic AI and an adaptive interface could simplify credit card discovery and application within a banking app, demonstrating a continuous journey for potential banking clients.</p>
+            <h3 class="ov-role">My role</h3>
+            <p class="ov-role">In a four-member team, I mapped competitor journeys and friction points, proposed the agentic architecture, and translated the journey and information architecture into an adaptive UI and interactive prototype.</p>
+            <p class="ov-role vt-note">Created during my internship. The work shown is an independently recreated concept and differs from the confidential deliverables produced during the engagement.</p>
+          </div>
+        </div>
+        <ul class="vt-three" aria-label="What Vitta does, in three moves">
+          <li class="vt-card"><small>01</small><h3>Understand your options</h3><p>Explains recommended cards, their benefits and fees, helping you compare what fits your needs.</p></li>
+          <li class="vt-card"><small>02</small><h3>Review, rather than re-enter</h3><p>Pre-fills information already available in your bank profile, so you can check, correct and complete your details.</p></li>
+          <li class="vt-card"><small>03</small><h3>Stay informed and in control</h3><p>Shows progress, asks for consent before sensitive actions and preserves context if the journey pauses or needs review.</p></li>
+        </ul>
       </section>
 
-      <section class="cs-group" id="idea" data-title="What Vitta does">
-        <img src="assets/vitta/03.webp" width="1600" height="1447" alt="Chapter 1: What does Vitta do?">
-        <img src="assets/vitta/04.webp" width="1600" height="1362" alt="What Vitta does, in three moves.">
+      <section class="cs-group cs-findings" id="findings" data-phase="discover" data-title="Research findings">
+        <h2 class="cs-about__h">Research findings</h2>
+        <p class="cs-define__lead">Before introducing an assistant, we needed to understand where assistance mattered. We asked three questions, and looked at two sides of the experience: what people experience and what banks provide.</p>
+        <ul class="vt-three" aria-label="Research questions">
+          <li class="vt-card"><small>Relevance</small><p>What makes a card feel right for someone?</p></li>
+          <li class="vt-card"><small>Clarity</small><p>What makes its value easier or harder to understand?</p></li>
+          <li class="vt-card"><small>Effort</small><p>Where does unnecessary work enter the journey?</p></li>
+        </ul>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">What people experience</h3>
+          <p class="cs-define__lead">We reviewed public discussions, published surveys and regulatory research to understand where people face issues and where applying for a credit card becomes difficult.</p>
+          <div class="vt-stats">
+            <div class="cs-rf__stat"><strong>67%</strong><p>of new professionals shopping for a card say they are overwhelmed by the number of options.<span class="vt-src">Capgemini, World Retail Banking Report 2025, survey of 8,000 urban customers</span></p></div>
+            <div class="cs-rf__stat"><strong>47%</strong><p>of prospective customers who had already chosen a card abandoned the application midway because of a poor experience.<span class="vt-src">Capgemini, World Retail Banking Report 2025, survey of 8,000 urban customers</span></p></div>
+            <div class="cs-rf__stat"><strong>55%</strong><p>begin a card application but quickly get frustrated trying to track its status.<span class="vt-src">Capgemini, World Retail Banking Report 2025, survey of 8,000 urban customers</span></p></div>
+            <div class="cs-rf__stat"><strong class="vt-t">Too many choices</strong><p>People feel overwhelmed by the number of cards and ask strangers on Reddit to help narrow them down. Purchase APRs, a major cost of credit cards, are often unknown before a card is issued.<span class="vt-src">CFPB, Consumer Credit Card Market Report 2023</span></p></div>
+          </div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">What banks provide</h3>
+          <p class="cs-define__lead">We benchmarked five banking experiences across different markets to understand how applying for a credit card works and where existing experiences leave room for improvement.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the bank benchmark full size"><img src="assets/vitta/bench.webp" width="1200" height="1050" alt="A benchmark of five banks across seven dimensions. Chase, United States; DBS, Singapore; HDFC Bank, India; Deutsche Bank, Germany; Standard Bank, South Africa. Compared on application, approval, verification, card choice, personalisation, reasoning and AI capabilities." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+          <p class="vt-note">In the public flows reviewed, no explanation of why a card fits was found. A walkthrough check is pending. Sources: official websites of Chase, DBS, HDFC Bank, Deutsche Bank and Standard Bank, reviewed in October 2026.</p>
+        </div>
       </section>
 
-      <section class="cs-group" id="why" data-title="Why">
-        <img src="assets/vitta/05.webp" width="1600" height="603" alt="Chapter 2, Why: Before introducing an assistant, we needed to understand where assistance mattered.">
-        <img src="assets/vitta/06.webp" width="1600" height="2074" alt="Why, overview and research: we asked three questions to understand what was creating uncertainty between the steps of a credit card application.">
-        <img src="assets/vitta/07.webp" width="1600" height="2730" alt="Why, people and banks: secondary research on how people choose cards and what banks offer.">
+      <section class="cs-group cs-define" id="define" data-phase="define" data-title="Defining the need">
+        <h2 class="cs-about__h">Defining the need</h2>
+        <p class="cs-define__lead">The research revealed separate frictions with a common need: continuity. What people needed and what existing journeys provided didn’t always meet at the same moments.</p>
+        <ol class="vt-ins">
+          <li><img src="assets/vitta/i1.webp" width="560" height="410" alt="A person comparing many credit cards and wondering which to pick" decoding="async"><small>Insight 1</small><b>Choice exists, but choosing still takes work.</b><p>Banks offer multiple cards, comparison tools and recommendations, yet people still feel overwhelmed by the number of options.</p></li>
+          <li><img src="assets/vitta/i2.webp" width="580" height="370" alt="A person wondering why a personalised card offer was made to them" decoding="async"><small>Insight 2</small><b>Personalisation doesn’t always explain itself.</b><p>Personalised and pre-approved offers appear across the banks, but don’t always show why a card is relevant to the customer.</p></li>
+          <li><img src="assets/vitta/i3.webp" width="520" height="390" alt="A person at a laptop facing details, verification, documents, review and a decision" decoding="async"><small>Insight 3</small><b>Applying still requires effort.</b><p>Application journeys vary across banks, creating friction through multiple steps, verification and unclear status.</p></li>
+          <li><img src="assets/vitta/i4.webp" width="420" height="460" alt="A person surrounded by separate banking features: assistant, personalised screens and finance tools" decoding="async"><small>Insight 4</small><b>AI is present, but fragmented.</b><p>AI already appears across banking experiences, but as separate features rather than one connected journey.</p></li>
+        </ol>
+        <h3 class="vt-sub">Continuity, defined</h3>
+        <ul class="vt-three" aria-label="What continuity means">
+          <li class="vt-card"><small>Of context</small><p>What the customer already told the bank stays known.</p></li>
+          <li class="vt-card"><small>Across people and systems</small><p>Assistant, reviewer and back office work from the same picture.</p></li>
+          <li class="vt-card"><small>Of trust</small><p>The customer always knows where things stand.</p></li>
+        </ul>
       </section>
 
-      <section class="cs-group" id="need" data-title="The need">
-        <img src="assets/vitta/08.webp" width="1600" height="3502" alt="The need: looking across both sides, patterns emerged. Choice exists but choosing still takes work, personalisation does not always explain itself, and applying still requires effort.">
+      <section class="cs-group cs-define cs-problem" id="problem" data-phase="define" data-title="Problem statement">
+        <h2 class="cs-about__h">Problem statement</h2>
+        <div class="cs-problem__box">
+          <p>How might we make the credit card journey simpler, more contextual and easier to navigate? The common need was not more features. It was a journey that never loses its place.</p>
+        </div>
       </section>
 
-      <section class="cs-group" id="behaviour" data-title="How Vitta behaves">
-        <img src="assets/vitta/09.webp" width="1600" height="603" alt="Chapter 4: next, how should Vitta behave?">
-        <img src="assets/vitta/10.webp" width="1600" height="1396" alt="How should Vitta behave?">
-        <img src="assets/vitta/11.webp" width="1600" height="1254" alt="Behaviour rules: turning the layers into explicit rules.">
-        <img src="assets/vitta/12.webp" width="1600" height="2046" alt="Agentic architecture: Customer Verification and Context, Financial Evidence Engine, Credit Decisioning Engine, Offer and Recommendation Engine, and an Authorization and Consent Gate.">
-        <img src="assets/vitta/13.webp" width="1600" height="2680" alt="The five agents: what each one does, from the main controller to the offer and recommendation engine.">
-        <img src="assets/vitta/14.webp" width="1600" height="2034" alt="What stays automated: when the job needs judgement and when it must never vary.">
+      <section class="cs-group cs-define" id="behaviour" data-phase="ideate" data-title="How Vitta behaves">
+        <h2 class="cs-about__h">How Vitta behaves</h2>
+        <p class="cs-define__lead">Vitta’s behaviour needed two layers designed together: what the customer experiences, and the coordination that makes it possible.</p>
+        <div class="vt-layers">
+          <div class="vt-layer"><small>Layer 1: what the customer experiences</small><ul>
+            <li><b>Ask</b><span>Asks in their own words</span></li><li><b>Understand</b><span>Sees clear options and reasons</span></li><li><b>Decide</b><span>Chooses and confirms</span></li><li><b>Track</b><span>Always knows the status</span></li></ul></div>
+          <div class="vt-layer vt-layer--b"><small>Layer 2: the coordination behind it</small><ul>
+            <li><b>Assistant</b><span>Interprets intent and context</span></li><li><b>Eligibility checks</b><span>Uses what the bank already knows</span></li><li><b>Bank systems</b><span>Applications, documents, records</span></li><li><b>Human reviewer</b><span>Steps in when judgement is needed</span></li></ul></div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Rules for how it acts</h3>
+          <p class="cs-define__lead">Those layers became explicit rules: when this happens, Vitta does that, and a named person decides. Behaviour is defined by who acts, who decides and what is remembered at every boundary.</p>
+          <div class="vt-rules" role="table" aria-label="Rules for how Vitta acts">
+            <span role="columnheader">When</span><span role="columnheader">Vitta</span><span role="columnheader">Who decides</span>
+            <div>The customer is eligible</div><div>Pre-fills and asks to confirm</div><div>Customer approves</div>
+            <div>Something is missing</div><div>Asks only for that item</div><div>Customer provides it</div>
+            <div>Confidence is low</div><div>Shows its reasoning and checks</div><div>Customer decides</div>
+            <div>Review is required</div><div>Hands off with the full context</div><div>Bank reviewer decides</div>
+          </div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Agentic architecture</h3>
+          <p class="cs-define__lead">Five AI agents and two automated checks work as one controlled loop: every sensitive step waits for consent, and every decision leaves a record.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the agentic architecture full size"><img src="assets/vitta/arch.webp" width="1570" height="1760" alt="Vitta’s agentic architecture. The customer asks Vitta; an Orchestrator Agent tracks the journey. An Authorization and Consent Gate and Customer Verification and Context run as automated checks, then a Financial Evidence Engine, a Credit Decisioning Engine and an Offer and Recommendation Engine run as AI agents, with human review steps and a Decision Governance Fabric across the whole flow." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">One job each, with clear limits</h3>
+          <p class="cs-define__lead">What each agent does, how it fails safely, and the controls it must always respect.</p>
+          <ul class="vt-agents">
+          <li class="vt-agent"><div class="vt-agent__hd"><small>AI agent</small><b>Orchestrator Agent</b><p>The main controller. Decides what runs next and keeps track of where the customer is.</p></div><div><h4>Key functions</h4><ul><li>Tracks the journey state and decides which step runs next</li><li>Saves progress so a customer can pick up later</li><li>Keeps an event timeline for audit</li></ul></div><div><h4>Edge cases</h4><ul><li>Customer drops off: save progress and allow resume</li><li>Agents disagree: stop the auto-decision and escalate</li></ul></div><div><h4>Controls</h4><ul><li>No hard pull or full application without consent</li><li>No automated approval while checks are incomplete</li></ul></div></li>
+          <li class="vt-agent"><div class="vt-agent__hd"><small>AI agent</small><b>Financial Evidence Engine</b><p>Checks whether the customer has enough income and affordability evidence.</p></div><div><h4>Key functions</h4><ul><li>Infers income from transactions and salary deposits</li><li>Checks affordability: debt, rent, balances, overdrafts</li><li>Falls back to document upload, read with OCR</li></ul></div><div><h4>Edge cases</h4><ul><li>Thin history: lower confidence, ask for documents</li><li>Edited or forged document: send to fraud review</li></ul></div><div><h4>Controls</h4><ul><li>Consent before any transaction analysis</li><li>Sensitive documents stored securely, access logged</li></ul></div></li>
+          <li class="vt-agent"><div class="vt-agent__hd"><small>AI agent</small><b>Credit Decisioning Engine</b><p>Makes the eligibility and underwriting decision, in two modes.</p></div><div><h4>Key functions</h4><ul><li>Prequalifies with a soft check before any application</li><li>Runs the full application after consent, with a hard pull if required</li><li>Decides with limit, APR band and reason codes</li></ul></div><div><h4>Edge cases</h4><ul><li>Credit bureau down: move to pending, retry or review</li><li>No credit file: never guess, use review or an alternative path</li></ul></div><div><h4>Controls</h4><ul><li>Adverse action reasons must be specific</li><li>Applicants notified within required timelines</li></ul></div></li>
+          <li class="vt-agent"><div class="vt-agent__hd"><small>AI agent</small><b>Offer &amp; Recommendation Engine</b><p>Converts the decision into clear card recommendations and offers.</p></div><div><h4>Key functions</h4><ul><li>Ranks cards by eligibility, preference, fees, APR and rewards</li><li>Explains “Why this card?” in plain language</li><li>Shows limits, fees and key disclosures</li></ul></div><div><h4>Edge cases</h4><ul><li>No offers: respectful message and an alternative path</li><li>APR or limit not final: label as subject to approval</li></ul></div><div><h4>Controls</h4><ul><li>Never imply guaranteed approval</li><li>Never expose internal model scores</li></ul></div></li>
+          <li class="vt-agent"><div class="vt-agent__hd vt-agent__hd--dark"><small>AI agent</small><b>Decision Governance Fabric</b><p>The control layer that keeps the platform auditable, explainable and safe.</p></div><div><h4>Key functions</h4><ul><li>Logs every agent action, data source and rule or model version</li><li>Writes explanations for customers, operations and compliance</li><li>Monitors drift, bias, overrides and rule conflicts</li></ul></div><div><h4>Edge cases</h4><ul><li>Audit log missing: block the final automated decision</li><li>Protected-class variable detected: stop model use, trigger review</li></ul></div><div><h4>Controls</h4><ul><li>Decline reasons tied to the factors actually scored</li><li>Records kept for the required periods</li></ul></div></li>
+          </ul>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">What stays automated</h3>
+          <p class="cs-define__lead">Two components are hard controls, not judgement calls. When the job needs judgement, it is an AI agent: it reads messy input, weighs evidence, or explains a result in words. When the job must never vary, it is automated: fixed rules return the same answer every time and leave a record.</p>
+          <div class="vt-auto">
+            <div class="vt-auto__c"><small>Automated</small><b>Customer Verification &amp; Context</b><p>Verifies who the customer is and reuses what the bank already knows. Seen in Moments 1 to 3.</p>
+              <h4>Key functions</h4><ul><li>Loads the profile and pre-fills name, address, phone and email</li><li>Validates name, date of birth, ID number and address</li><li>Runs KYC, CIP and sanctions screening, plus device and session risk checks</li></ul>
+              <h4>Why not an AI agent</h4><ul><li>Identity checks follow fixed rules with fixed outcomes</li><li>Regulators expect the same answer every time, with a record</li><li>When unsure it escalates to step-up verification or compliance review instead of judging</li></ul>
+              <h4>Edge cases</h4><ul><li>Sanctions hit: stop the flow and route to compliance review</li><li>SIM-swap risk: avoid SMS-only verification</li></ul></div>
+            <div class="vt-auto__c"><small>Automated</small><b>Authorization &amp; Consent Gate</b><p>Captures and controls the customer’s consent before sensitive actions. Seen in Moment 3.</p>
+              <h4>Key functions</h4><ul><li>Explains what data will be used and why</li><li>Captures consent for soft pull, hard pull, KYC, transaction analysis, e-sign and terms</li><li>Records text version, timestamp, device and action</li></ul>
+              <h4>Why not an AI agent</h4><ul><li>Consent is a yes or no, never an inference</li><li>An AI must not be able to decide consent was given</li><li>A hard stop is only trustworthy when it is deterministic</li></ul>
+              <h4>Edge cases</h4><ul><li>Consent denied: continue with non-sensitive browsing only</li><li>Consent service fails: block the downstream action</li></ul></div>
+          </div>
+        </div>
       </section>
 
-      <section class="cs-group" id="interaction" data-title="Interaction design">
-        <img src="assets/vitta/15.webp" width="1600" height="560" alt="Chapter 5: next, interaction decisions.">
-        <img src="assets/vitta/16.webp" width="1600" height="1006" alt="Interaction decisions overview, including apply without repeating and be honest about waiting.">
-        <img src="assets/vitta/17.webp" width="1600" height="526" alt="Act 1 divider.">
-        <img src="assets/vitta/18.webp" width="1600" height="1280" alt="Moment 1: needs.">
-        <img src="assets/vitta/19.webp" width="1600" height="1259" alt="Moment 2: reasons.">
-        <img src="assets/vitta/20.webp" width="1600" height="1870" alt="Moment 3: repeating.">
-        <img src="assets/vitta/21.webp" width="1600" height="1939" alt="Moment 4: waiting.">
-        <img src="assets/vitta/22.webp" width="1600" height="1586" alt="Moment 5: context.">
-        <img src="assets/vitta/23.webp" width="1600" height="2053" alt="The full journey at a glance: every screen in order.">
+      <section class="cs-group cs-define" id="interaction" data-phase="ideate" data-title="Interaction design">
+        <h2 class="cs-about__h">Interaction design</h2>
+        <p class="cs-define__lead">We walked the journey as a sequence of moments. Each one shows what the customer faced, what Vitta did, the interface decision and the coordination behind it.</p>
+        <p class="vt-act">Act 1: the successful journey</p>
+        <article class="vt-mom">
+          <div><span class="vt-mom__k">Moment 01</span><h3>Understanding what the customer needs</h3><p class="vt-mom__d">Vitta starts from intent, not a form.</p><dl><dt>The customer</dt><dd>Wants a card, unsure which.</dd><dt>Vitta</dt><dd>Asks one question at a time.</dd><dt>The screen</dt><dd>Chat first. Suggestions only when relevant.</dd><dt>Behind the scenes</dt><dd>Reads profile and eligibility from bank systems.</dd></dl></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this moment full size"><img src="assets/vitta/m1.webp" width="1054" height="662" alt="Two phone screens: the Vitta chat reads the customer’s profile, then builds a recommendation." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+        <article class="vt-mom">
+          <div><span class="vt-mom__k">Moment 02</span><h3>Recommending with reasons</h3><p class="vt-mom__d">Every suggestion shows why it fits.</p><dl><dt>The customer</dt><dd>Too many cards to compare.</dd><dt>Vitta</dt><dd>Narrows to a few and says why.</dd><dt>The screen</dt><dd>The reason sits beside each card.</dd><dt>Behind the scenes</dt><dd>Eligibility checked before anything shows.</dd></dl></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this moment full size"><img src="assets/vitta/m2.webp" width="800" height="790" alt="Two phone screens showing key benefits and recommended cards, with the reason shown and eligibility checked." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+        <article class="vt-mom">
+          <div><span class="vt-mom__k">Moment 03</span><h3>Applying without repeating</h3><p class="vt-mom__d">Known details are pre-filled. The customer just confirms.</p><dl><dt>The customer</dt><dd>Hates retyping what the bank knows.</dd><dt>Vitta</dt><dd>Pre-fills, asks only what is missing.</dd><dt>The screen</dt><dd>One confirm step, consent explicit.</dd><dt>Behind the scenes</dt><dd>Bank records fill the form.</dd></dl></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this moment full size"><img src="assets/vitta/m3.webp" width="1360" height="1000" alt="Without Vitta, 12 fields typed again. With Vitta, 6 fields pre-filled: name, income and address." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+        <p class="vt-act">Act 2: pending review</p>
+        <p class="cs-define__lead">The successful journey showed the opportunity; pending review tested its limits.</p>
+        <article class="vt-mom">
+          <div><span class="vt-mom__k">Moment 04</span><h3>Being honest about waiting</h3><p class="vt-mom__d">When the bank needs time, Vitta says so plainly.</p><dl><dt>The customer</dt><dd>Submitted, but no instant decision.</dd><dt>Vitta</dt><dd>Shows status and keeps next steps open.</dd><dt>The screen</dt><dd>A clear in-review state with a visible next step.</dd><dt>Behind the scenes</dt><dd>A reviewer holds the case; the assistant keeps context ready.</dd></dl></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this moment full size"><img src="assets/vitta/m4.webp" width="1360" height="722" alt="Two phone screens: while the application is in review, the status is always visible; while the customer waits, the next step is shown." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+        <article class="vt-mom">
+          <div><span class="vt-mom__k">Moment 05</span><h3>Resuming with context</h3><p class="vt-mom__d">When the bank responds, the journey resumes where it paused.</p><dl><dt>The customer</dt><dd>Returns after a decision, unsure what changed.</dd><dt>Vitta</dt><dd>Welcomes them back with the outcome and next action.</dd><dt>The screen</dt><dd>Approved state leads straight into card setup.</dd><dt>Behind the scenes</dt><dd>The decision syncs back; saved context reopens the journey.</dd></dl></div>
+          <div class="vt-mom__v"><button type="button" class="" data-zoom data-zoom-pan aria-label="View this moment full size"><img src="assets/vitta/m5.webp" width="1354" height="717" alt="A phone screen congratulating the customer on approval, with one tap to continue." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </article>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">The full journey, at a glance</h3>
+          <p class="cs-define__lead">Every screen in order, so the whole flow is visible. Every boundary defined in the behaviour now has a visible state in the interface.</p>
+          <div class="vt-zoom"><button type="button" class="cs-market__zoom" data-zoom data-zoom-pan aria-label="View the full journey full size"><img src="assets/vitta/journey.webp" width="1360" height="1268" alt="The full Vitta journey in twelve screens: Home, Activate Vitta, Ask Vitta, Building, Key benefits, Recommended, Review details, Consent, Consent checked, In review, Approved and Interim card added." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button></div>
+        </div>
       </section>
 
-      <section class="cs-group" id="meaning" data-title="For customers &amp; banks">
-        <img src="assets/vitta/24.webp" width="1600" height="603" alt="Chapter 6: next, what does it mean for customers and banks?">
-        <img src="assets/vitta/25.webp" width="1600" height="1538" alt="What does it mean for customers and banks?">
-        <img src="assets/vitta/26.webp" width="1600" height="1112" alt="A potential offering for banks: Vitta guides the application, while eligibility, data and reviewers stay as they are.">
-        <img src="assets/vitta/27.webp" width="1600" height="1334" alt="Hooked, as a retrospective lens: using the Hooked model only to read the design afterwards.">
+      <section class="cs-group cs-define" id="value" data-phase="reflect" data-title="Value">
+        <h2 class="cs-about__h">Value</h2>
+        <p class="cs-define__lead">The design decisions became outcomes for both sides, with customer value and bank value side by side. Continuity is the common thread: one journey, two outcomes.</p>
+        <div class="vt-two">
+          <div><h3>For customers: more progress</h3><ul>
+            <li><b>Less effort</b><span>Known details are never asked twice.</span></li>
+            <li><b>Clearer decisions</b><span>Every suggestion comes with a reason.</span></li>
+            <li><b>Keeps its place</b><span>Waiting never means starting over.</span></li></ul></div>
+          <div><h3>For banks: continuity they can offer</h3><ul>
+            <li><b>Fewer drop-offs</b><span>Customers return with context intact.</span></li>
+            <li><b>Better-prepared reviews</b><span>Reviewers get the full picture.</span></li>
+            <li><b>A reusable pattern</b><span>Extends to other products.</span></li></ul></div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">A potential offering for banks</h3>
+          <p class="cs-define__lead">Vitta can be framed as something a bank could adopt: what it is, who it serves and what it needs to work.</p>
+          <div class="vt-stack">
+            <div class="vt-layers2"><div><b>Customer app</b><span>Vitta guides the application.</span></div><i>asks and answers</i><div class="is-on"><b>Vitta continuity layer</b><span>Context, consent, status and handoff.</span></div><i>reads and writes</i><div><b>Bank systems</b><span>Eligibility, data and reviewers stay as they are.</span></div></div>
+            <dl class="vt-facts"><div><dt>What it is</dt><dd>A continuity layer for guided applications.</dd></div><div><dt>Who it serves</dt><dd>Customers mid-journey and the teams who review them.</dd></div><div><dt>What it needs</dt><dd>Access to customer context and a clear handoff to reviewers.</dd></div></dl>
+          </div>
+        </div>
+
+        <div class="vt-block">
+          <h3 class="vt-sub">Looking back through a lens</h3>
+          <p class="cs-define__lead">We used the Hooked model only to read the decisions back, not as a goal. Each question points to something Vitta already did.</p>
+          <ol class="vt-lens">
+            <li><b>Reduce effort</b><span>Where did Vitta remove steps or repeated asks?</span></li>
+            <li><b>Deliver useful value</b><span>What did the customer gain at each moment?</span></li>
+            <li><b>Retain relevant context</b><span>What did Vitta remember so nobody started over?</span></li>
+          </ol>
+          <p class="vt-callout"><b>What we did not aim for.</b>Repeated credit card applications are not the goal. Success is a customer who can pick up where they left off, not one who is pulled back again and again.</p>
+        </div>
       </section>
 
-      <section class="cs-group" id="reflection" data-title="Reflection">
-        <img src="assets/vitta/28.webp" width="1600" height="1058" alt="Reflection and next steps.">
-        <img src="assets/vitta/29.webp" width="1600" height="820" alt="Thanks for reading. Tools: Figma, FigJam, Figma Make, GitHub.">
+      <section class="cs-group cs-ref" id="reflect" data-phase="reflect" data-title="Reflection">
+        <h2 class="cs-about__h">Reflection and next steps</h2>
+        <ol class="vt-refl">
+          <li><div><b>What I learned</b><span>Designing the behaviour mattered as much as the screens. Every pause, handoff and consent moment needed a rule before it needed a layout.</span></div></li>
+          <li><div><b>What I would test next</b><span>Whether showing the reason beside each card builds enough trust for customers to act on it, and whether a clear in-review state reduces drop-off.</span></div></li>
+          <li><div><b>What would need to be true</b><span>Consent-ready customer data, a reviewer handoff that carries full context, and agreed rules for what the AI may and may not decide.</span></div></li>
+        </ol>
+        <p class="cs-define__lead vt-block">Customers get a journey that keeps its place; banks get a pattern for continuity they can offer.</p>
       </section>
-
     </main>
+
+    <button class="cs-tldr-btn cs-tldr-fab" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
+    <div class="cs-tldr" id="tldr" role="dialog" aria-modal="true" aria-labelledby="tldr-h" hidden>
+      <div class="cs-tldr__page">
+        <button class="cs-tldr__x" type="button" aria-label="Close TL;DR"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="cs-tldr__kicker">TL;DR</p>
+        <h2 class="cs-tldr__title" id="tldr-h">Vitta: An AI banking&nbsp;assistant</h2>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Overview</h3>
+            <ol class="cs-tldr__ol">
+              <li>Benchmarked five banks across five markets and reviewed public research on how people choose and apply for credit cards.</li>
+              <li>Found one common need behind four separate frictions: continuity.</li>
+              <li>Defined how an AI assistant should behave through rules for who acts, who decides and what is remembered.</li>
+              <li>Designed a five-moment journey and an interactive prototype.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Problem</h3>
+            <p>Choosing and applying for a credit card leaves customers unsure at every step:</p>
+            <ul class="cs-tldr__ul">
+              <li>Too many options: 67% of new professionals say they feel overwhelmed.</li>
+              <li>Offers rarely explain why a card fits.</li>
+              <li>Applying means repeating details and guessing the status: 47% abandon midway.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/vitta/i1.webp" width="560" height="410" alt="A person comparing many credit cards and wondering which to pick" decoding="async">
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">The reframe</h3>
+            <p>Instead of adding features, we asked:</p>
+            <p class="cs-tldr__quote">What if the journey never lost its place?</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Solution</h3>
+            <p>Designed Vitta, an AI assistant inside the bank’s app that keeps one journey continuous from choosing a card to hearing back.</p>
+            <ul class="cs-tldr__ul">
+              <li>Pre-fills what the bank already knows: 12 fields to retype became 6 to review.</li>
+              <li>Shows the reason beside every recommended card.</li>
+              <li>Saves progress and resumes with context after a bank review.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/vitta/phone.webp" width="1360" height="763" alt="The Vitta assistant inside a banking app on a phone, surrounded by bank logos" decoding="async">
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Key design decisions</h3>
+            <ul class="cs-tldr__ul">
+              <li><b>Rules for every boundary:</b> Behaviour is defined by who acts, who decides and what is remembered.</li>
+              <li><b>Consent as a hard stop:</b> Consent capture and identity checks are automated, not left to an AI agent.</li>
+              <li><b>Reasons, not just results:</b> Every suggestion shows why it fits.</li>
+              <li><b>Honest waiting:</b> A clear in-review state with a visible next step.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Result</h3>
+            <div class="cs-tldr__stats">
+              <p class="cs-tldr__stat"><strong>6</strong><span>Fields to review, down from 12</span></p>
+              <p class="cs-tldr__stat"><strong>5</strong><span>AI agents with clear limits</span></p>
+              <p class="cs-tldr__stat"><strong>5</strong><span>Designed moments</span></p>
+            </div>
+            <p>Concept and interactive prototype developed. Testing with customers and a reviewer handoff with a bank remain pending.</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Learnings</h3>
+            <ul class="cs-tldr__ul">
+              <li>Designing the behaviour mattered as much as the screens.</li>
+              <li>Every pause, handoff and consent moment needs a rule before it needs a layout.</li>
+              <li>Trust in a recommendation is still to be tested: does a reason beside each card make customers act on it?</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <script src="resume.js?v=20261130i"></script>

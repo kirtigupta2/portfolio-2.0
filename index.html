@@ -328,9 +328,12 @@
     PORTFOLIO.projects.forEach(p => grid.append(PORTFOLIO.buildCard(p, tpl)));
     if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(grid); else addEventListener('resize', fitTabs);
     fitTabs();
-    // the speaker beside the greeting says it aloud (where the browser can speak)
+    // the speaker beside the greeting plays the recorded "Khamma ghani"
     (function () { const b = document.getElementById('h2-snd'); if (!b) return;
-      b.addEventListener('click', () => { try { const u = new SpeechSynthesisUtterance('Khamma ghani'); u.lang = 'hi-IN'; u.rate = .85; const off = () => b.classList.remove('is-on'); u.onend = off; u.onerror = off; b.classList.add('is-on'); setTimeout(off, 2500); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }); })();
+      const a = new Audio('assets/khamma-ghani.mp3'); a.preload = 'auto';
+      const off = () => b.classList.remove('is-on');
+      a.addEventListener('ended', off); a.addEventListener('error', off);
+      b.addEventListener('click', () => { try { a.currentTime = 0; b.classList.add('is-on'); const p = a.play(); if (p && p.catch) p.catch(off); } catch (e) { off(); } }); })();
   </script>
   <script src="resume.js?v=20261130i"></script>
   <script src="about-scene.js?v=20261221d"></script>
