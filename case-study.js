@@ -360,3 +360,20 @@
   }, { threshold: 0.5 });
   vids.forEach(function (v) { io.observe(v); });
 })();
+
+
+/* decisions: the two cave clips play side by side, only while on screen */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll(".cs-dec__video"));
+  if (!vids.length) return;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function load(v) { if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; } }
+  if (still || !("IntersectionObserver" in window)) { vids.forEach(function (v) { load(v); v.controls = true; v.loop = false; }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { load(v); v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+  }, { threshold: 0.4 });
+  vids.forEach(function (v) { io.observe(v); });
+})();

@@ -870,9 +870,11 @@
 .cs-map__tag { position: absolute; top: -12px; left: 10px; z-index: 2; padding: 8px 24px; border-radius: 999px; transform: rotate(-6deg); color: #141414; font-size: 14px; line-height: 18px; font-weight: 600; box-shadow: 0 4px 10px rgba(20, 20, 20, .12); }
 .cs-group .cs-map__kid { position: absolute; z-index: 2; left: -8px; bottom: -34px; width: 96px; height: auto; border-radius: 0; background: none; pointer-events: none; display: block; }
 .cs-map__t { margin: 40px 0 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--text); }
-.cs-map__s { margin: 4px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); }
-.cs-map__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-.cs-map__chips li { padding: 4px 14px; border-radius: 999px; background: var(--chip-bg, #DDDDE3); color: var(--chip-fg, #3b3b42); font-size: 14px; line-height: 20px; font-weight: 600; }
+.cs-map__s { margin: 4px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text); text-wrap: pretty; text-wrap: balance; }
+.cs-map__chips { container-type: inline-size; display: flex; flex-wrap: nowrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.cs-map__chips li { padding: 4px 10px; border-radius: 999px; background: var(--chip-bg, #DDDDE3); color: var(--chip-fg, #3b3b42); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+/* both chips of a card always sit on one line: the type shrinks with the card (14px when there is room) */
+@supports (font-size: 1cqi) { .cs-map__chips li { font-size: clamp(8px, calc((100cqi - 6px) / 33.5), 14px); padding: .28em .72em; line-height: 1.43; } }
 @media (max-width: 700px) { .cs-map { margin-top: 40px; } .cs-map__grid { grid-template-columns: 1fr; gap: 40px; } }
 
 /* one "tap / click to enlarge" hint under every picture that opens in the zoom overlay (same look as the journey map) */
@@ -903,3 +905,206 @@
 
 /* "See in detail" under Ideation is a small label */
 .cs-ideas-details > summary { font-size: 12px; line-height: 18px; }
+
+/* Designing the game worlds: character sheets and background concepts, each opens in the shared zoom */
+.cs-worlds { margin-top: 50px; }
+.cs-worlds__t { margin: 28px 0 12px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text); }
+.cs-worlds__zoom { display: block; width: 100%; margin: 0 0 20px; padding: 0; border: 0; background: none; border-radius: 12px; cursor: zoom-in; font: inherit; }
+.cs-worlds__zoom:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 4px; }
+.cs-worlds__zoom img { display: block; width: 100%; height: auto; border-radius: 12px; background: none; }
+@media (max-width: 700px) { .cs-worlds { margin-top: 40px; } }
+
+/* the decisions that shaped Breezy */
+.cs-dec { margin-top: 50px; }
+.cs-dec img { background: none; }
+.cs-dec__feat { margin-top: 24px; padding: 24px; border: 1px solid rgba(20, 20, 20, .12); border-radius: 12px; }
+.cs-dec__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-top: 32px; }
+.cs-dec__mod { min-width: 0; padding-top: 20px; border-top: 1px solid rgba(20, 20, 20, .12); }
+.cs-dec__mod--wide { margin-top: 32px; }
+.cs-dec__head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+.cs-dec__n { flex: none; font-size: 14px; line-height: 24px; font-weight: 600; color: #F2711C; letter-spacing: .04em; }
+.cs-dec__t { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text); }
+.cs-dec__t--feat { font-size: 20px; line-height: 28px; }
+.cs-dec__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin-bottom: 20px; }
+.cs-dec__why--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-dec__mod:not(.cs-dec__mod--wide) .cs-dec__b { margin-bottom: 12px; }
+.cs-dec__b p { margin: 0; font-size: 14px; line-height: 21px; font-weight: 500; color: var(--text); text-wrap: pretty; }
+.cs-dec__k { margin: 0 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cs-dec__b--bad .cs-dec__k { color: #B4412F; }
+.cs-dec__b--final .cs-dec__k { color: #3B6FE8; }
+.cs-dec__cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.cs-dec__cmp--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-dec__fig { margin: 0; min-width: 0; }
+.cs-dec__ba { margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cs-dec__fig--after .cs-dec__ba:not(.cs-dec__ba--ghost) { color: #3B6FE8; }
+.cs-dec__ba--ghost { visibility: hidden; }
+.cs-dec__fig figcaption { margin-top: 8px; font-size: 13px; line-height: 19px; font-weight: 500; color: var(--muted); }
+.cs-dec__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; border-radius: 12px; cursor: zoom-in; font: inherit; overflow: hidden; }
+.cs-dec__zoom:focus-visible { outline: 2px solid #3B6FE8; outline-offset: 4px; }
+.cs-dec__zoom img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.cs-dec__hint { margin-top: 12px; }
+.cs-dec__take { margin: 20px 0 0; font-size: 18px; line-height: 27px; font-weight: 600; color: var(--text); text-wrap: balance; }
+.cs-dec__note { margin: 6px 0 0; font-size: 13px; line-height: 19px; font-weight: 500; color: var(--muted); }
+.cs-dec__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.cs-dec__chars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.cs-dec__firefly { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; }
+.cs-dec__chamki { display: block; width: 72px; height: auto; border-radius: 12px; }
+.cs-dec__cast { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs-dec__cast li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
+.cs-dec__cast img { display: block; width: auto; max-width: 100%; height: 64px; object-fit: contain; }
+.cs-dec__cast b { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); }
+.cs-dec__cast span { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); text-wrap: balance; }
+.cs-dec__trade { margin: 14px 0 0; font-size: 13px; line-height: 19px; font-weight: 500; color: var(--muted); }
+.cs-dec__trade b { font-weight: 600; color: var(--text); margin-right: 6px; }
+.cs-dec__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #1b1830; object-fit: cover; }
+.cs-dec__explored { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.cs-dec__explored .cs-dec__ba { margin: 0; flex: none; }
+.cs-dec__explored ul { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.cs-dec__explored li { display: flex; flex-direction: column; gap: 4px; width: 112px; min-width: 0; }
+.cs-dec__explored img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.cs-dec__explored span { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
+.cs-dec__talk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cs-dec__say { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(20, 20, 20, .12); min-width: 0; }
+.cs-dec__say img { flex: none; width: 72px; height: 72px; object-fit: contain; }
+.cs-dec__say ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.cs-dec__say li { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--text); }
+.cs-dec__say--no li { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.cs-dec__say--yes { border-color: rgba(59, 111, 232, .45); }
+.cs-dec__say--yes .cs-dec__ba { color: #3B6FE8; }
+@media (max-width: 760px) {
+  .cs-dec { margin-top: 40px; }
+  .cs-dec__feat { padding: 16px; }
+  .cs-dec__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cs-dec__mod--wide { margin-top: 8px; }
+  .cs-dec__why, .cs-dec__why--two, .cs-dec__cmp, .cs-dec__talk { grid-template-columns: minmax(0, 1fr); }
+  .cs-dec__cmp--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cs-dec__ba--ghost { display: none; }
+  .cs-dec__explored { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cs-dec__explored li { width: calc((100vw - 76px) / 3); max-width: 112px; }
+  .cs-dec__t--feat { font-size: 18px; line-height: 27px; }
+}
+@media (max-width: 420px) {
+  .cs-dec__cast img { height: 52px; }
+  .cs-dec__fig figcaption { font-size: 12px; line-height: 17px; }
+}
+.cs-dec__firefly { grid-template-columns: 56px minmax(0, 360px); }
+.cs-dec__chamki { width: 56px; }
+
+/* decisions: one reading column per decision, heading then running text, the pictures underneath; no boxes or rules */
+.cs-dec__feat { padding: 0; border: 0; border-radius: 0; margin-top: 32px; }
+.cs-dec__grid { display: block; margin-top: 0; }
+.cs-dec__mod { padding-top: 0; border-top: 0; margin-top: 56px; }
+.cs-dec__mod--wide { margin-top: 56px; }
+.cs-dec__why, .cs-dec__why--two { display: block; margin-bottom: 20px; }
+.cs-dec__why .cs-dec__b, .cs-dec__mod .cs-dec__b { margin: 0 0 14px; max-width: 760px; }
+.cs-dec__b p { font-size: 16px; line-height: 24px; }
+.cs-dec__take, .cs-dec__note, .cs-dec__trade { max-width: 760px; }
+.cs-dec__say { border: 0; padding: 0; border-radius: 0; }
+.cs-dec__say--yes { border: 0; }
+@media (max-width: 760px) {
+  .cs-dec__feat { padding: 0; }
+  .cs-dec__mod, .cs-dec__mod--wide { margin-top: 44px; }
+  .cs-dec__b p { font-size: 15px; line-height: 22px; }
+}
+
+/* decisions: the text on the left, its pictures on the right, side by side with the text they support */
+.cs-dec__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px 64px; align-items: start; }
+.cs-dec__text { min-width: 0; }
+.cs-dec__media { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cs-dec__text .cs-dec__why, .cs-dec__text .cs-dec__why--two { margin-bottom: 0; }
+.cs-dec__media .cs-dec__hint { margin-top: -4px; }
+.cs-dec__media .cs-dec__cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-dec__media .cs-dec__cmp .cs-dec__fig:last-child { grid-column: 1 / -1; }
+.cs-dec__media .cs-dec__cmp--two .cs-dec__fig:last-child { grid-column: auto; }
+.cs-dec__media .cs-dec__pair { margin-top: 0; }
+.cs-dec__media .cs-dec__chars { margin-top: 0; }
+.cs-dec__media .cs-dec__talk { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cs-dec__media .cs-dec__explored { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cs-dec__media .cs-dec__explored li { width: calc((100% - 20px) / 3); }
+.cs-dec__take { margin-top: 20px; }
+@media (max-width: 860px) {
+  .cs-dec__cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cs-dec__media .cs-dec__cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .cs-dec__media .cs-dec__cmp .cs-dec__fig:last-child { grid-column: 1 / -1; }
+  .cs-dec__media .cs-dec__explored li { width: calc((100% - 20px) / 3); max-width: none; }
+}
+
+/* decision 01: the before picture shows both children, so it runs the full width of the picture column; after and the calibration screen share the row below */
+.cs-dec__media .cs-dec__cmp .cs-dec__fig:first-child { grid-column: 1 / -1; }
+.cs-dec__media .cs-dec__cmp .cs-dec__fig:last-child { grid-column: auto; }
+.cs-dec__media .cs-dec__cmp--two .cs-dec__fig:first-child { grid-column: auto; }
+@media (max-width: 860px) { .cs-dec__cols { grid-template-columns: minmax(0, 1fr); } .cs-dec__media { max-width: 440px; } }
+
+/* decision 01: before and after each run the full width of the picture column, the calibration screen sits smaller beneath them */
+.cs-dec__media .cs-dec__cmp:not(.cs-dec__cmp--two) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.cs-dec__media .cs-dec__cmp:not(.cs-dec__cmp--two) .cs-dec__fig:last-child { grid-column: auto; width: 62%; }
+@media (max-width: 860px) { .cs-dec__media .cs-dec__cmp:not(.cs-dec__cmp--two) .cs-dec__fig:last-child { width: 72%; } }
+
+.cs-dec__firefly { display: block; }
+.cs-dec__firefly .cs-dec__zoom { width: 100%; }
+.cs-dec__firefly .cs-dec__zoom { width: 72%; }
+
+/* decisions as rows: each point (initial, what didn't work, final) is its own row, text on the left and its pictures on the right */
+.cs-dec__feat, .cs-dec__mod { margin-top: 56px; }
+.cs-dec__grid { display: block; margin-top: 0; }
+.cs-dec__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px 64px; align-items: center; margin-top: 28px; }
+.cs-dec__row--solo { grid-template-columns: minmax(0, 1fr); }
+.cs-dec__row .cs-dec__text { min-width: 0; max-width: 520px; }
+.cs-dec__row .cs-dec__b { margin: 0; }
+.cs-dec__row .cs-dec__media { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.cs-dec__row .cs-dec__media > :only-child { grid-column: 1 / -1; }
+.cs-dec__row .cs-dec__media > .cs-dec__hint { grid-column: 1 / -1; margin: 0; }
+.cs-dec__row .cs-dec__media > .cs-dec__zoom { grid-column: 1 / -1; }
+.cs-dec__row .cs-dec__fig { margin: 0; min-width: 0; }
+.cs-dec__row .cs-dec__fig figcaption { margin-top: 6px; }
+.cs-dec__row--final .cs-dec__media > .cs-dec__fig:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+.cs-dec__row--final .cs-dec__media > .cs-dec__fig:nth-child(2):nth-last-child(2) { grid-column: 1 / 2; }
+.cs-dec__row .cs-dec__explored { margin: 0; display: block; grid-column: 1 / -1; }
+.cs-dec__row .cs-dec__explored ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cs-dec__row .cs-dec__explored li { width: auto; }
+.cs-dec__row .cs-dec__say { grid-column: 1 / -1; }
+.cs-dec__row .cs-dec__firefly { display: block; }
+.cs-dec__row .cs-dec__cast { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) {
+  .cs-dec__row { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 22px; }
+  .cs-dec__row .cs-dec__media { max-width: 440px; }
+}
+@media (max-width: 760px) { .cs-dec__feat, .cs-dec__mod { margin-top: 44px; } }
+.cs-dec__row { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 16px 64px; margin-top: 20px; }
+.cs-dec__row--solo { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+.cs-dec__row .cs-dec__media { max-width: 340px; }
+.cs-dec__row .cs-dec__fig figcaption { font-size: 12px; line-height: 17px; }
+.cs-dec__row .cs-dec__cast img { height: 52px; }
+.cs-dec__row .cs-dec__cast b { font-size: 12px; }
+.cs-dec__row .cs-dec__cast span { font-size: 11px; line-height: 14px; }
+.cs-dec__row--final .cs-dec__media > .cs-dec__fig { grid-column: auto !important; }
+.cs-dec__row .cs-dec__media > .cs-dec__fig:only-of-type { grid-column: 1 / -1 !important; }
+/* decisions: labels read as normal running text, pictures a little smaller */
+.cs-dec__k, .cs-dec__ba { text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+.cs-dec__row { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
+.cs-dec__row--solo { grid-template-columns: minmax(0, 1fr); }
+.cs-dec__row .cs-dec__media { max-width: 280px; }
+@media (max-width: 860px) { .cs-dec__row .cs-dec__media { max-width: 320px; } }
+.cs-dec__row--final .cs-dec__media > .cs-dec__fig:only-of-type, .cs-dec__row--final .cs-dec__media > .cs-dec__fig:first-child:nth-last-child(2) { grid-column: 1 / -1 !important; }
+.cs-dec__row .cs-dec__firefly .cs-dec__zoom { width: 100%; }
+.cs-dec__row .cs-dec__say { align-items: flex-start; }
+
+/* decision 5: the wording is shown as overlapping, slightly tilted chips */
+.cs-dec__row .cs-dec__say { display: block; padding: 0; }
+.cs-dec__chipbox .cs-dec__ba { margin: 0 0 10px; }
+.cs-dec__chips { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; padding: 6px 12px 10px 0; list-style: none; }
+.cs-dec__chips li { position: relative; margin: 0; padding: 7px 16px 8px; border: 2px solid #3B6FE8; border-radius: 999px; background: #fff; color: #14233f; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; max-width: 100%; box-shadow: 0 4px 10px rgba(20, 40, 90, .10); text-decoration: none; }
+.cs-dec__chips li:nth-child(1) { transform: rotate(-2deg); z-index: 1; background: #68C0EC; border-color: #F5C842; color: #fff; }
+.cs-dec__chips li:nth-child(2) { transform: rotate(1.5deg); z-index: 2; margin: -6px 0 0 34px; }
+.cs-dec__chips li:nth-child(3) { transform: rotate(-1deg); z-index: 1; margin: 6px 0 0 6px; background: #E3F4FD; }
+.cs-dec__say--no .cs-dec__chips li { text-decoration: line-through; text-decoration-thickness: 1px; }
+.cs-dec__say--yes .cs-dec__chips li:nth-child(3) { background: #68C0EC; border-color: #F5C842; color: #fff; }
+@media (max-width: 420px) { .cs-dec__chips li { font-size: 12px; padding: 6px 12px 7px; white-space: normal; } .cs-dec__chips li:nth-child(2) { margin-left: 18px; } }
+.cs-dec__chips li:nth-child(2) { margin-left: 18px; }
+.cs-dec__say--no .cs-dec__chips li:nth-child(1) { background: #E3F4FD; border-color: #3B6FE8; color: #14233f; }
+@media (max-width: 860px) { .cs-dec__chips li { white-space: normal; } }
+.cs-dec__row .cs-dec__cast { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.cs-dec__row .cs-dec__cast img { height: 72px; }
+.cs-dec__row .cs-dec__cast b { font-size: 13px; line-height: 18px; }
