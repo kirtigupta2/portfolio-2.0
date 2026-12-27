@@ -1259,3 +1259,31 @@
 @media (max-width: 760px) { .cs-tldr__vids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 /* Result: only the three numbers stay centred; the sentence under them is left aligned */
 .cs-tldr__row--solo .cs-tldr__stats + p { max-width: none; margin-left: 0; margin-right: 0; text-align: left; }
+/* phones: the TL;DR button runs the full width, from the left margin up to the back-to-top arrow */
+@media (max-width: 700px) { html.cs-scrolled .cs-tldr-fab { left: 16px; right: 76px; width: auto; justify-content: center; } }
+/* TL;DR: the card ends clearly, rounded at the bottom with the blurred page showing under it */
+.cs-tldr__page { min-height: 0; border-radius: 16px; margin-bottom: clamp(14px, 5vh, 46px); padding-bottom: 56px; }
+.cs-tldr::after { content: ""; display: block; height: 1px; }
+@media (max-width: 760px) { .cs-tldr__page { border-radius: 14px; padding-bottom: 36px; } }
+/* Result: the three numbers always sit in one row; on phones they are smaller */
+.cs-tldr__stats { flex-wrap: nowrap; justify-content: center; }
+@media (max-width: 760px) {
+  .cs-tldr__row--solo .cs-tldr__stats { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; max-width: none; margin: 8px 0 18px; }
+  .cs-tldr__stats .cs-tldr__stat { flex: 1 1 0; min-width: 0; }
+  .cs-tldr__stat strong { font-size: 30px; line-height: 34px; }
+  .cs-tldr__stat span { font-size: 11px; line-height: 15px; overflow-wrap: break-word; }
+}
+@media (max-width: 360px) { .cs-tldr__stat strong { font-size: 26px; line-height: 30px; } .cs-tldr__stat span { font-size: 10px; line-height: 14px; } }
+/* phones: the picture in the TL;DR problem section is smaller */
+@media (max-width: 760px) { .cs-tldr__img[src*="problem-2"] { width: 62%; max-width: 230px; } }
+/* decisions on phones: every picture block is centred and a little smaller */
+@media (max-width: 860px) {
+  .cs-group .cs-dec__row .cs-dec__media { max-width: 210px; margin-left: auto; margin-right: auto; align-items: center; }
+  .cs-group .cs-dec__row .cs-dec__media:has(.cs-dec__fig) { max-width: 230px; }
+  .cs-group .cs-dec__row .cs-dec__media:has(.cs-dec__cast) { max-width: 250px; }
+  .cs-group .cs-dec__row .cs-dec__media:has(.cs-dec__video) { max-width: 230px; }
+  .cs-group .cs-dec__row .cs-dec__media > *, .cs-group .cs-dec__row .cs-dec__media .cs-dec__fig { width: 100%; }
+  .cs-group .cs-dec__row .cs-dec__media .cs-dec__fig, .cs-group .cs-dec__row .cs-dec__media figcaption, .cs-group .cs-dec__row .cs-dec__hint { text-align: center; }
+  .cs-group .cs-dec__row .cs-dec__media .cs-dec__fig img { margin-left: auto; margin-right: auto; }
+  .cs-group .cs-dec__row .cs-dec__media .cs-dec__explored, .cs-group .cs-dec__row .cs-dec__media .cs-dec__chars, .cs-group .cs-dec__row .cs-dec__media .cs-dec__pair { justify-content: center; align-items: center; }
+}
