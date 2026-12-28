@@ -26,7 +26,7 @@
   const sc = $('#pk-scatter');
   const SRC = [["📄","Google Doc","'good prompts v3'","#e0e7ff","12%","20%","-6deg"],["💬","Slack thread","from last sprint","#fae8ff","80%","16%","5deg"],["🕘","ChatGPT history","scroll, scroll, scroll","#d1fae5","14%","78%","4deg"],["📝","Notion page","half finished","#fef3c7","84%","80%","-5deg"],["✉️","Teammate's DM","'can you send that one?'","#ffe4e6","48%","10%","3deg"],["🧠","Memory","roughly what worked","#ede9fe","50%","90%","-3deg"],["🗒️","Sticky note","on the monitor","#ccfbf1","88%","48%","7deg"]];
   if (sc) {
-    SRC.forEach((s, i) => { const d = document.createElement('div'); d.className = 'pk-chip';
+    SRC.forEach((s, i) => { const d = document.createElement('div'); d.className = 'pk-chip'; d.dataset.k = i;
       d.style.cssText = '--i:' + i + ';--c:' + s[3] + ';--x:' + s[4] + ';--y:' + s[5] + ';--r:' + s[6];
       d.innerHTML = '<span class="pk-ic">' + s[0] + '</span><div>' + s[1] + '<small>' + s[2] + '</small></div>'; sc.appendChild(d); });
     $$('[data-sc]').forEach(b => b.addEventListener('click', () => { $$('[data-sc]').forEach(x => x.setAttribute('aria-pressed', x === b)); sc.classList.toggle('pk-tidy', b.dataset.sc === '1'); }));

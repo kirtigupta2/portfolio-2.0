@@ -1863,7 +1863,7 @@
 .cs--pk .pk-about + .pk-brief-h { margin: 50px 0 16px; }
 .cs--pk .pk-brief-h + .pk-hd { margin-top: 0; }
 /* the Brief heading now follows the calculator: same 50px section gap above it */
-.cs--pk .pk-calc + .pk-brief-h { margin: 50px 0 16px; }
+.cs--pk .pk-calc ~ .pk-brief-h { margin: 50px 0 16px; }
 /* comparison table: the three yes/no columns and their headings are centred, the library names stay left */
 .cs--pk .pk-mx-row > :nth-child(n+2) { text-align: center; }
 .cs--pk .pk-mx-row > .pk-c { justify-content: center; }
@@ -1943,3 +1943,30 @@
 .cs-tldr__res span { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
 .cs-tldr__res i { font-style: normal; }
 @media (max-width: 560px) { .cs-tldr__calc { grid-template-columns: minmax(0, 1fr); } }
+/* Impact calculator on phones: one column (the two-column rule above kept a 300px result card and squeezed the sliders), smaller text and result */
+@media (max-width: 760px) {
+  .cs--pk .pk-calc { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 16px; }
+  .cs--pk .pk-sl { gap: 12px; }
+  .cs--pk .pk-sl label { gap: 6px; font-size: 14px; line-height: 20px; }
+  .cs--pk .pk-est { margin-top: 0; font-size: 13px; line-height: 18px; }
+  .cs--pk .pk-res { padding: 14px 12px; border-radius: 14px; }
+  .cs--pk .pk-res b { font-size: 52px; margin: 4px 0 0; }
+  .cs--pk .pk-res p { font-size: 14px; line-height: 20px; }
+  .cs--pk .pk-days { margin-top: 10px; gap: 4px; }
+  .cs--pk .pk-days i { width: 16px; height: 20px; }
+}
+/* My role now follows the impact calculator on phones: give it room above */
+@media (max-width: 700px) { .cs--pk .cs-about > .pk-calc ~ h3.pk-hd.ov-role { margin-top: 32px; } }
+
+/* the problem: on phones the notes keep clear of the "Write a prompt" box (3 above it, 3 below, the sticky note beside the top group) */
+@media (max-width: 640px) {
+  .cs--pk .pk-scatter .pk-chip[data-k="0"] { --x: 30% !important; --y: 8% !important; }
+  .cs--pk .pk-scatter .pk-chip[data-k="1"] { --x: 74% !important; --y: 15% !important; }
+  .cs--pk .pk-scatter .pk-chip[data-k="4"] { --x: 40% !important; --y: 23% !important; }
+  .cs--pk .pk-scatter .pk-chip[data-k="6"] { --x: 76% !important; --y: 31% !important; }
+  .cs--pk .pk-scatter .pk-chip[data-k="2"] { --x: 28% !important; --y: 71% !important; }
+  .cs--pk .pk-scatter .pk-chip[data-k="3"] { --x: 74% !important; --y: 79% !important; }
+  .cs--pk .pk-scatter .pk-chip[data-k="5"] { --x: 44% !important; --y: 89% !important; }
+}
+/* the prototype picture on phones and tablets: show the whole screen, not a crop of its middle */
+@media (max-width: 900px) { .cs-laptop--wide .cs-laptop__screen { aspect-ratio: 1887 / 989; } }
