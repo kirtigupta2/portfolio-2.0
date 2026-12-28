@@ -1856,9 +1856,90 @@
 /* PromptKit metadata at tablet widths: two cards per row so none is squeezed, and the timeline never wraps */
 .cs--pk .dur__row span, .cs--pk .dur__row b { white-space: nowrap; }
 /* PromptKit metadata: always one row on anything wider than a phone. Scope and Team stay small, Timeline gets just enough room for "Completed 5.7 weeks" on one line, Tools takes the rest */
-@media (min-width: 701px) { .cs--pk .cs-meta--cards { grid-template-columns: minmax(0, .7fr) minmax(0, .7fr) minmax(176px, 1.05fr) minmax(0, 1.75fr); gap: 12px; } .cs--pk .cs-meta--cards > div { padding: 12px 12px 14px; } }
+@media (min-width: 701px) { .cs--pk .cs-meta--cards { grid-template-columns: minmax(0, 1.05fr) minmax(0, .6fr) minmax(176px, 1.05fr) minmax(0, 1.75fr); gap: 12px; } .cs--pk .cs-meta--cards > div { padding: 12px 12px 14px; } }
 /* a clear gap between the video and the Overview heading under it */
 .cs--pk .pk-cover + .cs-about__h { margin-top: 32px; }
 /* "Brief" heading: same size, colour and spacing as the section headings (The problem, Research ...) */
 .cs--pk .pk-about + .pk-brief-h { margin: 50px 0 16px; }
 .cs--pk .pk-brief-h + .pk-hd { margin-top: 0; }
+/* the Brief heading now follows the calculator: same 50px section gap above it */
+.cs--pk .pk-calc + .pk-brief-h { margin: 50px 0 16px; }
+/* comparison table: the three yes/no columns and their headings are centred, the library names stay left */
+.cs--pk .pk-mx-row > :nth-child(n+2) { text-align: center; }
+.cs--pk .pk-mx-row > .pk-c { justify-content: center; }
+.cs--pk .pk-sub-h { margin-bottom: 10px; }
+
+/* ideation cards: a 2 by 3 grid on wider screens (no arrows), a small swipeable row on phones like the Breezy ideation cards */
+.cs--pk .pk-sb-track { display: grid; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; gap: 28px 20px; overflow: visible; scroll-snap-type: none; padding: 0; margin-top: 24px; }
+@media (max-width: 700px) {
+  .cs--pk .pk-sb-track { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin-left: -16px; margin-right: -16px; padding: 4px 16px 12px; scroll-padding-left: 16px; scrollbar-width: none; }
+  .cs--pk .pk-sb-track::-webkit-scrollbar { display: none; }
+  .cs--pk .pk-sb-card { flex: 0 0 min(72vw, 264px); scroll-snap-align: start; gap: 8px; }
+  .cs--pk .pk-sb-card .pk-pic { padding: 6px; border-radius: 10px; }
+  .cs--pk .pk-sb-card h4 { font-size: 15px; line-height: 21px; }
+  .cs--pk .pk-sb-card p { font-size: 13px; line-height: 19px; }
+  .cs--pk .pk-sb-card .pk-pros span { font-size: 11.5px; padding: 2px 8px; }
+}
+
+/* brainstorm board: dropped ideas on the left (greyed out, tagged "Dropped" in the top right corner), kept ideas on the right in colour, no dividers */
+.cs--pk .pk-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cs--pk .pk-notes-col { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-content: start; }
+.cs--pk .pk-notes-wrap .pk-note { min-height: 64px; }
+.cs--pk .pk-notes-wrap .pk-note.pk-cut { filter: grayscale(1); opacity: .6; box-shadow: none; }
+.cs--pk .pk-notes-wrap .pk-note.pk-cut small { padding-right: 56px; }
+.cs--pk .pk-notes-wrap .pk-note.pk-cut::after { content: "Dropped"; position: absolute; left: auto; right: 8px; top: 8px; height: auto; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.85); color: #5b5660; transform: none; opacity: 1; font-size: 10.5px; line-height: 15px; font-weight: 600; }
+@media (max-width: 700px) { .cs--pk .pk-notes { gap: 14px; } .cs--pk .pk-notes-wrap { padding: 16px; } .cs--pk .pk-notes-col { gap: 8px; } .cs--pk .pk-notes-wrap .pk-note { padding: 9px 10px; min-height: 58px; } }
+
+/* ideation pros and cons: the case study chip, grey with black medium text, and a small green tick or red cross */
+.cs--pk .pk-sb-card .pk-pros { gap: 8px; }
+.cs--pk .pk-sb-card .pk-pros span.pk-y, .cs--pk .pk-sb-card .pk-pros span.pk-n { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #ECECF3; color: var(--text); font-size: 14px; line-height: 20px; font-weight: 500; }
+.cs--pk .pk-sb-card .pk-pros .pk-y svg { color: #1F9D55; }
+.cs--pk .pk-sb-card .pk-pros .pk-n svg { color: #D92D20; }
+@media (max-width: 700px) { .cs--pk .pk-sb-card .pk-pros span.pk-y, .cs--pk .pk-sb-card .pk-pros span.pk-n { font-size: 12px; line-height: 17px; padding: 3px 9px; gap: 5px; } .cs--pk .pk-sb-card .pk-pros span svg { width: 11px; height: 11px; } }
+.cs--pk .pk-notes-foot b { margin-left: auto; }
+/* iteration change lists: numbered 1, 2, 3, 4 instead of a plus sign */
+.cs--pk .pk-chg { counter-reset: chg; }
+.cs--pk .pk-chg li { counter-increment: chg; }
+.cs--pk .pk-chg li::before { content: counter(chg); }
+
+/* iterations: all four versions at once in a 2 by 2 grid, the image first and the points under it */
+.cs--pk .pk-it-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; margin-top: 24px; }
+.cs--pk .pk-it-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cs--pk .pk-it-card small { font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--pk-accent); }
+.cs--pk .pk-it-card h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.cs--pk .pk-it-card .pk-shot img { aspect-ratio: 16 / 9.2; object-fit: cover; object-position: top left; }
+.cs--pk .pk-it-card > p { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.cs--pk .pk-it-card .pk-chg { margin: 0; padding: 10px 0 0; gap: 6px; }
+.cs--pk .pk-it-card .pk-chg li { font-size: 14px; line-height: 20px; gap: 8px; }
+.cs--pk .pk-it-card .pk-chg li::before { width: 18px; height: 18px; font-size: 11.5px; margin-top: 1px; }
+@media (max-width: 700px) { .cs--pk .pk-it-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* reflection: four lessons, so a 2 by 2 grid on wider screens */
+@media (min-width: 761px) { .cs--pk .pk-learn { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Structure is now part of Ideation: its headline follows the ideation cards with the usual section gap */
+.cs--pk .pk-hd--part { margin-top: 50px; }
+
+/* TL;DR, Solution: the opening video, then the six flows in a 2 by 3 grid, each with its label (kept small) */
+.cs-tldr__more { grid-column: 1 / -1; display: grid; gap: 22px; margin-top: 18px; min-width: 0; justify-items: center; }
+.cs-tldr__demo { width: 100%; max-width: 460px; min-width: 0; }
+.cs-tldr__more .pk-frame { border-radius: 12px; overflow: hidden; background: #f7f7f9; position: relative; box-shadow: 0 14px 34px -22px rgba(60,30,120,.35); }
+.cs-tldr__more .pk-frame iframe { display: block; width: 100%; border: 0; aspect-ratio: 1522 / 862; pointer-events: none; }
+.cs-tldr__flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; align-items: start; width: 100%; max-width: 680px; }
+.cs-tldr__flows figure { margin: 0; min-width: 0; }
+.cs-tldr__flows figcaption { margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.cs-tldr__flows figcaption span { margin-right: 8px; color: #7C3AED; font-weight: 600; }
+.cs-tldr__more .cs-map__play { right: 8px; bottom: 8px; width: 32px; height: 32px; }
+.cs-tldr__more .cs-map__play svg { width: 16px; height: 16px; }
+@media (max-width: 700px) { .cs-tldr__flows { grid-template-columns: minmax(0, 1fr); max-width: 420px; } }
+/* TL;DR, Result: the time-saved estimate with its three sliders, kept compact */
+.cs-tldr__calc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 16px; align-items: center; max-width: 620px; margin: 14px auto 0; padding: 14px 16px; border-radius: 12px; background: rgba(124,58,237,.045); border: 1px solid #ece8f3; }
+.cs-tldr__calc .pk-sl { display: grid; gap: 10px; }
+.cs-tldr__calc .pk-sl label { display: grid; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.cs-tldr__calc .pk-sl label span { display: flex; justify-content: space-between; gap: 10px; }
+.cs-tldr__calc .pk-sl label output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cs-tldr__res { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 12px 10px; border-radius: 10px; background: #fff; border: 1px solid #ece8f3; }
+.cs-tldr__res small { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.cs-tldr__res b { font-size: 44px; line-height: 48px; font-weight: 600; color: #7C3AED; font-variant-numeric: tabular-nums; }
+.cs-tldr__res span { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.cs-tldr__res i { font-style: normal; }
+@media (max-width: 560px) { .cs-tldr__calc { grid-template-columns: minmax(0, 1fr); } }

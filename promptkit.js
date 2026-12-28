@@ -32,22 +32,6 @@
     $$('[data-sc]').forEach(b => b.addEventListener('click', () => { $$('[data-sc]').forEach(x => x.setAttribute('aria-pressed', x === b)); sc.classList.toggle('pk-tidy', b.dataset.sc === '1'); }));
   }
 
-  // ideation storyboard
-  const tr = $('#pk-sbTrack'), cards = $$('.pk-sb-card', tr || root);
-  if (tr && cards.length) {
-    const per = () => innerWidth <= 640 ? 1 : 2;
-    const step = () => cards[0].getBoundingClientRect().width + 20;
-    const upd = () => { const i = Math.round(tr.scrollLeft / step()), p = per(), last = Math.min(cards.length, i + p);
-      $('#pk-sbCt').textContent = (p > 1 ? (i + 1) + '–' + last : (i + 1)) + ' / ' + cards.length;
-      $('#pk-sbBar').style.width = (last / cards.length * 100) + '%';
-      $('#pk-sbPrev').disabled = i <= 0; $('#pk-sbNext').disabled = last >= cards.length; };
-    const go = d => tr.scrollBy({ left: d * step() * per(), behavior: reduce ? 'auto' : 'smooth' });
-    $('#pk-sbPrev').addEventListener('click', () => go(-1)); $('#pk-sbNext').addEventListener('click', () => go(1));
-    tr.addEventListener('scroll', () => requestAnimationFrame(upd));
-    tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    addEventListener('resize', upd); upd();
-  }
-
   // structure: the brainstorm notes, struck through when cut from the final library
   const NT = [
     ['Interview Guide',0,1,'User Research'],['Survey Design',0,1,'User Research'],['Competitor Analysis',1,1,'User Research'],['Research Synthesis',1,1,'User Research'],
@@ -63,20 +47,13 @@
   ];
   const nE = $('#pk-notes'), nW = $('#pk-notesWrap');
   if (nE && nW) {
+    // dropped ideas on the left, kept ideas on the right
+    const drop = document.createElement('div'), keep = document.createElement('div');
+    drop.className = 'pk-notes-col pk-notes-col--drop'; keep.className = 'pk-notes-col pk-notes-col--keep'; nE.append(drop, keep);
     NT.forEach((n, k) => { const d = document.createElement('div'); d.className = 'pk-note pk-cat' + n[2] + (n[1] ? '' : ' pk-cut');
       const r = ((k * 29) % 3) - 1; d.style.cssText = '--rot:' + (r * .5) + 'deg;--k:' + k;
-      d.innerHTML = '<small></small><span></span>'; d.firstChild.textContent = n[3]; d.lastChild.textContent = n[0]; nE.appendChild(d); });
-    const kept = NT.filter(x => x[1]).length;
-    $$('[data-nt]').forEach(b => b.addEventListener('click', () => { $$('[data-nt]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      const a = b.dataset.nt === '1'; nW.classList.toggle('pk-after', a);
-      $('#pk-notesTitle').innerHTML = a ? 'Final library <em>' + kept + ' prompts, 9 stages</em>' : 'Brainstorm <em>39 ideas across 10 stages</em>';
-      $('#pk-notesHint').textContent = a ? 'Information Architecture folded in. Every stage gets 1–2 prompts to start.' : 'Struck-through = cut from the final library';
-      $('#pk-notesCount').textContent = (a ? kept : NT.length) + ' ideas'; }));
+      d.innerHTML = '<small></small><span></span>'; d.firstChild.textContent = n[3]; d.lastChild.textContent = n[0]; (n[1] ? keep : drop).appendChild(d); });
   }
-
-  // iterations: one panel at a time
-  const tabs = $$('#pk-itTabs [role="tab"]'), panels = $$('#pk-itPanels [role="tabpanel"]');
-  tabs.forEach((t, i) => t.addEventListener('click', () => { tabs.forEach((x, j) => x.setAttribute('aria-selected', j === i)); panels.forEach((p, j) => { p.hidden = j !== i; }); }));
 
   // impact: the time-saved estimate
   const iD = $('#pk-iD'), iP = $('#pk-iP'), iM = $('#pk-iM');
@@ -89,4 +66,15 @@
       const dv = $('#pk-daysVis'), n = Math.min(days, 40); if (dv.children.length !== n) dv.innerHTML = new Array(n + 1).join('<i></i>'); };
     [iD, iP, iM].forEach(r => r.addEventListener('input', calc)); calc();
   }
+
+  // the same estimate inside the TL;DR
+  $$('[data-tlcalc]').forEach(box => {
+    const g = k => $('[data-i="' + k + '"]', box), o = k => $('[data-o="' + k + '"]', box);
+    const rs = ['d', 'p', 'm'].map(g);
+    const run = () => { rs.forEach(r => r.style.setProperty('--pk-p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
+      ['d', 'p', 'm'].forEach(k => { o(k).textContent = g(k).value; });
+      const h = g('d').value * g('p').value * g('m').value * 4.33 / 60;
+      o('h').textContent = Math.round(h); o('days').textContent = Math.round(h / 8); };
+    rs.forEach(r => r.addEventListener('input', run)); run();
+  });
 })();
