@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>PromptKit: Pick. Customize. Copy.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pg:#ecebf5;--tx:#1f2340;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#14131f;--tx:#e9e8f5}}
+:root[data-theme="dark"]{--pg:#14131f;--tx:#e9e8f5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6fb;color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:0}
+#wrap{position:relative;width:100%;max-width:1522px;margin:0 auto;overflow:hidden;border-radius:0;box-shadow:none}
+#stage{position:absolute;left:0;top:0;width:1522px;height:960px;transform-origin:0 0;background:#f6f6fb;overflow:hidden;color:#1f2340;font-size:14px}
+#cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#side{position:absolute;left:0;top:0;width:240px;height:960px;background:#fff;border-right:1px solid #e7e8f0;padding:18px 12px}
+.logo{display:flex;gap:10px;align-items:center;padding:0 6px 18px;border-bottom:1px solid #eef}
+.lg{width:34px;height:34px;border-radius:10px;background:#f1ecff;display:grid;place-items:center}.lg i{width:9px;height:9px;border-radius:50%;background:#4b2bd0}
+.logo b{display:block;font-size:14px}.logo small{font-size:10.5px;color:#6b7085}
+.sh{font-size:10.5px;letter-spacing:.08em;color:#6b7085;margin:20px 8px 8px;font-weight:600}
+.it{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:8px;color:#454a63;font-size:13px;margin-bottom:2px}
+.it .ic{width:14px;height:14px;border:1.5px solid #7a7f96;border-radius:4px;flex:none}
+.it em{margin-left:auto;font-style:normal;font-size:11px;color:#8b90a5}
+.it.act{background:#efe9ff;color:#4b2bd0;font-weight:600}.it.act .ic{border-color:#4b2bd0}
+.demo-ico{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.it .demo-ico{color:#7a7f96}.it.act .demo-ico{color:#4b2bd0}
+.quick-ico{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#f1ecff;color:#7b4fe0;flex:none}.qc:nth-child(2) .quick-ico{background:#e3f7ea;color:#1f7a46}.qc:nth-child(3) .quick-ico{background:#ece6ff;color:#5b35c8}.qc:nth-child(4) .quick-ico{background:#fff1c9;color:#8a5a00}
+.brand-ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1f2340;color:#fff;font-size:10px;font-weight:700;flex:none}.brand-ico.claude{background:#f3e2d5;color:#8b5138}.brand-ico.gemini{background:#e7efff;color:#3865d6}.brand-ico.perplexity{background:#dff7f3;color:#0f7a6b}.brand-ico.figma{background:#fce7f3;color:#b0235c}
+#top{position:absolute;left:240px;right:0;top:0;height:56px;background:#fff;border-bottom:1px solid #e7e8f0;display:flex;align-items:center;padding:0 24px;gap:24px}
+#top .sr{margin:0 auto;width:420px;height:34px;border-radius:17px;background:#f1f1f7;display:flex;align-items:center;padding:0 16px;color:#80859b;font-size:13px}
+.sv{border:1px solid #e1e2ee;border-radius:10px;height:32px;padding:0 14px;display:flex;align-items:center;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d99a73,#7a4a3a)}
+#main{position:absolute;left:240px;top:56px;right:0;bottom:0;overflow:hidden}
+.layer{position:absolute;inset:0;transition:opacity .45s ease}
+#lib{padding:22px 24px;opacity:1}#lib.off{opacity:0}
+#det{opacity:0}#det.on{opacity:1}
+.qa{display:flex;gap:14px;margin-bottom:18px}
+.qc{flex:1;background:#fff;border:1px solid #e7e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;height:62px}
+.qc b{font-size:12.5px;display:block;line-height:1.3}.qc small{font-size:10.5px;color:#7a7f96}.qc u{margin-left:auto;color:#7B4FE0;text-decoration:none}
+.wf{border-top:1px solid #e7e8f0;padding-top:14px}
+.wf h4{margin:0 0 12px;font-size:14px}.wf h4 span{color:#7a7f96;font-weight:400;font-size:12px;margin-left:6px}
+.pills{display:flex;gap:10px;margin-bottom:18px}
+.pl{border:1px solid #dfe0ec;background:#fff;border-radius:20px;height:36px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:12.5px;white-space:nowrap}
+.pl i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#eee;font-size:10px;display:grid;place-items:center}.pl .demo-ico{width:14px;height:14px;color:#7b4fe0}.tg .demo-ico{width:12px;height:12px;margin-right:4px;vertical-align:-2px}.vb .demo-ico{width:14px;height:14px;margin-right:5px}.qc .demo-ico{width:15px;height:15px}
+.cnt{font-size:12px;color:#5b607a;margin-bottom:12px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cd{background:#fff;border:1px solid #e7e8f0;border-radius:12px;padding:14px 14px 14px;height:196px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,opacity .35s ease}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tg span{font-size:10px;padding:3px 8px;border-radius:5px;background:#f0f0f4;color:#4a4f66;font-weight:500}
+.cd h3{margin:0 0 6px;font-size:13.5px;line-height:1.3}.cd p{margin:0;font-size:11.5px;line-height:1.5;color:#5b607a;flex:1;overflow:hidden}
+.vb{margin-top:10px;height:34px;border-radius:7px;background:#7B4FE0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12.5px;transition:background .2s}
+#grid.dim .cd{opacity:.65}
+#grid .cd.hot{opacity:1;transform:translateY(-8px) scale(1.04);box-shadow:0 18px 40px rgba(75,43,208,.22);border-color:#cdbcf7;position:relative;z-index:2}
+.cd.hot .vb{background:#6638d4}
+.scroll{height:100%;overflow:hidden}
+#content{display:flex;gap:22px;align-items:flex-start;padding:22px 24px 60px}
+.mc{flex:1;min-width:0}.rail{width:300px;position:sticky;top:0;flex:none}
+.box{background:#fff;border:1px solid #e7e8f0;border-radius:14px;padding:22px;margin-bottom:18px}
+.tags{display:flex;gap:8px;margin-bottom:12px}.tags span{font-size:11px;padding:4px 10px;border-radius:6px;font-weight:500}
+.box h1{margin:0 0 8px;font-size:32px;letter-spacing:-.01em}
+.lead{color:#5b607a;line-height:1.55;margin:0 0 14px;font-size:14px;max-width:760px}
+.acts{display:flex;gap:10px}.btn{height:36px;padding:0 16px;border-radius:9px;border:1px solid #e1e2ee;display:flex;align-items:center;font-size:13px;font-weight:500;background:#fff}
+.btn.p{background:#7B4FE0;border-color:#7B4FE0;color:#fff}
+.sm{font-size:11px;color:#8b90a5;margin:8px 0 14px}
+.lb{font-size:10.5px;letter-spacing:.08em;color:#7a7f96;font-weight:600;margin-bottom:8px}
+.dk{background:#1b1a2e;border-radius:12px;padding:26px 28px;color:#e8e8f4;font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+.ch{background:#fde7a4;color:#7a4b00;border-radius:5px;padding:1px 7px;font-size:12px;border:1px solid #f1c75a}
+.ch2{display:inline-block;background:#fde7a4;color:#7a4b00;border-radius:5px;padding:2px 8px;font-size:11px;border:1px solid #f1c75a;font-family:ui-monospace,Menlo,monospace}
+.ch3{margin-top:18px}
+.ch4{display:flex;align-items:center}.ch4 h3{margin:0;font-size:16px}.ch4 small{display:block;color:#7a7f96;font-size:12px;margin-top:3px}
+.tgl{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:#5b607a}.sw{width:32px;height:18px;border-radius:9px;background:#7B4FE0;position:relative}.sw::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:18px}.fg .w{grid-column:1/-1}
+.fl{font-size:11px;color:#7a7f96;margin:6px 0 8px}
+.inp{height:44px;border:1px solid #e3e4ee;border-radius:8px;background:#fafafd;padding:0 14px;display:flex;align-items:center;color:#9aa0b4;font-size:13.5px;transition:border-color .2s,box-shadow .2s,background .2s}
+.inp.t{height:84px;align-items:flex-start;padding-top:13px}
+.inp .v{color:#1f2340}.inp.has .ph{display:none}
+.inp.focus{border-color:#7B4FE0;background:#fff;box-shadow:0 0 0 3px rgba(123,79,224,.16)}
+.inp.focus .v::after{content:"";border-right:2px solid #7B4FE0;margin-left:1px}
+.rem{display:inline-block;margin:16px 0 14px;background:#ffe9d2;color:#9a4a00;border-radius:7px;font-size:12px;font-weight:600;padding:5px 12px}
+.cb{height:50px;border-radius:10px;background:#7B4FE0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;transition:background .25s}
+.cb.ok{background:#4f9f52}.cb.hv{background:#6a3fd3}
+.ex{font-size:13px;line-height:1.7;color:#454a63}
+.rail .box{padding:18px}.rail h5{margin:0 0 12px;font-size:10.5px;letter-spacing:.08em;color:#7a7f96}
+.st{display:flex;gap:10px;align-items:center;font-size:13px;color:#8b90a5;margin-bottom:11px}
+.st i{width:20px;height:20px;border-radius:50%;background:#e4e5ee;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;transition:background .25s}
+.st.d{color:#1f2340;font-weight:500}.st.d i{background:#34a853}
+.wb{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:13px;font-weight:600}.wb small{display:block;font-weight:400;color:#7a7f96;font-size:11px}
+.wb i{width:14px;height:14px;border-radius:50%;background:#1f2340;flex:none}
+#toast{position:absolute;right:28px;top:72px;background:#1f2340;color:#fff;border-radius:22px;padding:11px 20px;font-weight:600;font-size:14px;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .3s}
+#toast.show{opacity:1;transform:none}
+#cur{position:absolute;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:50;transform-origin:0 0;opacity:0}
+#cur svg{display:block;transition:transform .12s ease;transform-origin:3px 3px}
+#cur.pr svg{transform:scale(.8)}
+.rp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #7B4FE0;pointer-events:none;z-index:49;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
+#cap{position:absolute;left:50%;bottom:24px;transform:translate(-50%,8px);background:rgba(27,26,46,.92);color:#fff;font-weight:600;font-size:20px;padding:12px 26px;border-radius:30px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;z-index:60}
+#cap.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<div id="cam">
+ <aside id="side"></aside>
+ <header id="top"><b style="font-size:14px;font-weight:500;color:#5b607a">Library</b><div class="sr"><svg class="demo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg> Search prompts...</div><div class="sv"><svg class="demo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Saved &nbsp;0</div><div class="av"></div></header>
+ <main id="main">
+  <section id="lib" class="layer"></section>
+  <section id="det" class="layer"><div class="scroll" id="scroll"><div id="content">
+   <div class="mc">
+    <div class="box">
+     <div class="tags"><span style="background:#e7efff;color:#2f5fd0">User Research</span><span style="background:#eef0f4;color:#4a4f66">Competitor Analysis</span></div>
+     <h1>Competitor Analysis</h1>
+     <p class="lead">Helps designers map the competitive UX landscape, identifying competitor strengths, weaknesses, and unique design opportunities to differentiate.</p>
+     <div class="acts"><div class="btn p">Copy Prompt</div><div class="btn">Share</div><div class="btn">Save</div></div>
+     <div class="sm">Copy the full prompt with your selected variables.</div>
+     <div class="lb">PROMPT</div>
+     <div class="dk" id="dk"></div>
+    </div>
+    <div class="box" id="cz">
+     <div class="ch4"><div><h3>Customize Your Prompt</h3><small>Fill in the variables, they will be inserted when you copy.</small></div><div class="tgl">Auto-fill <div class="sw"></div> &nbsp;Reset</div></div>
+     <div class="fg">
+      <div><span class="ch2">{{Industry}}</span><div class="fl">e.g. Retail, Healthcare, Banking</div><div class="inp" id="f1"><span class="ph">Retail</span><span class="v"></span></div></div>
+      <div><span class="ch2">{{YourProduct}}</span><div class="fl">Name of your product or service</div><div class="inp" id="f2"><span class="ph">Insight Dashboard</span><span class="v"></span></div></div>
+      <div><span class="ch2">{{Competitors}}</span><div class="fl">Top 3-5 competitors, comma separated</div><div class="inp" id="f3"><span class="ph">Competitor A, Competitor B, Competitor C</span><span class="v"></span></div></div>
+      <div><span class="ch2">{{FocusAreas}}</span><div class="fl">Specific UX areas to analyze</div><div class="inp"><span class="ph">Onboarding, Navigation, Mobile experience</span></div></div>
+      <div><span class="ch2">{{TargetAudience}}</span><div class="fl">Your primary user segment</div><div class="inp"><span class="ph">Warehouse Operations Managers</span></div></div>
+      <div class="w"><span class="ch2">{{BusinessContext}}</span><div class="fl">Brief business background or context</div><div class="inp t"><span class="ph">Add any relevant business details, constraints, or goals...</span></div></div>
+     </div>
+     <div class="rem" id="rem">6 of 6 variables remaining</div>
+     <div class="cb" id="cb">Copy Customized Prompt</div>
+    </div>
+    <div class="box"><div class="lb">EXAMPLE OUTPUT</div><div class="ex">UX Competitive Analysis: Banking App Redesign. Competitors analyzed: Chase Mobile, Bank of America, Wells Fargo, Citi Mobile. Strengths: clear navigation, fast onboarding, consistent patterns. Weaknesses: heavy menus, buried settings, limited accessibility support. Opportunity: a spending-insights dashboard with proactive recommendations.</div></div>
+   </div>
+   <div class="rail">
+    <div class="box"><h5>HOW TO USE</h5><div id="sts"></div></div>
+    <div class="box"><h5>WORKS BEST WITH</h5>
+     <div class="wb"><span class="brand-ico">AI</span><div>ChatGPT<small>Compatible with OpenAI</small></div></div>
+     <div class="wb"><span class="brand-ico claude">C</span><div>Claude<small>Optimized for Claude</small></div></div>
+     <div class="wb"><span class="brand-ico gemini">✦</span><div>Gemini<small>Compatible with Google</small></div></div>
+     <div class="wb"><span class="brand-ico perplexity">P</span><div>Perplexity<small>Compatible with Perplexity</small></div></div>
+     <div class="wb"><span class="brand-ico figma">F</span><div>Figma Make<small>Compatible with Figma</small></div></div>
+    </div>
+   </div>
+  </div></div></section>
+ </main>
+ <div id="toast">Prompt copied</div>
+ <div id="cur"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 2l17 8-7 2.5L10.5 20z" fill="#1b1a2e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+</div>
+<div id="cap">Pick. Customize. Copy.</div>
+</div></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},W=1522,H=960,TOP=56;
+var iconPaths={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',pen:'<path d="m12 20 9-9-8-8-9 9v8h8ZM14 5l5 5"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/>',flask:'<path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 16h8"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',spark:'<path d="m12 2 2.2 7.1L21 12l-6.8 2.9L12 22l-2.2-7.1L3 12l6.8-2.9L12 2Z"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/>'};
+var ico=function(n){return '<svg class="demo-ico" viewBox="0 0 24 24" aria-hidden="true">'+iconPaths[n]+'</svg>'};
+var cats=[["All Prompts",16],["User Research",2],["User Understanding",2],["Journey & Experience",2],["Product Strategy",2],["Wireframing & UX",2],["UI & Visual Design",2],["Content & Communication",1],["Testing & Evaluation",1],["Innovation & Future",2]];
+var side='<div class="logo"><div class="lg"><i></i></div><div><b>PromptKit</b><small>Design Workflow Library</small></div></div><div class="sh">LIBRARY</div>';
+cats.forEach(function(c,i){side+='<div class="it'+(i==0?' act':'')+'" data-i="'+i+'">'+ico(['grid','users','user','route','target','layout','pen','file','flask','spark'][i])+c[0]+'<em>'+c[1]+'</em></div>'});
+side+='<div class="sh" style="margin-top:300px">MY WORKSPACE</div><div class="it">'+ico('file')+'My Prompt Library</div><div class="it">'+ico('bookmark')+'Saved Prompts</div><div class="it">'+ico('clock')+'Prompt History</div>';
+$('#side').innerHTML=side;
+var col=[["#e7efff","#2f5fd0"],["#e3f7ea","#1f7a46"],["#ece6ff","#5b35c8"],["#fff1c9","#8a5a00"],["#ffe3ee","#b0235c"],["#dff7f3","#0f7a6b"],["#e6ebff","#3646b8"],["#ffe4e4","#b02a2a"],["#ffeadb","#b04a10"]];
+var cards=[["User Research","Competitor Analysis","UX Competitor Analysis Framework Generator","Generate a structured competitive analysis comparing your product's UX against key competitors, with strengths, weaknesses, gaps, and actionable opportunities."],
+["User Understanding","Persona Creation","AI Persona Generator from Research Data","Generate realistic, data-backed user personas with goals, behaviors, pain points, and design opportunities using your actual research inputs."],
+["Journey & Experience Design","User Journey Maps","AI User Journey Map Generator","Generate a complete user journey map with stages, actions, touchpoints, emotions, and pain points, structured for any product workflow."],
+["Product Strategy","Problem Framing","AI Problem Statement & Framing Generator","Generate a structured, research-backed problem statement with context, impact, scope, and success criteria for design kickoff."],
+["Wireframing & UX Design","User Flows","AI User Flow Generator","Map a complete end-to-end user flow with entry points, decision moments, edge cases, and friction analysis."],
+["UI & Visual Design","Design Systems","AI Design System Architecture Generator","Build a complete design system with tokens, components, patterns, accessibility guidelines, and documentation."],
+["Content & Communication","UX Writing","AI UX Microcopy & Content Generator","Generate clear, on-brand UX copy for buttons, errors, empty states, onboarding, notifications, and microcopy."],
+["Testing & Evaluation","Accessibility Review","AI Accessibility Audit & Review Generator","Audit your design against WCAG standards and generate an accessibility report with findings and severity ratings."],
+["Innovation & Future Thinking","Brainstorming","AI Brainstorming & Ideation Facilitator","Generate creative ideas and solutions for any design challenge using structured brainstorming frameworks."]];
+var h='<div class="qa">';
+cards.slice(0,4).forEach(function(c,i){h+='<div class="qc"><span class="quick-ico">'+ico(['target','user','route','spark'][i])+'</span><div><b>'+c[2]+'</b><small>'+c[1]+'</small></div><u>&rarr;</u></div>'});
+h+='</div><div class="wf"><h4>Design Workflow<span>select a step to focus</span></h4><div class="pills">';
+["User Research","User Understanding","Journey & Experience","Product Strategy","Wireframing","Validation"].forEach(function(p,i){h+='<div class="pl"><i>'+(i+1)+'</i>'+ico(['users','user','route','target','layout','flask'][i])+p+'</div>'});
+h+='</div></div><div class="cnt">9 featured prompts</div><div id="grid">';
+cards.forEach(function(c,i){h+='<div class="cd" id="c'+i+'"><div class="tg"><span style="background:'+col[i][0]+';color:'+col[i][1]+'">'+ico(['users','user','route','target','layout','pen','file','flask','spark'][i])+c[0]+'</span><span>'+c[1]+'</span></div><h3>'+c[2]+'</h3><p>'+c[3]+'</p><div class="vb">'+ico('file')+' View Prompt &rarr;</div></div>'});
+$('#lib').innerHTML=h+'</div>';
+var pr="You are a senior UX researcher and competitive strategist with 10+ years of experience in {{Industry}}.\n\nI am designing {{YourProduct}}.\nMy key competitors are: {{Competitors}}\n\nConduct a detailed UX competitive analysis focusing on:\n{{FocusAreas}}\n\nFor each competitor, analyze:\n\n1. Product Overview - What they offer and who they serve\n2. Key Features - Top 5-7 features with brief description\n3. UX Strengths - What they do well (navigation, flows,\n   accessibility, micro-interactions)\n4. UX Weaknesses - Where their experience breaks down\n   (friction points, confusion, missing features)\n5. Design Patterns Used - Common UI patterns, layout\n   approaches, interaction models\n6. User Sentiment - What real users say (app store\n   reviews, forums, social media comments)\n\nThen provide:\n\n1. Comparison Matrix - A table comparing all competitors\n   across {{FocusAreas}} using [strong] [average] [weak]\n2. Gap Analysis - What NO competitor is doing well\n3. Design Opportunities - 5 specific, actionable UX\n   improvements based on competitor weaknesses\n4. Strategic Recommendation - Where should we\n   differentiate in our UX to win?\n\nTarget Audience: {{TargetAudience}}\nBusiness Context: {{BusinessContext}}\n\nPresent everything in a clear, structured format with\ntables, bullet points, and clear section headers.";
+$('#dk').innerHTML=pr.replace(/\{\{(\w+)\}\}/g,'<span class="ch">{{$1}}</span>');
+var stepsT=["Fill in the variables","Toggle auto-fill on","Click \"Copy Customized Prompt\"","Open your AI tool","Paste and generate"];
+$('#sts').innerHTML=stepsT.map(function(s,i){return '<div class="st"><i>'+(i<3?'&#10003;':'')+'</i>'+s+'</div>'}).join('');
+var wrap=$('#wrap'),stage=$('#stage'),cam=$('#cam'),cur=$('#cur'),scrollEl=$('#scroll'),content=$('#content');
+var libEl=$('#lib'),detEl=$('#det'),grid=$('#grid'),c0=$('#c0'),cb=$('#cb'),rem=$('#rem'),toast=$('#toast'),cap=$('#cap'),sts=[].slice.call(document.querySelectorAll('.st'));
+var items=[].slice.call(document.querySelectorAll('#side .it'));
+var sc=1;
+function setScale(){sc=wrap.clientWidth/W;stage.style.transform='scale('+sc+')';wrap.style.height=(H*sc)+'px'}
+setScale();
+var eIO=function(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2},eO=function(p){return 1-Math.pow(1-p,3)};
+var F=[{el:$('#f1'),text:"Fintech",c:6.85,t:7.0,dt:.09},{el:$('#f2'),text:"UPI Wallet",c:8.35,t:8.5,dt:.07},{el:$('#f3'),text:"GPay, Paytm, PhonePe",c:9.85,t:10.0,dt:.045}];
+var CLK=[2.55,6.85,8.35,9.85,12.9],STEP_T=[7.0,9.9,12.95,13.3,13.6];
+var CS=[],Z=[],SC=[],A,Fc,Ff,Fb,S1,S2;
+function measure(){
+ var sr=stage.getBoundingClientRect();
+ var lc=function(el){var r=el.getBoundingClientRect();return[(r.left+r.width/2-sr.left)/sc,(r.top+r.height/2-sr.top)/sc]};
+ var cr=content.getBoundingClientRect();
+ var dc=function(el,S){var r=el.getBoundingClientRect(),c2=content.getBoundingClientRect();return[(r.left+r.width/2-sr.left)/sc,(r.top+r.height/2-c2.top)/sc+TOP-S]};
+ var czTop=(($('#cz').getBoundingClientRect().top-cr.top)/sc);
+ var cbY=(cb.getBoundingClientRect().top+cb.getBoundingClientRect().height/2-cr.top)/sc;
+ var maxS=Math.max(0,scrollEl.scrollHeight-scrollEl.clientHeight);
+ S1=Math.min(maxS,czTop-60);S2=Math.min(maxS,Math.max(S1,cbY+TOP-610));
+ var btn=c0.querySelector('.vb');A=lc(btn);Fc=lc(c0);
+ var p1=dc(F[0].el,S1),p2=dc(F[1].el,S1),p3=dc(F[2].el,S1);
+ Ff=[(p1[0]+p2[0])/2,(p1[1]+p3[1])/2];
+ var C=dc(cb,S2);Fb=C;
+ CS=[[0,.8,[1600,660],[1340,560]],[.8,2.2,[1340,560],A],[2.7,3.5,A,[880,430]],[5.7,6.7,[880,430],p1],[7.9,8.3,p1,p2],[9.4,9.8,p2,p3],[11.7,12.4,p3,C],[14,14.6,C,[C[0]+70,C[1]+50]]];
+ Z=[[.9,2.3,1,1.15,Fc,eO],[2.6,3.3,1.15,1,Fc,eIO],[6.6,7.2,1,1.25,Ff,eO],[11,11.6,1.25,1,Ff,eIO],[12.2,12.7,1,1.15,Fb,eO],[13.9,14.5,1.15,1,Fb,eIO]];
+ SC=[[3.8,6.4,0,S1],[11.6,12.2,S1,S2]];
+}
+function camAt(t){var k=1,f=[W/2,H/2];for(var i=0;i<Z.length;i++){var s=Z[i];if(t>=s[0]&&t<=s[1]){k=s[2]+(s[3]-s[2])*s[5]((t-s[0])/(s[1]-s[0]));f=s[4];return[k,f]}if(t>s[1]){k=s[3];f=s[4]}}return[k,f]}
+function scrAt(t){var v=0;for(var i=0;i<SC.length;i++){var s=SC[i];if(t>=s[0]&&t<=s[1])return s[2]+(s[3]-s[2])*eIO((t-s[0])/(s[1]-s[0]));if(t>s[1])v=s[3]}return v}
+function curAt(t){var p=CS[0][2];for(var i=0;i<CS.length;i++){var s=CS[i];if(t>=s[0]&&t<=s[1]){var q=eIO((t-s[0])/(s[1]-s[0])),a=s[2],b=s[3],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy)||1,cx=(a[0]+b[0])/2-dy/d*d*.14,cy=(a[1]+b[1])/2+dx/d*d*.14,u=1-q;return[u*u*a[0]+2*u*q*cx+q*q*b[0],u*u*a[1]+2*u*q*cy+q*q*b[1]]}if(t>s[1])p=s[3]}return p}
+var fired={},shown={};
+function tog(el,c,b){if(el.classList.contains(c)!==b)el.classList.toggle(c,b)}
+function render(t){
+ var cf=camAt(t),k=cf[0],f=cf[1],b=Math.min(1,(k-1)/.25)*.6;
+ var sx=f[0]+(W/2-f[0])*b,sy=f[1]+(H/2-f[1])*b;
+ var tx=Math.min(0,Math.max(W*(1-k),sx-k*f[0])),ty=Math.min(0,Math.max(H*(1-k),sy-k*f[1]));
+ cam.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+k+')';
+ scrollEl.scrollTop=scrAt(t);
+ var p=curAt(t);cur.style.transform='translate3d('+p[0]+'px,'+p[1]+'px,0) scale('+(1/k)+')';
+ cur.style.opacity=t<.05?0:(t>14?Math.max(0,1-(t-14)/.6):1);
+ var pr=false;CLK.forEach(function(c){if(t>=c&&t<c+.18)pr=true;if(t>=c&&!fired[c]){fired[c]=1;var r=document.createElement('div');r.className='rp';r.style.left=p[0]+'px';r.style.top=p[1]+'px';cam.appendChild(r);setTimeout(function(){r.remove()},650)}});
+ tog(cur,'pr',pr);
+ var hot=t>=2.2&&t<2.6;tog(c0,'hot',hot);tog(grid,'dim',hot);
+ var det=t>=2.6;tog(detEl,'on',det);tog(libEl,'off',det);
+ items[0].classList.toggle('act',!det);items[1].classList.toggle('act',det);
+ var done=0;
+ F.forEach(function(x){var n=t<x.t?0:Math.min(x.text.length,Math.floor((t-x.t)/x.dt)+1);if(shown[x.text]!==n){shown[x.text]=n;x.el.querySelector('.v').textContent=x.text.slice(0,n)}tog(x.el,'has',n>0);tog(x.el,'focus',t>=x.c&&t<x.t+x.text.length*x.dt+.3);if(n>0)done++});
+ var txt=(6-done)+' of 6 variables remaining';if(rem.textContent!==txt)rem.textContent=txt;
+ var ok=t>=12.95;tog(cb,'ok',ok);tog(cb,'hv',!ok&&t>=12.3);var lab=ok?'Copied!':'Copy Customized Prompt';if(cb.textContent!==lab)cb.textContent=lab;
+ tog(toast,'show',t>=12.95&&t<14.6);
+ sts.forEach(function(s,i){var d=t>=STEP_T[i];tog(s,'d',d);s.firstChild.innerHTML=d?'&#10003;':''});
+ tog(cap,'show',t>.2&&t<14.4);
+}
+var t0=0,run=false,raf=0;
+function loop(now){if(!run)return;var t=(now-t0)/1000;render(t);if(t>16.5){restart();return}raf=requestAnimationFrame(loop)}
+function restart(){cancelAnimationFrame(raf);fired={};shown={};render(0);run=true;t0=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){run=false;cancelAnimationFrame(raf);fired={};shown={};render(0)}
+function boot(){measure();render(0);
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){render(14.8);return}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].intersectionRatio>=.5){if(!run)restart()}else if(run)stop()},{threshold:[0,.5]}).observe(wrap)}else restart();
+}
+document.addEventListener('keydown',function(e){if(e.key==='r'||e.key==='R')restart()});
+window.addEventListener('resize',function(){setScale()});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setScale();requestAnimationFrame(boot)});
+})();
+</script>
+<script src="replay-control.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PromptKit: Fill every variable from your data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pg:#ecebf5;--tx:#1f2340;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#14131f;--tx:#e9e8f5}}
+:root[data-theme="dark"]{--pg:#14131f;--tx:#e9e8f5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px}
+#wrap{position:relative;width:100%;max-width:1522px;margin:0 auto;overflow:hidden;border-radius:14px;box-shadow:0 10px 40px rgba(31,35,64,.18)}
+#stage{position:absolute;left:0;top:0;width:1522px;height:886px;transform-origin:0 0;background:#f6f6f9;overflow:hidden;color:#1f2340;font-size:14px}
+#cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.ab{position:absolute}
+#side{left:0;top:0;width:240px;height:886px;background:#fff;border-right:1px solid #e7e8f0;padding:16px 12px}
+.logo{display:flex;gap:10px;align-items:center;padding:0 6px 14px;border-bottom:1px solid #eceef5}
+.lg{width:34px;height:34px;border-radius:50%;border:1px solid #dcdcec;display:grid;place-items:center}.lg i{width:9px;height:9px;border-radius:50%;background:#4b2bd0}
+.logo b{display:block;font-size:14px}.logo small{font-size:10.5px;color:#6b7085}
+.sh{font-size:10.5px;letter-spacing:.08em;color:#6b7085;margin:16px 8px 8px;font-weight:600}
+.it{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:10px;color:#454a63;font-size:13px;margin-bottom:2px}
+.it .ic{width:14px;height:14px;border:1.5px solid #7a7f96;border-radius:4px;flex:none}
+.it em{margin-left:auto;font-style:normal;font-size:11px;color:#8b90a5}
+.it.pk{background:#fde4ee;color:#a3124d;font-weight:600}.it.pk .ic{border-color:#a3124d}
+.sub{margin-left:30px;border-left:1px solid #e7e8f0;padding-left:8px}.sub .it{height:30px;font-size:12.5px;padding-left:12px}
+.sub .it.pp{background:#e9ddff;color:#5b2fc4;font-weight:600}
+#top{left:240px;right:0;top:0;height:56px;background:#fff;border-bottom:1px solid #e7e8f0;display:flex;align-items:center;padding:0 24px;gap:24px}
+#top .sr{margin:0 auto;width:420px;height:36px;border-radius:18px;background:#f4f4f8;border:1px solid #e3e4ee;display:flex;align-items:center;padding:0 16px;color:#80859b;font-size:13px}
+.sv{border:1px solid #e1e2ee;border-radius:18px;height:32px;padding:0 14px;display:flex;align-items:center;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d99a73,#6a3d30)}
+#hd{left:272px;top:92px;width:881px;height:225px;background:#fff;border:1px solid #e7e8f0;border-radius:16px;padding:24px}
+.tags{display:flex;gap:8px;margin-bottom:14px}.tags span{font-size:11.5px;padding:5px 12px;border-radius:14px;font-weight:500}
+#hd h1{margin:0 0 8px;font-size:28px;letter-spacing:-.01em}
+.lead{color:#5b607a;line-height:1.55;margin:0 0 18px;font-size:13.5px;max-width:560px}
+.acts{display:flex;gap:10px}.btn{height:40px;padding:0 18px;border-radius:20px;border:1px solid #e1e2ee;display:flex;align-items:center;font-size:13px;font-weight:600;background:#fff;transition:background .25s,color .25s}
+.btn.p{background:#8b5cf6;border-color:#8b5cf6;color:#fff}.btn.p.ok{background:#4f9f52;border-color:#4f9f52}
+.btn.c{width:40px;padding:0;justify-content:center}
+#lb{left:272px;top:354px;font-size:11px;letter-spacing:.1em;font-weight:600;color:#8b5cf6}
+#pb{left:272px;top:380px;width:881px;height:560px;background:#1a1a2e;border-radius:12px;overflow:hidden}
+.ph{height:46px;border-bottom:1px solid #2a2a44;display:flex;align-items:center;padding:0 22px;gap:10px;color:#9a9ab8;font-size:11px;letter-spacing:.08em;font-weight:600}
+.ph small{letter-spacing:0;font-weight:400;font-size:11.5px;color:#6f7090}
+.bd{display:none;background:#2c2358;color:#c9b8ff;border:1px solid #4a3a8c;border-radius:12px;padding:3px 10px;letter-spacing:0;font-size:11px;font-weight:600}
+.ph.f .bd{display:block}.ph.f small{display:none}
+#dk{height:480px;overflow:hidden;padding:22px 22px 40px;color:#dcdcf0;font:12.5px/2 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+#dk .h{color:#a78bfa;font-weight:600}
+.cp{display:inline-block;background:#fde7a4;color:#7a4b00;border:1px solid #f1c75a;border-radius:5px;padding:0 7px;line-height:1.6;font-size:11.5px;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.cp.fl{background:#f1ebff;color:#6d3fe0;border-color:#d4c3ff;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:12px}
+.cp.nw{box-shadow:0 0 0 3px rgba(167,139,250,.55);transform:scale(1.05)}
+#ap{left:1180px;top:92px;width:318px;background:#fff;border:1px solid #e7e8f0;border-radius:16px;overflow:hidden}
+.tabs{display:flex;background:#f6f3ff;padding:8px;gap:4px;border-bottom:1px solid #eee}
+.tb{flex:1;height:48px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:#7a7f96;gap:2px}.tb b{font-size:12px;font-weight:600}.tb.on{background:#fff;color:#7c3aed;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pc{padding:18px;min-height:240px}
+.sec{display:none}.sec.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st{font-size:10px;letter-spacing:.1em;font-weight:700;color:#8b5cf6;margin:0 0 10px}.st.g{color:#8b90a5;font-weight:500;margin-top:18px}
+.seg{display:flex;background:#f1f1f7;border-radius:10px;padding:4px;margin-bottom:20px}.seg div{flex:1;text-align:center;font-size:12px;padding:8px 4px;border-radius:7px;color:#5b607a;white-space:nowrap}.seg .on{background:#fff;color:#7c3aed;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dz{border:1.5px dashed #cdbff5;background:#faf8ff;border-radius:12px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.dz b{font-size:14px}.dz small{font-size:11px;color:#8b90a5}.dz p{display:flex;gap:6px;margin:6px 0 0}.dz i{font-style:normal;font-size:10px;border:1px solid #e1e2ee;border-radius:10px;padding:2px 8px;color:#6b7085;background:#fff}
+.sm{display:flex;flex-wrap:wrap;gap:8px}.sp{border:1px solid #e1e2ee;border-radius:18px;height:34px;padding:0 14px;display:flex;align-items:center;font-size:12px;transition:background .2s,border-color .2s,transform .2s}
+.sp.hv{background:#f1ebff;border-color:#b79cf7;transform:translateY(-2px)}
+.fc{border:1px solid #e7e8f0;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px}.fc b{font-size:13.5px;display:block}.fc small{font-size:11px;color:#8b90a5}.fc u{margin-left:auto;text-decoration:none;color:#9aa0b4}
+.an{display:flex;align-items:center;gap:8px;color:#7c3aed;font-size:12.5px;margin-bottom:8px}.an i{width:7px;height:7px;border-radius:50%;background:#8b5cf6}
+.pb{height:5px;border-radius:3px;background:#ebe7f8;margin-bottom:16px;overflow:hidden}.pb div{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#a78bfa);border-radius:3px}
+.scx{background:#f8f7fd;border:1px solid #ebe8f7;border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.rw{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-bottom:9px;color:#a0a5b8}.rw:last-child{margin:0}
+.rw .d{width:16px;height:16px;border-radius:50%;border:2px solid #d8d0f4;flex:none;display:grid;place-items:center;font-size:9px;color:#fff;font-style:normal}
+.rw.on{color:#1f2340;font-weight:500}.rw.on .d{background:#34a853;border-color:#34a853}
+.rw.wk{color:#7c3aed}.rw.wk .d{border-color:#8b5cf6;border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ins{display:flex;align-items:center;gap:8px;border:1px solid #e7e8f0;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:8px;display:none}
+.ins.on{display:flex;animation:in .4s ease both}.ins i{width:8px;height:8px;border-radius:50%;background:#8b5cf6;flex:none}
+.ok1{background:#f1ebff;border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:14px}.ok1 .c{width:34px;height:34px;border-radius:50%;background:#34c38f;color:#fff;display:grid;place-items:center;flex:none}
+.ok1 b{font-size:14px;display:block}.ok1 small{font-size:11px;color:#6b7085}
+.pl{display:flex;gap:6px;margin-bottom:14px}.pl span{font-size:10.5px;padding:4px 10px;border-radius:10px;font-weight:600;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.pl span:nth-child(2){animation-delay:.12s}.pl span:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.vm{border:1px solid #e1e2ee;border-radius:10px;height:40px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;margin-bottom:12px}
+.bt{display:flex;gap:10px;margin-bottom:14px}.bt div{flex:1;border:1px solid #e1e2ee;border-radius:10px;height:38px;display:grid;place-items:center;font-size:12px;font-weight:500}
+.tip{background:#f6f3ff;border-radius:10px;padding:10px 12px;font-size:11px;color:#6b7085;line-height:1.5}
+#toast{right:28px;top:72px;background:#1f2340;color:#fff;border-radius:22px;padding:11px 20px;font-weight:600;font-size:14px;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .3s;z-index:40}
+#toast.show{opacity:1;transform:none}
+#cur{left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:50;transform-origin:0 0;opacity:0}
+#cur svg{display:block;transition:transform .12s ease;transform-origin:3px 3px}#cur.pr svg{transform:scale(.8)}
+.rp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #8b5cf6;pointer-events:none;z-index:49;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
+#cap{position:absolute;left:50%;bottom:24px;transform:translate(-50%,8px);background:rgba(26,26,46,.92);color:#fff;font-weight:600;font-size:18px;padding:11px 24px;border-radius:30px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;z-index:60;white-space:nowrap}
+#cap.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>html,body{background:transparent!important}:root{padding:0!important}body{padding:0!important;margin:0!important;overflow:hidden}#wrap{border-radius:0!important;box-shadow:none!important;max-width:none!important}#rpb{display:none!important}</style></head>
+<body>
+<div id="wrap"><div id="stage">
+<div id="cam">
+ <aside id="side" class="ab"></aside>
+ <header id="top" class="ab"><b style="font-size:14px;font-weight:500;color:#5b607a">Library</b><div class="sr">Search prompts...</div><div class="sv">Saved &nbsp;0</div><div class="av"></div></header>
+ <section id="hd" class="ab">
+  <div class="tags"><span style="background:#efe7ff;color:#7a3fd8">Wireframing &amp; UX Design</span><span style="background:#e3eeff;color:#2f5fd0">Wireframe Generation</span></div>
+  <h1>Wireframe Generation</h1>
+  <p class="lead">Generate detailed wireframe specifications for digital products, from screen structure to component inventory.</p>
+  <div class="acts"><div class="btn p" id="cpb">Copy Prompt</div><div class="btn">Share</div><div class="btn">Save</div><div class="btn c">&#9112;</div></div>
+ </section>
+ <div id="lb" class="ab">SCREEN 1 OF 3 &middot; DASHBOARD</div>
+ <section id="pb" class="ab"><div class="ph" id="ph">PROMPT <small>Pick a screen and sample in the AI panel</small><span class="bd" id="bd">0/28 variables</span></div><div id="dk"></div></section>
+ <aside id="ap" class="ab">
+  <div class="tabs"><div class="tb on"><span>&#10022;</span><b>AI</b></div><div class="tb"><span>&#9745;</span><b>How</b></div><div class="tb"><span>&#9638;</span><b>Tools</b></div></div>
+  <div class="pc">
+   <div class="sec on" id="s1">
+    <div class="st">STEP 1 &middot; CHOOSE SCREEN</div>
+    <div class="seg"><div class="on">Dashboard</div><div>Alerts</div><div>Risk Management</div></div>
+    <div class="st">STEP 2 &middot; ADD YOUR DATA</div>
+    <div class="dz"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b>Drop your file here</b><small>or click to browse</small><p><i>.csv</i><i>.xlsx</i><i>.txt</i></p></div>
+    <div class="st g">OR TRY A SAMPLE</div>
+    <div class="sm"><div class="sp" id="spR">&#128722; Retail sample</div><div class="sp">&#127973; Healthcare sample</div><div class="sp">&#128138; Pharma sample</div></div>
+   </div>
+   <div class="sec" id="s2">
+    <div class="fc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><div><b>retail_sample.csv</b><small>47 rows &middot; 8 columns &middot; 12 KB</small></div><u>&#10005;</u></div>
+    <div class="an"><i></i><span id="anl">Analyzing...</span></div>
+    <div class="pb"><div id="pbf"></div></div>
+    <div class="scx"><div class="rw" id="r1"><i class="d"></i>Reading spreadsheet</div><div class="rw" id="r2"><i class="d"></i>Detecting industry</div><div class="rw" id="r3"><i class="d"></i>Finding key metrics</div></div>
+    <div class="st g" style="margin-top:0">REAL-TIME INSIGHTS</div>
+    <div id="insw"></div>
+   </div>
+   <div class="sec" id="s3">
+    <div class="ok1"><div class="c">&#10003;</div><div><b>Analysis complete</b><small>Filled 28/28 variables from your data</small></div></div>
+    <div class="pl"><span style="background:#f1ebff;color:#7c3aed">Retail</span><span style="background:#e3f7ea;color:#1f7a46">28 filled</span><span style="background:#fff1d6;color:#a35a00">3 highlighted</span></div>
+    <div class="vm">View 28 variable mappings <span>&#9662;</span></div>
+    <div class="bt"><div>&#8635; Re-analyze</div><div>Reset</div></div>
+    <div class="tip">All values are now filled in the prompt. Click any purple pill to edit.</div>
+   </div>
+  </div>
+ </aside>
+ <div id="toast" class="ab">Prompt copied</div>
+ <div id="cur" class="ab"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 2l17 8-7 2.5L10.5 20z" fill="#1a1a2e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+</div>
+<div id="cap">Drop in your data. Watch the prompt fill itself.</div>
+</div></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},W=1522,H=886;
+var cats=[["All Prompts",16],["User Research",2],["User Understanding",2],["Journey & Experien...",2],["Product Strategy",2],["Wireframing & UX...",2,1],["UI & Visual Design",2],["Content & Commun...",1],["Testing & Evaluation",1],["Innovation & Future...",2]];
+var sd='<div class="logo"><div class="lg"><i></i></div><div><b>PromptKit</b><small>Design Workflow Library</small></div></div><div class="sh">LIBRARY</div>';
+cats.forEach(function(c){sd+='<div class="it'+(c[2]?' pk':'')+'"><span class="ic"></span>'+c[0]+'<em>'+c[1]+'</em></div>';if(c[2])sd+='<div class="sub"><div class="it">User Flows</div><div class="it pp">Wireframe Generation</div></div>'});
+sd+='<div class="sh" style="margin-top:34px">MY WORKSPACE</div><div class="it"><span class="ic"></span>My Prompt Library</div><div class="it"><span class="ic"></span>Saved Prompts</div><div class="it"><span class="ic"></span>Prompt History</div>';
+$('#side').innerHTML=sd;
+var NM="industry|persona|userGoal|productType|businessVertical|companyStage|screenType|userTask|layoutStyle|designSystem|colorPalette|primaryActions|dataViz|filtersRequired|keyMetrics|kpiCards|chartTypes|tableColumns|realtimeUpdates|drilldownBehavior|notificationSystem|aiRecommendations|deliverable|fidelityLevel|includeAnnotations|responsiveBehavior|accessibilityLevel|exportFormat".split("|");
+var LB="Industry|User Persona|Primary User Goal|Product Type|Business Vertical|Company Stage|Screen Type|Main User Task|Layout Style|Design System|Color Palette|Primary Actions|Data Visualization|Filters Required|Key Metrics to Show|KPI Cards|Chart Types|Table Columns|Real-time Updates|Drill-down Behavior|Notification System|AI Recommendations|Deliverable|Fidelity Level|Include Annotations|Responsive Behavior|Accessibility Level|Export Format".split("|");
+var VL="Retail|Store Operations Manager|Monitor sales and stock across stores|Web dashboard|Retail & E-commerce|Growth stage|Dashboard|Review daily performance at a glance|Sidebar + card grid|Material 3|Neutral + purple accent|Export report, filter by store|Line charts (sales trends), heatmap (inventory), bar charts (top products)|Store location, date range, product category, staff|Daily revenue, YoY growth, inventory turnover, staff efficiency, customer footfall|Total Sales Today, Active Stores, Low Stock Alerts, Top Performing Store|Revenue trend line, Category breakdown pie, Store comparison bar|Store Name, Revenue, Growth %, Staff, Alerts, Actions|Every 5 minutes for sales, real-time for alerts|Click store → store detail page, click alert → issue detail|Bell icon with count, in-app toast for critical alerts|Suggest inventory rebalancing, flag underperforming stores, predict stock-outs|Low-fi wireframe with detailed component annotations|Low-to-medium fidelity (grayscale + accent colours)|Yes, numbered callouts|Desktop first, tablet fallback|WCAG 2.1 AA|Figma-ready frames".split("|");
+var SE=[["CONTEXT",[0,1,2,3,4,5]],["SCREEN REQUIREMENTS",[6,7,8,9,10]],["LAYOUT",[11,12,13]],["DATA + METRICS",[14,15,16,17]],["INTERACTIONS",[18,19,20,21]],["OUTPUT FORMAT",[22,23,24,25,26,27]]];
+var ch=function(i){return '<span class="cp" data-i="'+i+'">{{'+NM[i]+'}}</span>'};
+var d='You are a Senior UX Designer with 12+ years of experience designing digital products.\n\n<span class="h">OBJECTIVE</span>\nGenerate a complete low-fidelity wireframe specification for a '+ch(0)+' product.\n';
+SE.forEach(function(s){d+='\n<span class="h">'+s[0]+'</span>\n';s[1].forEach(function(i){d+='- '+LB[i]+': '+ch(i)+'\n'})});
+var dk=$('#dk');dk.innerHTML=d;
+var chips=[];for(var i=0;i<28;i++)chips.push([].slice.call(dk.querySelectorAll('[data-i="'+i+'"]')));
+var INS=["Industry detected: Retail","Top metric: Daily revenue","Persona: Store Operations Manager","Screen type: Dashboard matched"],INT=[4.8,6.4,8.0,9.6];
+$('#insw').innerHTML=INS.map(function(x){return '<div class="ins"><i></i>'+x+'</div>'}).join('');
+var ins=[].slice.call(document.querySelectorAll('.ins'));
+var wrap=$('#wrap'),stage=$('#stage'),cam=$('#cam'),cur=$('#cur'),s1=$('#s1'),s2=$('#s2'),s3=$('#s3'),spR=$('#spR'),pbf=$('#pbf'),anl=$('#anl'),bd=$('#bd'),ph=$('#ph'),cpb=$('#cpb'),toast=$('#toast'),cap=$('#cap'),R=[$('#r1'),$('#r2'),$('#r3')];
+var sc=1;
+function setScale(){sc=wrap.clientWidth/W;stage.style.transform='scale('+sc+')';wrap.style.height=(H*sc)+'px'}
+setScale();
+var eIO=function(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+var FILL0=5.6,DT=.185,DONE1=10.95,CLK=[2.7,14.0],CS=[],Y=[],SMAX=0,PK,PX,PY,PS,N=2400,HZ=120;
+var ssp=function(p){return p*p*p*(p*(6*p-15)+10)};
+function spring(tg,x0,w,n){var o=new Float32Array(n),x=x0,v=0,dt=1/240;for(var i=0;i<n;i++){for(var j=0;j<2;j++){var a=w*w*(tg((i*2+j)/240)-x)-2*w*v;v+=a*dt;x+=v*dt}o[i]=x}return o}
+function measure(){
+ var sr=stage.getBoundingClientRect();
+ var lc=function(el){var r=el.getBoundingClientRect();return[(r.left+r.width/2-sr.left)/sc,(r.top+r.height/2-sr.top)/sc]};
+ var RS=lc(spR),CP=lc(cpb),PC=lc($('#ap')),mx=W/2,my=H/2;
+ dk.scrollTop=0;var dr=dk.getBoundingClientRect();
+ for(var i=0;i<28;i++)Y[i]=(chips[i][0].getBoundingClientRect().top-dr.top)/sc+10;
+ SMAX=Math.max(0,dk.scrollHeight-dk.clientHeight);
+ var ROW=120,Tf=function(f){f=Math.max(0,Math.min(27,f));var a=Math.floor(f),fr=f-a,b=Math.min(27,a+1);return Math.max(0,Math.min(SMAX,Y[a]+(Y[b]-Y[a])*fr-ROW))};
+ PS=spring(function(t){return t<FILL0?0:Tf((t-FILL0)/DT)},0,6,N);
+ var cl=function(k,x,y){return[Math.max(W/(2*k),Math.min(W-W/(2*k),x)),Math.max(H/(2*k),Math.min(H-H/(2*k),y))]};
+ var mk=function(t,k,x,y){var c=cl(k,x,y);return[t,Math.log(k),c[0],c[1]]};
+ var TG=[mk(0,1,mx,my),mk(.9,1.35,PC[0],PC[1]),mk(5,1.22,880,470),mk(11,1.4,PC[0],PC[1]),mk(12.8,1,mx,my),mk(13.4,1.25,CP[0],CP[1]),mk(15.4,1,mx,my)];
+ var tk=function(t){var e=TG[0];for(var i=0;i<TG.length;i++)if(TG[i][0]<=t)e=TG[i];return e};
+ PK=spring(function(t){return tk(t)[1]},0,2.6,N);PX=spring(function(t){return tk(t)[2]},mx,3,N);PY=spring(function(t){return tk(t)[3]},my,3,N);
+ var OFF=[1320,720];
+ CS=[[0,1,[1600,700],[1400,560]],[1,2.2,[1400,560],RS],[3,3.8,RS,OFF],[12,13.3,OFF,CP],[15.2,15.8,CP,[CP[0]+60,CP[1]+50]]];
+}
+function smp(A,t){var q=Math.max(0,Math.min(N-2,t*HZ)),i=Math.floor(q),f=q-i;return A[i]+(A[i+1]-A[i])*f}
+function curAt(t){var p=CS[0][2];for(var i=0;i<CS.length;i++){var s=CS[i];if(t>=s[0]&&t<=s[1]){var q=ssp((t-s[0])/(s[1]-s[0])),a=s[2],b=s[3],dx=b[0]-a[0],dy=b[1]-a[1],dd=Math.sqrt(dx*dx+dy*dy)||1,cx=(a[0]+b[0])/2-dy/dd*dd*.14,cy=(a[1]+b[1])/2+dx/dd*dd*.14,u=1-q;return[u*u*a[0]+2*u*q*cx+q*q*b[0],u*u*a[1]+2*u*q*cy+q*q*b[1]]}if(t>s[1])p=s[3]}return p}
+var fired={},shown={};
+function tog(el,c,b){if(el.classList.contains(c)!==b)el.classList.toggle(c,b)}
+function render(t){
+ var k=Math.exp(smp(PK,t)),cx=smp(PX,t),cy=smp(PY,t);
+ var tx=Math.min(0,Math.max(W*(1-k),W/2-k*cx)),ty=Math.min(0,Math.max(H*(1-k),H/2-k*cy));
+ cam.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+k+')';
+ dk.scrollTop=smp(PS,t);
+ var p=curAt(t);cur.style.transform='translate3d('+p[0]+'px,'+p[1]+'px,0) scale('+(1/k)+')';
+ cur.style.opacity=t<.05?0:(t>15.2?Math.max(0,1-(t-15.2)/.6):1);
+ var pr=false;CLK.forEach(function(x){if(t>=x&&t<x+.18)pr=true;if(t>=x&&!fired[x]){fired[x]=1;var r=document.createElement('div');r.className='rp';r.style.left=p[0]+'px';r.style.top=p[1]+'px';cam.appendChild(r);setTimeout(function(){r.remove()},650)}});
+ tog(cur,'pr',pr);tog(spR,'hv',t>=2.2&&t<2.8);
+ tog(s1,'on',t<2.8);tog(s2,'on',t>=2.8&&t<DONE1);tog(s3,'on',t>=DONE1);
+ var n=t<FILL0?0:Math.min(28,Math.floor((t-FILL0)/DT)+1);
+ if(shown.n!==n){shown.n=n;for(var i=0;i<28;i++){var f=i<n;chips[i].forEach(function(e){e.textContent=f?VL[i]:'{{'+NM[i]+'}}'})}bd.textContent=n+'/28 variables'}
+ var live=t<DONE1-.05;
+ for(var j=0;j<28;j++){var fl=j<n,nw=(j===n-1&&live);chips[j].forEach(function(e){tog(e,'fl',fl);tog(e,'nw',nw)})}
+ tog(ph,'f',t>=FILL0);
+ pbf.style.width=(Math.max(0,Math.min(1,(t-2.9)/8))*100)+'%';
+ var an=t<FILL0?'Analyzing...':'Mapping variables \u00b7 '+n+'/28';if(anl.textContent!==an)anl.textContent=an;
+ var dn=[t>=3.9,t>=4.8,t>=5.6];
+ R.forEach(function(r,i){tog(r,'on',dn[i]);tog(r,'wk',!dn[i]&&(i===0||dn[i-1]));r.firstChild.innerHTML=dn[i]?'&#10003;':''});
+ ins.forEach(function(e,i){tog(e,'on',t>=INT[i])});
+ var ok=t>=14;tog(cpb,'ok',ok);var lb=ok?'Copied':'Copy Prompt';if(cpb.textContent!==lb)cpb.textContent=lb;
+ tog(toast,'show',t>=14&&t<15.6);tog(cap,'show',t>.3&&t<15.6);
+}
+var t0=0,run=false,raf=0;
+function loop(now){if(!run)return;var t=(now-t0)/1000;render(t);if(t>17.5){restart();return}raf=requestAnimationFrame(loop)}
+function restart(){cancelAnimationFrame(raf);fired={};shown={};render(0);run=true;t0=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){run=false;cancelAnimationFrame(raf);fired={};shown={};render(0)}
+function boot(){measure();render(0);
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){render(12.2);return}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].intersectionRatio>=.5){if(!run)restart()}else if(run)stop()},{threshold:[0,.5]}).observe(wrap)}else restart();
+}
+window.addEventListener('resize',setScale);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setScale();requestAnimationFrame(boot)});
+})();
+</script>
+<script src="replay-control.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PromptKit: Duplicate, edit and create prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pg:#ecebf5;--tx:#1f2340;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#14131f;--tx:#e9e8f5}}
+:root[data-theme="dark"]{--pg:#14131f;--tx:#e9e8f5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px}
+#wrap{position:relative;width:100%;max-width:1522px;margin:0 auto;overflow:hidden;border-radius:14px;box-shadow:0 10px 40px rgba(31,35,64,.18)}
+#stage{position:absolute;left:0;top:0;width:1522px;height:886px;transform-origin:0 0;background:#f6f6f9;overflow:hidden;color:#1f2340;font-size:14px}
+#cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.ab{position:absolute}
+#side{left:0;top:0;width:240px;height:886px;background:#fff;border-right:1px solid #e7e8f0;padding:16px 12px}
+.logo{display:flex;gap:10px;align-items:center;padding:0 6px 14px;border-bottom:1px solid #eceef5}
+.lg{width:34px;height:34px;border-radius:50%;border:1px solid #dcdcec;display:grid;place-items:center}.lg i{width:9px;height:9px;border-radius:50%;background:#4b2bd0}
+.logo b{display:block;font-size:14px}.logo small{font-size:10.5px;color:#6b7085}
+.sh{font-size:10.5px;letter-spacing:.08em;color:#6b7085;margin:16px 8px 8px;font-weight:600}
+.it{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:10px;color:#454a63;font-size:13px;margin-bottom:2px}
+.it .ic{width:14px;height:14px;border:1.5px solid #7a7f96;border-radius:4px;flex:none}
+.it em{margin-left:auto;font-style:normal;font-size:11px;color:#8b90a5}
+.it.pk{background:#fde4ee;color:#a3124d;font-weight:600}.it.pk .ic{border-color:#a3124d}
+.sub{margin-left:30px;border-left:1px solid #e7e8f0;padding-left:8px}.sub .it{height:30px;font-size:12.5px;padding-left:12px}
+.sub .it.pp{background:#e9ddff;color:#5b2fc4;font-weight:600}
+#top{left:240px;right:0;top:0;height:56px;background:#fff;border-bottom:1px solid #e7e8f0;display:flex;align-items:center;padding:0 24px;gap:24px}
+#top .sr{margin:0 auto;width:420px;height:36px;border-radius:18px;background:#f4f4f8;border:1px solid #e3e4ee;display:flex;align-items:center;padding:0 16px;color:#80859b;font-size:13px}
+.sv{border:1px solid #e1e2ee;border-radius:18px;height:32px;padding:0 14px;display:flex;align-items:center;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d99a73,#6a3d30)}
+#hd{left:272px;top:92px;width:881px;height:225px;background:#fff;border:1px solid #e7e8f0;border-radius:16px;padding:24px}
+.tags{display:flex;gap:8px;margin-bottom:14px}.tags span{font-size:11.5px;padding:5px 12px;border-radius:14px;font-weight:500}
+#hd h1{margin:0 0 8px;font-size:28px;letter-spacing:-.01em}
+.lead{color:#5b607a;line-height:1.55;margin:0 0 18px;font-size:13.5px;max-width:560px}
+.acts{display:flex;gap:10px}.btn{height:40px;padding:0 18px;border-radius:20px;border:1px solid #e1e2ee;display:flex;align-items:center;font-size:13px;font-weight:600;background:#fff;transition:background .25s,color .25s}
+.btn.p{background:#8b5cf6;border-color:#8b5cf6;color:#fff}.btn.p.ok{background:#4f9f52;border-color:#4f9f52}
+.btn.c{width:40px;padding:0;justify-content:center}
+#lb{left:272px;top:354px;font-size:11px;letter-spacing:.1em;font-weight:600;color:#8b5cf6}
+#pb{left:272px;top:380px;width:881px;height:560px;background:#1a1a2e;border-radius:12px;overflow:hidden}
+.ph{height:46px;border-bottom:1px solid #2a2a44;display:flex;align-items:center;padding:0 22px;gap:10px;color:#9a9ab8;font-size:11px;letter-spacing:.08em;font-weight:600}
+.ph small{letter-spacing:0;font-weight:400;font-size:11.5px;color:#6f7090}
+.bd{display:none;background:#2c2358;color:#c9b8ff;border:1px solid #4a3a8c;border-radius:12px;padding:3px 10px;letter-spacing:0;font-size:11px;font-weight:600}
+.ph.f .bd{display:block}.ph.f small{display:none}
+#dk{height:480px;overflow:hidden;padding:22px 22px 40px;color:#dcdcf0;font:12.5px/2 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+#dk .h{color:#a78bfa;font-weight:600}
+.cp{display:inline-block;background:#fde7a4;color:#7a4b00;border:1px solid #f1c75a;border-radius:5px;padding:0 7px;line-height:1.6;font-size:11.5px;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.cp.fl{background:#f1ebff;color:#6d3fe0;border-color:#d4c3ff;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:12px}
+.cp.nw{box-shadow:0 0 0 3px rgba(167,139,250,.55);transform:scale(1.05)}
+#ap{left:1180px;top:92px;width:318px;background:#fff;border:1px solid #e7e8f0;border-radius:16px;overflow:hidden}
+.tabs{display:flex;background:#f6f3ff;padding:8px;gap:4px;border-bottom:1px solid #eee}
+.tb{flex:1;height:48px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:#7a7f96;gap:2px}.tb b{font-size:12px;font-weight:600}.tb.on{background:#fff;color:#7c3aed;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pc{padding:18px;min-height:240px}
+.sec{display:none}.sec.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st{font-size:10px;letter-spacing:.1em;font-weight:700;color:#8b5cf6;margin:0 0 10px}.st.g{color:#8b90a5;font-weight:500;margin-top:18px}
+.seg{display:flex;background:#f1f1f7;border-radius:10px;padding:4px;margin-bottom:20px}.seg div{flex:1;text-align:center;font-size:12px;padding:8px 4px;border-radius:7px;color:#5b607a;white-space:nowrap}.seg .on{background:#fff;color:#7c3aed;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dz{border:1.5px dashed #cdbff5;background:#faf8ff;border-radius:12px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.dz b{font-size:14px}.dz small{font-size:11px;color:#8b90a5}.dz p{display:flex;gap:6px;margin:6px 0 0}.dz i{font-style:normal;font-size:10px;border:1px solid #e1e2ee;border-radius:10px;padding:2px 8px;color:#6b7085;background:#fff}
+.sm{display:flex;flex-wrap:wrap;gap:8px}.sp{border:1px solid #e1e2ee;border-radius:18px;height:34px;padding:0 14px;display:flex;align-items:center;font-size:12px;transition:background .2s,border-color .2s,transform .2s}
+.sp.hv{background:#f1ebff;border-color:#b79cf7;transform:translateY(-2px)}
+.fc{border:1px solid #e7e8f0;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px}.fc b{font-size:13.5px;display:block}.fc small{font-size:11px;color:#8b90a5}.fc u{margin-left:auto;text-decoration:none;color:#9aa0b4}
+.an{display:flex;align-items:center;gap:8px;color:#7c3aed;font-size:12.5px;margin-bottom:8px}.an i{width:7px;height:7px;border-radius:50%;background:#8b5cf6}
+.pb{height:5px;border-radius:3px;background:#ebe7f8;margin-bottom:16px;overflow:hidden}.pb div{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#a78bfa);border-radius:3px}
+.scx{background:#f8f7fd;border:1px solid #ebe8f7;border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.rw{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-bottom:9px;color:#a0a5b8}.rw:last-child{margin:0}
+.rw .d{width:16px;height:16px;border-radius:50%;border:2px solid #d8d0f4;flex:none;display:grid;place-items:center;font-size:9px;color:#fff;font-style:normal}
+.rw.on{color:#1f2340;font-weight:500}.rw.on .d{background:#34a853;border-color:#34a853}
+.rw.wk{color:#7c3aed}.rw.wk .d{border-color:#8b5cf6;border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ins{display:flex;align-items:center;gap:8px;border:1px solid #e7e8f0;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:8px;display:none}
+.ins.on{display:flex;animation:in .4s ease both}.ins i{width:8px;height:8px;border-radius:50%;background:#8b5cf6;flex:none}
+.ok1{background:#f1ebff;border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:14px}.ok1 .c{width:34px;height:34px;border-radius:50%;background:#34c38f;color:#fff;display:grid;place-items:center;flex:none}
+.ok1 b{font-size:14px;display:block}.ok1 small{font-size:11px;color:#6b7085}
+.pl{display:flex;gap:6px;margin-bottom:14px}.pl span{font-size:10.5px;padding:4px 10px;border-radius:10px;font-weight:600;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.pl span:nth-child(2){animation-delay:.12s}.pl span:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.vm{border:1px solid #e1e2ee;border-radius:10px;height:40px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;margin-bottom:12px}
+.bt{display:flex;gap:10px;margin-bottom:14px}.bt div{flex:1;border:1px solid #e1e2ee;border-radius:10px;height:38px;display:grid;place-items:center;font-size:12px;font-weight:500}
+.tip{background:#f6f3ff;border-radius:10px;padding:10px 12px;font-size:11px;color:#6b7085;line-height:1.5}
+#toast{right:28px;top:72px;background:#1f2340;color:#fff;border-radius:22px;padding:11px 20px;font-weight:600;font-size:14px;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .3s;z-index:40}
+#toast.show{opacity:1;transform:none}
+#cur{left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:50;transform-origin:0 0;opacity:0}
+#cur svg{display:block;transition:transform .12s ease;transform-origin:3px 3px}#cur.pr svg{transform:scale(.8)}
+.rp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #8b5cf6;pointer-events:none;z-index:49;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
+#cap{position:absolute;left:50%;bottom:24px;transform:translate(-50%,8px);background:rgba(26,26,46,.92);color:#fff;font-weight:600;font-size:18px;padding:11px 24px;border-radius:30px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;z-index:60;white-space:nowrap}
+#cap.show{opacity:1;transform:translate(-50%,0)}
+
+.it.ac{background:#dfe5fb;color:#2f3fa8;font-weight:600}.it.ac .ic{border-color:#2f3fa8}
+.it.pu{background:#ece6ff;color:#5b2fc4;font-weight:600}.it.pu .ic{border-color:#5b2fc4}
+.bgx{margin-left:auto;background:#7c3aed;color:#fff;border-radius:11px;min-width:22px;height:22px;display:grid;place-items:center;font-size:11px;font-weight:600;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.bgx.h{transform:scale(0)}
+.lyr{left:240px;top:56px;right:0;bottom:0;transition:opacity .5s ease}.lyr.off{opacity:0;pointer-events:none}
+.xc{position:absolute;left:32px;top:36px;width:881px;height:830px;background:#fff;border:1px solid #e7e8f0;border-radius:18px;padding:34px}
+.xc .btn{height:42px}.xc .btn.c{width:42px;padding:0;justify-content:center}.btn.hv{background:#f1ebff;border-color:#b79cf7}
+.sm2{font-size:12.5px;color:#6b7085;margin:12px 0 0}.pl2{font-size:11px;letter-spacing:.1em;font-weight:700;color:#6b7085;margin:30px 0 12px;border-top:1px solid #eceef5;padding-top:28px}
+.dkb{background:#1a1a2e;border-radius:14px;padding:24px 28px;height:470px;overflow:hidden;color:#dcdcf0;font:12.5px/1.95 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+.rl{position:absolute;left:940px;top:36px;width:318px;background:#f5f3fb;border:1px solid #e7e3f5;border-radius:20px;padding:24px}
+.rh{font-size:11px;letter-spacing:.12em;font-weight:700;color:#454a63;margin-bottom:14px}
+.sp2{display:flex;gap:12px;align-items:center;font-size:13.5px;color:#6b7085;margin-bottom:14px}.sp2 i{width:22px;height:22px;border-radius:50%;background:#e4e5ee;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;flex:none}.sp2.a i{background:#7c3aed}.sp2.a{color:#1f2340}
+.rl hr{border:0;border-top:1px solid #e3e0f0;margin:22px 0}
+.wi{display:flex;gap:12px;align-items:center;margin-bottom:16px;font-size:13.5px}.wi i{width:22px;height:22px;border-radius:50%;flex:none}.wi small{display:block;font-size:11.5px;color:#6b7085;margin-top:2px}
+.lh{position:absolute;left:96px;top:34px;font-size:27px;font-weight:700;letter-spacing:-.01em}.ls{position:absolute;left:96px;top:78px;font-size:13.5px;color:#6b7085}
+.cb2{position:absolute;left:1042px;top:44px;width:154px;height:40px;border-radius:20px;background:#8b5cf6;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .2s}.cb2.hv{background:#6d3fe0}
+.sb2{position:absolute;left:96px;top:130px;width:1100px;height:42px;border-radius:21px;background:#f1f1f6;border:1px solid #e7e8f0;padding:0 56px;display:flex;align-items:center;color:#8b90a5;font-size:13.5px}
+.cn{position:absolute;left:96px;top:200px;font-size:12.5px;color:#5b607a}
+.row{position:absolute;left:96px;top:233px;display:flex;gap:18px}
+.lc{width:355px;height:247px;background:#fff;border:1px solid #e7e8f0;border-radius:16px;padding:18px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(31,35,64,.05)}
+.lc.nw{display:none}.lc.nw.on{display:flex;animation:in .55s cubic-bezier(.2,.9,.3,1) both}
+.xt{align-self:flex-start;font-size:10.5px;font-weight:600;background:#efe7ff;color:#7a3fd8;padding:3px 10px;border-radius:10px;margin-bottom:14px}
+.lc h3{margin:0 0 8px;font-size:14.5px;line-height:1.35}.lc p{margin:0;font-size:12px;line-height:1.55;color:#6b7085;height:56px;overflow:hidden}
+.mt{display:flex;justify-content:space-between;font-size:10.5px;color:#8b90a5;margin:10px 0 12px}.mt u{text-decoration:none;color:#7c3aed;font-weight:600;opacity:0;transition:opacity .4s}.mt u.on{opacity:1}
+.eb{display:flex;gap:8px;margin-top:auto}.eb .e{flex:1;height:40px;border-radius:20px;background:#8b5cf6;color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}.eb .e.hv{background:#6d3fe0}.eb .t{width:40px;height:40px;border-radius:50%;border:1px solid #e1e2ee;display:grid;place-items:center;color:#7a7f96;font-size:13px}
+.ov{position:absolute;inset:0;background:rgba(26,26,46,.42);opacity:0;transition:opacity .35s;pointer-events:none;z-index:30}.ov.on{opacity:1}
+.md{position:absolute;left:541px;top:443px;width:440px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);opacity:0;transform:translateY(-46%) scale(.95);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1);pointer-events:none;z-index:35}.md.on{opacity:1;transform:translateY(-50%)}
+.mh{display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:18px}
+.op{border:1px solid #e7e8f0;border-radius:14px;padding:16px;display:flex;gap:14px;margin-bottom:14px;transition:border-color .2s,box-shadow .2s}.op.hv{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.oi{width:38px;height:38px;border-radius:12px;background:#efe9ff;color:#7c3aed;display:grid;place-items:center;flex:none}.op b{font-size:14px;display:block;margin-bottom:4px}.op small{font-size:12px;color:#6b7085;line-height:1.5}
+.sv2{text-align:center;padding:26px 0 12px}.sv2 .ck{width:46px;height:46px;border-radius:50%;background:#efe9ff;color:#7c3aed;display:grid;place-items:center;margin:0 auto 14px;font-size:20px}.sv2 b{font-size:14.5px}
+.pn{position:absolute;top:0;bottom:0;background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(106%);transition:transform .55s cubic-bezier(.2,.9,.3,1);z-index:36;display:flex;flex-direction:column}.pn.on{transform:none}
+.pt{padding:22px 24px;border-bottom:1px solid #eceef5;display:flex;justify-content:space-between;font-size:18px;font-weight:700}.pt small{display:block;font-size:12px;font-weight:400;color:#6b7085;margin-top:4px}
+.tbs{display:flex;gap:26px;padding:0 24px;border-bottom:1px solid #eceef5;font-size:13px;color:#5b607a}.tbs div{padding:15px 0}.tbs .on{color:#7c3aed;font-weight:600;border-bottom:2px solid #7c3aed}
+.fb{padding:22px 24px;flex:1;overflow:hidden}.fl2{font-size:13px;font-weight:600;margin:0 0 9px}
+.in2{height:42px;border-radius:21px;background:#f3f3f8;border:1px solid transparent;padding:0 18px;display:flex;align-items:center;font-size:13.5px;margin-bottom:22px;transition:border-color .2s,background .2s,box-shadow .2s}
+.ta{height:270px;border-radius:16px;background:#f3f3f8;border:1px solid transparent;padding:14px 16px;font:12.5px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .2s}
+.in2.f,.ta.f{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.ph2{color:#9aa0b4}.has .ph2{display:none}.cr{display:none}.f .cr{display:inline-block;height:15px;border-right:2px solid #7c3aed;vertical-align:-2px;margin-left:1px}
+.sel{background:#b4c7ff;border-radius:3px}.tp{background:#e8defc;color:#5b2fc4;border-radius:3px}
+.ft{border-top:1px solid #eceef5;padding:18px 24px;display:flex;justify-content:flex-end;gap:12px}
+.bo{height:42px;padding:0 24px;border-radius:21px;border:1px solid #e1e2ee;display:flex;align-items:center;font-size:13px;font-weight:600}
+.bp{height:42px;padding:0 24px;border-radius:21px;background:#8b5cf6;color:#fff;display:flex;align-items:center;font-size:13px;font-weight:600;transition:background .2s}.bp.hv{background:#6d3fe0}
+.vc{border:1px solid #e7e8f0;border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#faf9fd}.vh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.cu{background:#8b5cf6;color:#fff;border-radius:10px;padding:2px 9px;font-size:10.5px}.rst{margin-left:auto;color:#7c3aed;font-size:12px;font-weight:600;padding:3px 8px;border-radius:7px;transition:background .2s}.rst.hv{background:#efe9ff}
+.vd{font-size:11.5px;color:#8b90a5;margin:6px 0 8px}.vt{font-size:12.5px;line-height:1.55;color:#454a63}
+.xb{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#6b7085;transition:background .2s;font-weight:400;font-size:15px}.xb.hv{background:#efe9ff}
+.meas *{transition:none!important}
+</style>
+<style>html,body{background:transparent!important}:root{padding:0!important}body{padding:0!important;margin:0!important;overflow:hidden}#wrap{border-radius:0!important;box-shadow:none!important;max-width:none!important}#rpb{display:none!important}</style></head>
+<body>
+<div id="wrap"><div id="stage">
+<div id="cam">
+ <aside id="side" class="ab"></aside>
+ <header id="top" class="ab"><b id="ttl" style="font-size:14px;font-weight:500;color:#5b607a">Library</b><div class="sr">Search prompts...</div><div class="sv">Saved &nbsp;0</div><div class="av"></div></header>
+ <section id="dp" class="ab lyr">
+  <div class="xc">
+   <div class="tags"><span style="background:#efe7ff;color:#7a3fd8">User Research</span><span style="background:#e3eeff;color:#2f5fd0">Competitor Analysis</span></div>
+   <h1 style="margin:0 0 10px;font-size:34px;letter-spacing:-.015em">Competitor Analysis</h1>
+   <p class="lead" style="max-width:700px;font-size:14.5px">Helps designers map the competitive UX landscape, identifying competitor strengths, weaknesses, and unique design opportunities to differentiate.</p>
+   <div class="acts"><div class="btn p">Copy Prompt</div><div class="btn">Share</div><div class="btn">Save</div><div class="btn c" id="dupbtn">&#10697;</div></div>
+   <div class="sm2">Copy the full prompt with your selected variables.</div>
+   <div class="pl2">PROMPT</div><div class="dkb" id="dkb"></div>
+  </div>
+  <div class="rl"><div class="rh">&#9776;&nbsp; HOW TO USE</div>
+   <div class="sp2 a"><i>1</i>Fill in the variables</div><div class="sp2"><i>2</i>Toggle auto-fill on</div><div class="sp2"><i>3</i>Click "Copy Customized Prompt"</div><div class="sp2"><i>4</i>Open your AI tool</div><div class="sp2"><i>5</i>Paste and generate</div><hr>
+   <div class="rh">&#9673;&nbsp; WORKS BEST WITH</div>
+   <div class="wi"><i style="background:#19a37f"></i><div>ChatGPT<small>Compatible with ChatGPT</small></div></div><div class="wi"><i style="background:#c96442"></i><div>Claude <span style="color:#34a853">&#10003;</span><small>Optimized for Claude</small></div></div><div class="wi"><i style="background:#8b7bd8"></i><div>Gemini<small>Compatible with Gemini</small></div></div><div class="wi"><i style="background:#1f2a37"></i><div>Perplexity<small>Compatible with Perplexity</small></div></div><div class="wi"><i style="background:#1f2a37"></i><div>Figma Make<small>Compatible with Figma Make</small></div></div>
+  </div>
+ </section>
+ <section id="lp" class="ab lyr off">
+  <div class="lh">My Prompt Library</div><div class="ls">Prompts you have created or customised, separate from the official PromptKit library</div>
+  <div class="cb2" id="crb">+ &nbsp;Create Prompt</div><div class="sb2">Search your prompts and notes...</div><div class="cn" id="cn">2 of 2 prompts</div>
+  <div class="row" id="row">
+   <div class="lc nw" id="nc"><span class="xt">User Research</span><h3>Stakeholder Interview Guide</h3><p>Draft a stakeholder interview guide for {{project}}.</p><div class="mt"><span>Updated 6 Oct 2026</span></div><div class="eb"><div class="e">&#9998; Edit</div><div class="t">&#128465;</div></div></div>
+   <div class="lc" id="ca"><span class="xt">User Research</span><h3>UX Competitor Analysis Framework Generator (Copy)</h3><p>You are a senior UX researcher and competitive strategist with 10+ years of experience in <span id="pv">{{industry}}</span>. I am designing {{yourProduct}}.</p><div class="mt"><span>Updated 6 Oct 2026</span><u id="vl">&#9719; 2 versions</u></div><div class="eb"><div class="e" id="edA">&#9998; Edit</div><div class="t">&#128465;</div></div></div>
+   <div class="lc"><span class="xt">User Research</span><h3>UX Competitor Analysis Framework Generator (Copy)</h3><p>You are a senior UX researcher and competitive strategist with 10+ years of experience in {{industry}}. I am designing {{yourProduct}}.</p><div class="mt"><span>Updated 6 Oct 2026</span></div><div class="eb"><div class="e">&#9998; Edit</div><div class="t">&#128465;</div></div></div>
+  </div>
+ </section>
+ <div id="ov" class="ov"></div>
+ <div id="d1" class="md"><div class="mh">Duplicate Prompt<span>&#10005;</span></div>
+  <div class="op" id="o1"><div class="oi">&#10697;</div><div><b>Duplicate Prompt</b><small>Creates an editable copy of this prompt in your Personal Prompt Library.</small></div></div>
+  <div class="op"><div class="oi">&#8635;</div><div><b>Customize Prompt</b><small>Fill in variables, add AI enhancements, and save a customized version as your own prompt.</small></div></div></div>
+ <div id="d2" class="md"><div class="sv2"><div class="ck">&#10003;</div><b>Saved to My Prompt Library</b></div></div>
+ <div id="pe" class="pn" style="left:962px;width:560px"><div class="pt">Edit Prompt<span class="xb">&#10005;</span></div><div class="tbs"><div class="on">Prompt</div><div>Notes</div><div>AI Compatibility</div></div>
+  <div class="fb"><div class="fl2">Prompt Name</div><div class="in2"><span>UX Competitor Analysis Framework Generator (Copy)</span></div><div class="fl2">Category</div><div class="in2"><span>User Research</span></div><div class="fl2">Prompt Content</div>
+  <div class="ta" id="ta">You are a senior UX researcher and competitive strategist
+with 10+ years of experience in <span id="tk">{{industry}}</span>.
+
+I am designing {{yourProduct}}.
+My key competitors are: {{competitors}}.
+
+Conduct a detailed UX competitive analysis focusing on:
+{{focusAreas}}.
+
+For each competitor, analyze:
+
+1. Product Overview - What they offer and who they serve
+2. Key Features - Top 5-7 features with brief description</div></div>
+  <div class="ft"><div class="bo">Cancel</div><div class="bp" id="sv1">&#9635; &nbsp;Save Prompt</div></div></div>
+ <div id="pv2" class="pn" style="left:1124px;width:398px"><div class="pt"><div>Version History<small>UX Competitor Analysis Framework Generator (Copy)</small></div><span class="xb" id="vx">&#10005;</span></div>
+  <div class="fb"><div class="vc"><div class="vh">&#9719; Version 2 <span class="cu">Current</span></div><div class="vd">6 Oct 2026 at 16:12</div><div class="vt">You are a senior UX researcher and competitive strategist with 10+ years of experience in fintech. I am designing {{yourProduct}}. My key competitors are:</div></div>
+  <div class="vc"><div class="vh">&#9719; Version 1 <span class="rst" id="rs">&#8635; Restore</span></div><div class="vd">6 Oct 2026 at 16:11</div><div class="vt">You are a senior UX researcher and competitive strategist with 10+ years of experience in {{industry}}. I am designing {{yourProduct}}. My key competitors are:</div></div></div></div>
+ <div id="pc" class="pn" style="left:962px;width:560px"><div class="pt">Create Prompt<span class="xb">&#10005;</span></div><div class="tbs"><div class="on">Prompt</div><div>Notes</div><div>AI Compatibility</div></div>
+  <div class="fb"><div class="fl2">Prompt Name</div><div class="in2" id="nf"><span class="ph2">Enter prompt name</span><span class="v"></span><span class="cr"></span></div><div class="fl2">Category</div><div class="in2" id="cf"><span class="ph2">Select or type a category</span><span class="v"></span><span class="cr"></span></div><div class="fl2">Prompt Content</div>
+  <div class="ta" id="tf"><span class="ph2">Write your prompt here. Use {{variables}} for dynamic content.</span><span class="v"></span><span class="cr"></span></div></div>
+  <div class="ft"><div class="bo">Cancel</div><div class="bp" id="sv2b">&#9635; &nbsp;Save Prompt</div></div></div>
+ <div id="cur" class="ab"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 2l17 8-7 2.5L10.5 20z" fill="#1a1a2e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+</div>
+<div id="cap">Duplicate it. Edit it. Create your own.</div>
+</div></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},W=1522,H=886;
+var cats=[["All Prompts",16],["User Research",2],["User Understanding",2],["Journey & Experien...",2],["Product Strategy",2],["Wireframing & UX...",2],["UI & Visual Design",2],["Content & Commun...",1],["Testing & Evaluation",1],["Innovation & Future...",2]];
+var sd='<div class="logo"><div class="lg"><i></i></div><div><b>PromptKit</b><small>Design Workflow Library</small></div></div><div class="sh">LIBRARY</div>';
+cats.forEach(function(c,i){sd+='<div class="it'+(i==1?' ac':'')+'"'+(i==1?' id="nur"':'')+'><span class="ic"></span>'+c[0]+'<em>'+c[1]+'</em></div>'});
+sd+='<div class="sh" style="margin-top:150px">MY WORKSPACE</div><div class="it" id="nmp"><span class="ic"></span>My Prompt Library<span class="bgx h" id="bg">2</span></div><div class="it"><span class="ic"></span>Saved Prompts</div><div class="it"><span class="ic"></span>Prompt History</div><div style="position:absolute;left:24px;bottom:20px;font-size:11px;color:#7a7f96">16 prompts &middot; Updated June 2026</div>';
+$('#side').innerHTML=sd;
+var pr="You are a senior UX researcher and competitive strategist with 10+ years of experience in {{industry}}.\n\nI am designing {{yourProduct}}.\nMy key competitors are: {{competitors}}.\n\nConduct a detailed UX competitive analysis focusing on:\n{{focusAreas}}.\n\nFor each competitor, analyze:\n\n1. Product Overview - What they offer and who they serve\n2. Key Features - Top 5-7 features with brief description\n3. UX Strengths - What they do well (navigation, flows,\n   visual design, accessibility, micro-interactions)\n4. UX Weaknesses - Where their experience breaks down\n   (friction points, confusion, missing features)";
+$('#dkb').innerHTML=pr.replace(/\{\{(\w+)\}\}/g,'<span class="cp">{{$1}}</span>');
+var wrap=$('#wrap'),stage=$('#stage'),cam=$('#cam'),cur=$('#cur'),sc=1;
+function setScale(){sc=wrap.clientWidth/W;stage.style.transform='scale('+sc+')';wrap.style.height=(H*sc)+'px'}
+setScale();
+var E={dp:$('#dp'),lp:$('#lp'),ov:$('#ov'),d1:$('#d1'),d2:$('#d2'),pe:$('#pe'),pv:$('#pv2'),pc:$('#pc'),bg:$('#bg'),nur:$('#nur'),nmp:$('#nmp'),ttl:$('#ttl'),dup:$('#dupbtn'),o1:$('#o1'),edA:$('#edA'),tk:$('#tk'),sv1:$('#sv1'),vl:$('#vl'),rs:$('#rs'),vx:$('#vx'),crb:$('#crb'),nf:$('#nf'),cf:$('#cf'),tf:$('#tf'),sv2:$('#sv2b'),nc:$('#nc'),cn:$('#cn'),cap:$('#cap'),pvw:$('#pv')};
+var CLK=[2.0,3.7,5.9,7.6,9.2,11.2,12.8,15.4,16.8,17.8,19.6,20.9,23.3],CS=[],PK,PX,PY,N=3300,HZ=120;
+var ssp=function(p){return p*p*p*(p*(6*p-15)+10)};
+function spring(tg,x0,w,n){var o=new Float32Array(n),x=x0,v=0,dt=1/240;for(var i=0;i<n;i++){for(var j=0;j<2;j++){var a=w*w*(tg((i*2+j)/240)-x)-2*w*v;v+=a*dt;x+=v*dt}o[i]=x}return o}
+function measure(){
+ cam.classList.add('meas');['pe','pv','pc','d1'].forEach(function(k){E[k].classList.add('on')});
+ var sr=stage.getBoundingClientRect(),lc=function(el){var r=el.getBoundingClientRect();return[(r.left+r.width/2-sr.left)/sc,(r.top+r.height/2-sr.top)/sc]};
+ var D=lc(E.dup),O1=lc(E.o1),MP=lc(E.nmp),E1=lc(E.edA),TK=lc(E.tk),SV=lc(E.sv1),VL=lc(E.vl),RS=lc(E.rs),XB=lc(E.vx),CR=lc(E.crb),NF=lc(E.nf),CF=lc(E.cf),TF=[lc(E.tf)[0]-120,lc(E.tf)[1]-90],SB=lc(E.sv2);
+ ['pe','pv','pc','d1'].forEach(function(k){E[k].classList.remove('on')});cam.classList.remove('meas');
+ var mx=W/2,my=H/2,OFF=[1250,760];
+ CS=[[0,.7,[1600,700],[1250,520]],[.7,1.8,[1250,520],D],[2.3,3.2,D,O1],[4.7,5.7,O1,MP],[6.3,7.3,MP,E1],[8.2,9.0,E1,TK],[10.2,11.0,TK,SV],[11.6,12.6,SV,VL],[13.3,13.8,VL,RS],[14.6,15.2,RS,XB],[15.7,16.6,XB,CR],[17.3,17.7,CR,NF],[19.1,19.5,NF,CF],[20.4,20.8,CF,TF],[22.4,23.1,TF,SB],[24.6,25.2,SB,[SB[0]+60,SB[1]+40]]];
+ var cl=function(k,x,y){return[Math.max(W/(2*k),Math.min(W-W/(2*k),x)),Math.max(H/(2*k),Math.min(H-H/(2*k),y))]};
+ var mk=function(t,k,x,y){var c=cl(k,x,y);return[t,Math.log(k),c[0],c[1]]};
+ var TG=[mk(0,1,mx,my),mk(.5,1.18,520,300),mk(2,1.35,761,443),mk(4.8,1.3,200,700),mk(6,1,mx,my),mk(7.3,1.2,500,470),mk(7.8,1.25,1240,470),mk(10,1.25,1240,700),mk(11.3,1,mx,my),mk(12.7,1.3,1322,330),mk(15.5,1,mx,my),mk(16.3,1.15,1358,121),mk(16.9,1.25,1240,450),mk(23.2,1,mx,my)];
+ var tk=function(t){var e=TG[0];for(var i=0;i<TG.length;i++)if(TG[i][0]<=t)e=TG[i];return e};
+ PK=spring(function(t){return tk(t)[1]},0,2.6,N);PX=spring(function(t){return tk(t)[2]},mx,3,N);PY=spring(function(t){return tk(t)[3]},my,3,N);
+}
+function smp(A,t){var q=Math.max(0,Math.min(N-2,t*HZ)),i=Math.floor(q),f=q-i;return A[i]+(A[i+1]-A[i])*f}
+function curAt(t){var p=CS[0][2];for(var i=0;i<CS.length;i++){var s=CS[i];if(t>=s[0]&&t<=s[1]){var q=ssp((t-s[0])/(s[1]-s[0])),a=s[2],b=s[3],dx=b[0]-a[0],dy=b[1]-a[1],dd=Math.sqrt(dx*dx+dy*dy)||1,cx=(a[0]+b[0])/2-dy/dd*dd*.14,cy=(a[1]+b[1])/2+dx/dd*dd*.14,u=1-q;return[u*u*a[0]+2*u*q*cx+q*q*b[0],u*u*a[1]+2*u*q*cy+q*q*b[1]]}if(t>s[1])p=s[3]}return p}
+var fired={},sh={};
+function tog(el,c,b){if(el.classList.contains(c)!==b)el.classList.toggle(c,b)}
+function ty(x,t0,dt,t){return t<t0?0:Math.min(x.length,Math.floor((t-t0)/dt)+1)}
+function fld(el,x,t0,dt,t,fa,fb){var n=ty(x,t0,dt,t),v=el.querySelector('.v');if(sh[el.id]!==n){sh[el.id]=n;v.textContent=x.slice(0,n)}tog(el,'has',n>0);tog(el,'f',t>=fa&&t<fb)}
+function render(t){
+ var k=Math.exp(smp(PK,t)),cx=smp(PX,t),cy=smp(PY,t);
+ var tx=Math.min(0,Math.max(W*(1-k),W/2-k*cx)),ty2=Math.min(0,Math.max(H*(1-k),H/2-k*cy));
+ cam.style.transform='translate3d('+tx+'px,'+ty2+'px,0) scale('+k+')';
+ var p=curAt(t);cur.style.transform='translate3d('+p[0]+'px,'+p[1]+'px,0) scale('+(1/k)+')';
+ cur.style.opacity=t<.05?0:(t>24.6?Math.max(0,1-(t-24.6)/.6):1);
+ var pr=false;CLK.forEach(function(x){if(t>=x&&t<x+.18)pr=true;if(t>=x&&!fired[x]){fired[x]=1;var r=document.createElement('div');r.className='rp';r.style.left=p[0]+'px';r.style.top=p[1]+'px';cam.appendChild(r);setTimeout(function(){r.remove()},650)}});
+ tog(cur,'pr',pr);
+ var lib=t>=6;tog(E.dp,'off',lib);tog(E.lp,'off',!lib);tog(E.nur,'ac',!lib);tog(E.nmp,'pu',lib);
+ var tt=lib?'My Prompt Library':'Library';if(E.ttl.textContent!==tt)E.ttl.textContent=tt;
+ var bt=t<3.9?'':(t<23.6?'2':'3');if(E.bg.textContent!==(bt||'2'))E.bg.textContent=bt||'2';tog(E.bg,'h',t<3.9);
+ var m1=t>=2&&t<3.7,m2=t>=3.7&&t<4.9,pe=t>=7.6&&t<11.2,pv=t>=12.8&&t<15.4,pc=t>=16.8&&t<23.3;
+ tog(E.d1,'on',m1);tog(E.d2,'on',m2);tog(E.pe,'on',pe);tog(E.pv,'on',pv);tog(E.pc,'on',pc);tog(E.ov,'on',m1||m2||pe||pv||pc);
+ tog(E.dup,'hv',t>=1.7&&t<2.0);tog(E.o1,'hv',t>=3.2&&t<3.7);tog(E.edA,'hv',t>=7.2&&t<7.6);
+ tog(E.sv1,'hv',t>=10.9&&t<11.2);tog(E.rs,'hv',t>=13.8&&t<14.6);tog(E.vx,'hv',t>=14.9&&t<15.4);tog(E.crb,'hv',t>=16.4&&t<16.8);tog(E.sv2,'hv',t>=22.9&&t<23.3);
+ var tkt=t<9.5?'{{industry}}':'fintech'.slice(0,ty('fintech',9.5,.08,t));if(sh.tk!==tkt){sh.tk=tkt;E.tk.textContent=tkt;E.pvw.textContent=tkt}
+ tog(E.tk,'sel',t>=9.2&&t<9.5);tog(E.tk,'tp',t>=9.5);
+ tog(E.vl,'on',t>=11.7);
+ fld(E.nf,'Stakeholder Interview Guide',17.9,.04,t,17.8,19.3);fld(E.cf,'User Research',19.7,.045,t,19.6,20.8);fld(E.tf,'Draft a stakeholder interview guide for {{project}}.',21,.025,t,20.9,23);
+ var nw=t>=23.6;tog(E.nc,'on',nw);var c=nw?'3 of 3 prompts':'2 of 2 prompts';if(E.cn.textContent!==c)E.cn.textContent=c;
+ tog(E.cap,'show',t>.3&&t<25);
+}
+var t0=0,run=false,raf=0;
+function loop(now){if(!run)return;var t=(now-t0)/1000;render(t);if(t>27){restart();return}raf=requestAnimationFrame(loop)}
+function restart(){cancelAnimationFrame(raf);fired={};sh={};render(0);run=true;t0=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){run=false;cancelAnimationFrame(raf);fired={};sh={};render(0)}
+function boot(){measure();render(0);
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){render(24.2);return}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].intersectionRatio>=.5){if(!run)restart()}else if(run)stop()},{threshold:[0,.5]}).observe(wrap)}else restart();
+}
+window.addEventListener('resize',setScale);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setScale();requestAnimationFrame(boot)});
+})();
+</script>
+<script src="replay-control.js" defer></script>
+</body>
+</html>

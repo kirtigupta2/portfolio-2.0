@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptKit · Kirti’s Portfolio</title>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-500-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261237a">
+  <link rel="stylesheet" href="case-study.css?v=20261241m">
+  <link rel="stylesheet" href="alt.css?v=20261231e">
+</head>
+<body class="cs-page">
+  <header class="nav">
+    <div class="nav__inner">
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__item nav__item--tab" href="index.html#home" aria-label="Home"><svg class="nav__ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 11.4 12 4.2l8.4 7.2"/><path d="M5.8 9.8v8.9a1.5 1.5 0 0 0 1.5 1.5h9.4a1.5 1.5 0 0 0 1.5-1.5V9.8"/><path d="M10 20.2v-4.4a2 2 0 0 1 4 0v4.4"/></svg><span class="nav__label">Home</span></a>
+        <a class="nav__item nav__item--tab nav__item--active" href="work.html" aria-label="Work"><svg class="nav__ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 16.4V7.4a2.2 2.2 0 0 1 2.2-2.2h8.8a2.2 2.2 0 0 1 2.2 2.2v9"/><rect x="2.6" y="16.4" width="18.8" height="3.1" rx="1.55"/></svg><span class="nav__label">Work</span></a>
+        <a class="nav__item nav__item--tab nav__item--mob" href="index.html#about" aria-label="Process"><svg class="nav__ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.2" y="3.6" width="5.6" height="4.8" rx="1.5"/><rect x="3.4" y="15.6" width="5.6" height="4.8" rx="1.5"/><rect x="15" y="15.6" width="5.6" height="4.8" rx="1.5"/><path d="M12 8.4v3.2M6.2 15.6v-2a2 2 0 0 1 2-2h7.6a2 2 0 0 1 2 2v2"/></svg><span class="nav__label">Process</span></a>
+        <a class="nav__item nav__item--tab" href="index.html#contact" aria-label="Contact"><svg class="nav__ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.4" width="18" height="13.2" rx="2.8"/><path d="m3.6 7.6 8.4 5.8 8.4-5.8"/></svg><span class="nav__label">Contact</span></a>
+        <a class="nav__item nav__item--more" href="assets/Kirti_Gupta_Resume.pdf?v=6" data-resume aria-label="Resume"><svg class="nav__ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 20.6H7A2.4 2.4 0 0 1 4.6 18.2V5.8A2.4 2.4 0 0 1 7 3.4h6.4a2.4 2.4 0 0 1 1.7.7l2.5 2.5a2.4 2.4 0 0 1 .7 1.7v.6"/><path d="M13.8 3.6v2.6a1.4 1.4 0 0 0 1.4 1.4h2.7"/><path d="M8 9.4h3.2M8 12.6h2.6"/><circle cx="16.6" cy="13.4" r="1.9"/><path d="M12.9 21v-.2a3.7 3.7 0 0 1 7.4 0v.2a.6.6 0 0 1-.6.6h-6.2a.6.6 0 0 1-.6-.6z"/></svg><span class="nav__label">Resume</span><img class="nav__arrow" src="assets/arrow.svg" width="18" height="18" alt=""></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cs cs--pk">
+    <!-- Index: sticky sidebar on desktop, floating button + sheet on phones -->
+    <button class="cs-toc-btn" id="toc-btn" type="button" aria-label="Open case study index" aria-expanded="false" aria-controls="toc">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h.01M3 10h.01M3 15h.01M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <aside class="cs-toc" id="toc" aria-label="Case study index">
+      <p class="cs-toc__label">Index</p>
+      <ol>
+        <li><a href="#metadata" class="is-active">Project metadata</a></li>
+        <li><a href="#project">Overview</a></li>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#ideas">Ideation</a></li>
+        <li><a href="#structure">Structure</a></li>
+        <li><a href="#testing">Prompt testing</a></li>
+        <li><a href="#iterate">Iterations</a></li>
+        <li><a href="#solution">The solution</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#reflect">Reflection</a></li>
+      </ol>
+      <button class="cs-tldr-btn" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
+    </aside>
+
+    <main class="cs-main">
+      <p class="cs-crumb"><a href="work.html">Work</a> / PromptKit</p>
+      <h1 class="cs-title">PromptKit: a prompt library that speaks&nbsp;designer</h1>
+      <p class="cs-sub">Designers were losing time writing and rewriting the same AI prompts. We built a library organised around the design process, so the right prompt is three clicks away: pick it, customise it, copy&nbsp;it.</p>
+
+      <details class="cs-details" id="metadata" data-title="Project metadata" open>
+        <summary>Project metadata</summary>
+        <dl class="cs-meta cs-meta--cards">
+          <div><dt>Scope</dt><dd>Product design · UX strategy · AI</dd></div>
+          <div><dt>Team</dt><dd>UX interns, PM, mentor &amp;&nbsp;buddy</dd></div>
+          <div><dt>Timeline</dt><dd>
+            <div class="dur" role="img" aria-label="Planned for 6 weeks, completed in 5.7 weeks">
+              <div class="dur__row"><span>Planned</span><b>6&nbsp;weeks</b></div>
+              <div class="dur__bar"><i style="--w:100%"></i></div>
+              <div class="dur__row"><span>Completed</span><b>5.7&nbsp;weeks</b></div>
+              <div class="dur__bar dur__bar--done"><i style="--w:95.24%"></i></div>
+            </div>
+          </dd></div>
+          <div><dt>Tools</dt><dd>
+            <ul class="tools">
+              <li><img src="assets/tools/figma.svg" width="16" height="24" alt=""><span>Figma</span></li>
+              <li><img src="assets/tools/figma.svg" width="16" height="24" alt=""><span>Figma Make</span></li>
+              <li><img src="assets/tools/claude.svg" width="18" height="18" alt=""><span>Claude</span></li>
+              <li><img src="assets/tools/chatgpt.svg" width="18" height="18" alt=""><span>ChatGPT</span></li>
+              <li><img src="assets/tools/copilot.svg" width="18" height="18" alt=""><span>Copilot</span></li>
+              <li><img src="assets/tools/gemini.svg" width="18" height="18" alt=""><span>Gemini</span></li>
+              <li><img src="assets/tools/perplexity.svg" width="18" height="18" alt=""><span>Perplexity</span></li>
+            </ul>
+          </dd></div>
+        </dl>
+
+        <div class="cs-role">
+          <h2>My role</h2>
+          <p>I owned the wireframing, UI design and interaction design of PromptKit: the wireframes and screens, plus how a designer saves prompts into collections, optimises a prompt for their AI tool, and duplicates, edits or creates their own. The categories and taxonomy, the design workflow filter, filling variables from your data, and the prompt writing and testing were shared across the team.</p>
+        </div>
+      </details>
+
+      <section class="cs-group cs-about" id="project" data-title="Overview">
+        <div class="pk-cover"><div class="pk-frame"><iframe src="assets/promptkit/demo/hero.html" title="PromptKit filtering prompts by design workflow step" loading="eager" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="hero" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/hero.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+        <h2 class="cs-about__h">Overview</h2>
+        <div class="cs-about__text pk-about">
+          <h3>About the project</h3>
+          <p>PromptKit is a prompt library organised around the design process. A designer picks a prompt, customises it for their product and copies it into any AI.</p>
+          <h3>Problem</h3>
+          <p>Prompts lived in docs, chats and memory. Every project started from a blank box, and each AI tool gave a different result.</p>
+          <h3>Goal</h3>
+          <p>Help designers speed up their workflows by making the right prompt quick to find, tune and reuse.</p>
+          <h3>Result</h3>
+          <p>A final set of 16 prompts across 9 design stages and 10 industries, built for ChatGPT, Claude, Gemini, Perplexity and Figma Make.</p>
+        </div>
+
+        <h2 class="cs-about__h pk-brief-h">Brief</h2>
+        <h3 class="pk-hd">We were handed one question.</h3>
+        <div class="pk-brief"><p>How can designers speed up their workflows?</p></div>
+        <div class="pk-stats" id="pk-stats">
+          <div class="pk-stat"><b data-to="9">9</b><span>stages of the design process covered</span></div>
+          <div class="pk-stat"><b data-to="84">84</b><span>tested prompts in the library</span></div>
+          <div class="pk-stat"><b data-to="10">10</b><span>industry filters, from retail to pharma</span></div>
+          <div class="pk-stat"><b data-to="5">5</b><span>AI tools each prompt is tuned for</span></div>
+        </div>
+
+        <h3 class="pk-hd ov-role">My role</h3>
+        <p class="cs-define__lead ov-role">I owned the wireframing, UI design and interaction design of PromptKit: the wireframes and screens, plus how a designer saves prompts into collections, optimises a prompt for their AI tool, and duplicates, edits or creates their own. The categories and taxonomy, the design workflow filter, filling variables from your data, and the prompt writing and testing were shared across the team.</p>
+      </section>
+
+      <section class="cs-group" id="problem" data-phase="discover" data-title="The problem">
+        <h2 class="cs-about__h">The problem</h2>
+        <h3 class="pk-hd">Every project started with a blank prompt box.</h3>
+        <p class="cs-define__lead">Designers already used AI for research, personas, journeys and wireframes. But the good prompts were <b>scattered across docs, chat history and teammates’ messages</b>. Finding one took longer than writing a new one, so people rewrote them from scratch, and got uneven results.</p>
+        <div class="pk-scatter" id="pk-scatter">
+          <div class="pk-blank"><small>Write a prompt…</small><div>Generate a persona for</div></div>
+          <div class="pk-libm" aria-hidden="true">
+            <aside class="pk-side">
+              <div class="pk-brand"><i></i><b>PromptKit</b></div>
+              <a class="pk-on">All prompts<span>16</span></a>
+              <a>User Research<span>2</span></a>
+              <a>Journey<span>2</span></a>
+              <a>Wireframing<span>2</span></a>
+              <a>UI Design<span>2</span></a>
+              <a>Testing<span>1</span></a>
+            </aside>
+            <div class="pk-main">
+              <div class="pk-srch">Search prompts…</div>
+              <div class="pk-grid">
+                <div class="pk-card" style="--j:0"><div class="pk-tags"><span>Research</span></div><b>Competitor Analysis Framework</b><div class="pk-btn">View Prompt</div></div>
+                <div class="pk-card" style="--j:1"><div class="pk-tags"><span>Persona</span></div><b>AI Persona Generator</b><div class="pk-btn">View Prompt</div></div>
+                <div class="pk-card" style="--j:2"><div class="pk-tags"><span>Journey</span></div><b>User Journey Map Generator</b><div class="pk-btn">View Prompt</div></div>
+                <div class="pk-card" style="--j:3"><div class="pk-tags"><span>Strategy</span></div><b>Problem Framing</b><div class="pk-btn">View Prompt</div></div>
+                <div class="pk-card" style="--j:4"><div class="pk-tags"><span>UX</span></div><b>User Flow Generator</b><div class="pk-btn">View Prompt</div></div>
+                <div class="pk-card" style="--j:5"><div class="pk-tags"><span>Design System</span></div><b>Design System Audit</b><div class="pk-btn">View Prompt</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pk-scatter-ctl"><div class="pk-mode" role="group" aria-label="Show prompts">
+          <button type="button" aria-pressed="true" data-sc="0">Before: scattered</button>
+          <button type="button" aria-pressed="false" data-sc="1">After: one library</button>
+        </div></div>
+      </section>
+
+      <section class="cs-group" id="research" data-phase="discover" data-title="Research">
+        <h2 class="cs-about__h">Research</h2>
+        <h3 class="pk-hd">Prompt libraries already existed. None were built for a designer’s day.</h3>
+        <p class="cs-define__lead">We studied the four biggest libraries. They were made for developers and general office work, sorted by product rather than by task, and none said which AI tool a prompt would work best in.</p>
+        <div class="pk-matrix" role="table" aria-label="Prompt library comparison">
+          <div class="pk-mx-row" role="row"><div role="columnheader">Library</div><div role="columnheader">Made for designers</div><div role="columnheader">Sorted by workflow</div><div role="columnheader">Compares AI tools</div></div>
+          <div class="pk-mx-row" role="row"><div class="pk-nm" role="cell"><b>AWS Prompt Library</b><small>Developers &amp; builders</small></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div></div>
+          <div class="pk-mx-row" role="row"><div class="pk-nm" role="cell"><b>Copilot Prompt Gallery</b><small>Office work · 300+ prompts</small></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div></div>
+          <div class="pk-mx-row" role="row"><div class="pk-nm" role="cell"><b>Gemini Prompt Gallery</b><small>General use</small></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div></div>
+          <div class="pk-mx-row" role="row"><div class="pk-nm" role="cell"><b>Bedrock Prompt Management</b><small>Engineering teams</small></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-n">✕</i></div></div>
+          <div class="pk-mx-row pk-us" role="row"><div class="pk-nm" role="cell"><b>PromptKit</b><small>What we set out to build</small></div><div class="pk-c" role="cell"><i class="pk-yn pk-y">✓</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-y">✓</i></div><div class="pk-c" role="cell"><i class="pk-yn pk-y">✓</i></div></div>
+        </div>
+        <div class="pk-insights">
+          <div class="pk-ins"><i>Insight 1</i><b>Designers warm up to AI in stages.</b><p>First they look around, then they need to trust it, then they use it in real work.</p></div>
+          <div class="pk-ins"><i>Insight 2</i><b>The tool shapes the result.</b><p>Figma Make gave polished but shallow screens. Claude gave depth but no styling. Same prompt, different strengths.</p></div>
+          <div class="pk-ins"><i>Insight 3</i><b>Nobody compares tools.</b><p>No library told you which AI to paste a prompt into. That became our gap.</p></div>
+        </div>
+      </section>
+
+      <section class="cs-group" id="ideas" data-phase="define" data-title="Ideation">
+        <h2 class="cs-about__h">Ideation</h2>
+        <h3 class="pk-hd">We had three ideas. Only one fit how designers already work.</h3>
+        <div class="pk-sb-head">
+          <div class="pk-sb-ctrl"><span class="pk-sb-count" id="pk-sbCt">1–2 / 6</span><button class="pk-sb-btn" id="pk-sbPrev" type="button" aria-label="Previous">←</button><button class="pk-sb-btn" id="pk-sbNext" type="button" aria-label="Next">→</button></div>
+        </div>
+        <div class="pk-sb-prog"><i id="pk-sbBar"></i></div>
+        <div class="pk-sb-track" id="pk-sbTrack" tabindex="0" aria-label="Ideation storyboard">
+          <article class="pk-sb-card"><div class="pk-pic"><img src="assets/promptkit/img/idea1.svg" width="1032" height="518" alt="A designer sitting with a question mark" decoding="async"></div><span class="pk-n">01</span><h4>Where do I even start?</h4><p>Designers wanted AI’s speed without becoming prompt engineers.</p></article>
+          <article class="pk-sb-card"><div class="pk-pic"><img src="assets/promptkit/img/idea2.svg" width="1032" height="518" alt="Three ideas on sticky notes: learn a new tool, custom agents, prompt libraries" decoding="async"></div><span class="pk-n">02</span><h4>Three ways to help</h4><p>Teach a new tool, build custom agents, or give them a prompt library.</p></article>
+          <article class="pk-sb-card"><div class="pk-pic"><img src="assets/promptkit/img/idea3.svg" width="1032" height="518" alt="Learn a new tool idea, with pros and cons" decoding="async"></div><span class="pk-n">03</span><h4>Learn a new tool</h4><div class="pk-pros"><span class="pk-y">✓ Fast to roll out</span><span class="pk-n">✕ Generic fit</span><span class="pk-n">✕ Another learning curve</span></div></article>
+          <article class="pk-sb-card"><div class="pk-pic"><img src="assets/promptkit/img/idea4.svg" width="1032" height="518" alt="Custom agents idea, with pros and cons" decoding="async"></div><span class="pk-n">04</span><h4>Custom agents</h4><div class="pk-pros"><span class="pk-y">✓ High ceiling</span><span class="pk-n">✕ Complex to build</span><span class="pk-n">✕ Hard to see what they do</span></div></article>
+          <article class="pk-sb-card"><div class="pk-pic"><img src="assets/promptkit/img/idea5.svg" width="1032" height="518" alt="Prompt libraries idea, with three ticks" decoding="async"></div><span class="pk-n">05</span><h4>Prompt libraries</h4><div class="pk-pros"><span class="pk-y">✓ Matches how they work</span><span class="pk-y">✓ Keeps them in control</span><span class="pk-y">✓ Scales easily</span></div></article>
+          <article class="pk-sb-card"><div class="pk-pic"><img src="assets/promptkit/img/idea6.svg" width="1032" height="518" alt="Final idea: prompt libraries" decoding="async"></div><span class="pk-n">06</span><h4>Final idea: a prompt library</h4><p>Designers already copy and paste prompts. We’d make that habit faster and better.</p></article>
+        </div>
+      </section>
+
+      <section class="cs-group" id="structure" data-phase="define" data-title="Structure">
+        <h2 class="cs-about__h">Structure</h2>
+        <h3 class="pk-hd">We mapped the whole design process, then kept only what designers use.</h3>
+        <p class="cs-define__lead">Our first brainstorm had 39 prompt ideas across 10 stages. We ticked the ones designers reach for most, cut Information Architecture as a separate stage, and kept a focused first set.</p>
+        <div class="pk-notes-wrap" id="pk-notesWrap">
+          <div class="pk-notes-head">
+            <b id="pk-notesTitle">Brainstorm <em>39 ideas across 10 stages</em></b>
+            <div class="pk-mode" role="group" aria-label="Show brainstorm or final">
+              <button type="button" aria-pressed="true" data-nt="0">Brainstorm</button>
+              <button type="button" aria-pressed="false" data-nt="1">Final library</button>
+            </div>
+          </div>
+          <div class="pk-notes" id="pk-notes"></div>
+          <div class="pk-notes-foot"><span id="pk-notesHint">Struck-through = cut from the final library</span><b id="pk-notesCount">39 ideas</b></div>
+        </div>
+        <div class="pk-decision">
+          <div class="pk-chips"><span>Retail</span><span>Healthcare</span><span>Banking</span><span>Pharma</span><span>Education</span><span>Travel</span><span>Logistics</span><span>SaaS</span><span>Government</span><span>Consumer</span></div>
+          <div><b>Industry is a filter, not a category.</b><p>Instead of a separate healthcare section or banking section, any prompt can be tuned to an industry. Ten industries, without ten copies of every prompt.</p></div>
+        </div>
+      </section>
+
+      <section class="cs-group" id="testing" data-phase="ideate" data-title="Prompt testing">
+        <h2 class="cs-about__h">Prompt testing</h2>
+        <h3 class="pk-hd">No prompt went into the library until it had been tested.</h3>
+        <p class="cs-define__lead">Every prompt got a spec: tags, variables, and a version for each tool, because a prompt that works in Claude reads differently in Figma Make. We ran them, checked the output, and rewrote.</p>
+        <div class="pk-test">
+          <div class="pk-doc"><button type="button" class="cs-market__zoom pk-clip" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/promptkit/img/prompt-doc.webp" width="885" height="2400" alt="Competitor analysis prompt spec with variables and separate versions for Claude and Figma Make" decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button><span class="pk-hint">Hover to scroll · click to open</span></div>
+          <div class="pk-loop">
+            <div class="pk-stp"><i>1</i><div><b>Write the spec</b><p>Title, tags and the variables a designer fills in, like industry, product and competitors.</p></div></div>
+            <div class="pk-stp"><i>2</i><div><b>Write one version per tool</b><p>Claude gets the analysis brief. Figma Make gets layout, colours and sections.</p></div></div>
+            <div class="pk-stp"><i>3</i><div><b>Run it on a real case</b><p>We tested against a warehouse brief to see if the output was usable.</p></div></div>
+            <div class="pk-stp"><i>4</i><div><b>Rewrite until it’s reliable</b><p>If two runs disagreed, the prompt wasn’t specific enough yet.</p></div></div>
+          </div>
+        </div>
+        <div class="pk-feedback"><div class="pk-av">💬</div><div><small>Feedback from our review</small><p>“Be as detailed as you can with the prompts, and make them easy to use.”</p></div></div>
+      </section>
+
+      <section class="cs-group" id="iterate" data-phase="ideate" data-title="Iterations">
+        <h2 class="cs-about__h">Iterations</h2>
+        <h3 class="pk-hd">Detailed prompts are long. My job was to make them feel short.</h3>
+        <p class="cs-define__lead">That feedback pulled in two directions: more detail, but less effort. Each version of the screens moved the work off the designer and onto the interface.</p>
+        <div class="pk-it-tabs" role="tablist" id="pk-itTabs"><button type="button" role="tab" id="pk-it-t0" aria-controls="pk-it-p0" aria-selected="true"><i>V1</i><b>Lo-fi library</b></button><button type="button" role="tab" id="pk-it-t1" aria-controls="pk-it-p1" aria-selected="false"><i>V2</i><b>A landing that explains</b></button><button type="button" role="tab" id="pk-it-t2" aria-controls="pk-it-p2" aria-selected="false"><i>V3</i><b>Hi-fi library + industries</b></button><button type="button" role="tab" id="pk-it-t3" aria-controls="pk-it-p3" aria-selected="false"><i>V4</i><b>Prompt detail</b></button></div>
+        <div id="pk-itPanels">
+          <div class="pk-it-panel" role="tabpanel" id="pk-it-p0" aria-labelledby="pk-it-t0">
+            <button type="button" class="cs-market__zoom pk-shot" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/promptkit/img/wf1.webp" width="1512" height="982" alt="The first wireframe: a category list and a grid of prompt cards." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button>
+            <div class="pk-it-copy"><h3>Lo-fi library</h3><p>We started where every library starts.</p><ul class="pk-chg"><li>Categories down the left, one card per prompt</li><li>Filters and search across the top</li><li>One action per card: view the prompt</li></ul></div>
+          </div>
+          <div class="pk-it-panel" role="tabpanel" id="pk-it-p1" aria-labelledby="pk-it-t1" hidden>
+            <button type="button" class="cs-market__zoom pk-shot" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/promptkit/img/wf-hero.webp" width="2048" height="989" alt="A landing screen that says what this is and which tools it works with." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button>
+            <div class="pk-it-copy"><h3>A landing that explains</h3><p>New users didn't know what a prompt library was for.</p><ul class="pk-chg"><li>A one-line promise: speed up your design process</li><li>Names the AI tools up front: ChatGPT, Claude, Figma Make</li><li>Sets up the discovery stage from our research</li></ul></div>
+          </div>
+          <div class="pk-it-panel" role="tabpanel" id="pk-it-p2" aria-labelledby="pk-it-t2" hidden>
+            <button type="button" class="cs-market__zoom pk-shot" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/promptkit/img/wf2.webp" width="1887" height="989" alt="The library in high fidelity, with industry as a filter across every prompt." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button>
+            <div class="pk-it-copy"><h3>Hi-fi library + industries</h3><p>Applied the structure decision: industry is a filter, not a category.</p><ul class="pk-chg"><li>Industry chips across the top: retail, healthcare, banking…</li><li>Each card shows stage, prompt type and industry tags</li><li>Prompt counts per stage in the sidebar</li></ul></div>
+          </div>
+          <div class="pk-it-panel" role="tabpanel" id="pk-it-p3" aria-labelledby="pk-it-t3" hidden>
+            <button type="button" class="cs-market__zoom pk-shot" data-zoom data-zoom-pan aria-label="View the picture full size"><img src="assets/promptkit/img/wf-detail.webp" width="1898" height="1001" alt="The prompt page: variables highlighted, steps to use it, and the tools it works best with." decoding="async"><span class="cs-zoomhint"><span class="cs-zoomhint__tap">Tap to enlarge</span><span class="cs-zoomhint__click">Click to enlarge</span></span></button>
+            <div class="pk-it-copy"><h3>Prompt detail</h3><p>Feedback: be detailed, but easy to use.</p><ul class="pk-chg"><li>Variables highlighted so long prompts are easy to scan</li><li>A 'How to use' checklist beside the prompt</li><li>'Works best with' recommends a tool, our research gap</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-group" id="solution" data-phase="ideate" data-title="The solution">
+        <h2 class="cs-about__h">The solution</h2>
+        <h3 class="pk-hd">PromptKit, in six flows.</h3>
+        <p class="cs-define__lead">The first flow is the basic pattern every PromptKit feature builds on: pick, customise, copy. The five that follow deepen it: better filtering, data-driven variables, AI tuning, collections, and your own prompts.</p>
+        <div class="pk-jstep" id="j1">
+          <div class="pk-jhead"><div class="pk-jnum">01</div><h3>Pick. Customise. Copy.</h3></div>
+          <p class="pk-lede-s">The basic flow. Choose a prompt from the library, fill in the variables for your product, and click one button to copy the whole thing to your clipboard. Paste it into any AI.</p>
+          <div class="pk-stage"><div class="pk-frame pk-xtall"><iframe src="assets/promptkit/demo/picc.html" title="PromptKit: pick, customise, copy a prompt" loading="lazy" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="picc" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/picc.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+          <div class="pk-jdec"><small>Design decision</small><div><b>Three verbs for everything PromptKit does.</b><p>Pick, customise, copy. The five features below are each a deeper cut of these three: same pattern, more power.</p></div></div>
+        </div>
+        <div class="pk-jstep" id="j2">
+          <div class="pk-jhead"><div class="pk-jnum">02</div><h3>Find a prompt by where you are in the design process</h3></div>
+          <p class="pk-lede-s">Designers think in stages, not in prompt names. Picking a step in the workflow reorders the whole library so the relevant prompts come to the front.</p>
+          <div class="pk-stage"><div class="pk-frame"><iframe src="assets/promptkit/demo/pick.html" title="PromptKit: find a prompt by design step" loading="lazy" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="pick" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/pick.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+          <div class="pk-jdec"><small>Design decision</small><div><b>The design process is the home page, not search.</b><p>Other libraries start with a search bar. Ours starts with the workflow, because a designer rarely knows the name of the prompt they need, but always knows what they’re working on.</p></div></div>
+        </div>
+        <div class="pk-jstep" id="j3">
+          <div class="pk-jhead"><div class="pk-jnum">03</div><h3>Fill every variable by dropping in your own data</h3></div>
+          <p class="pk-lede-s">A detailed prompt can have twenty-eight variables. Uploading a sample CSV, a brief or a research doc fills all of them, so detail costs no extra typing.</p>
+          <div class="pk-stage"><div class="pk-frame pk-tall"><iframe src="assets/promptkit/demo/fill.html" title="PromptKit: fill every variable from your data" loading="lazy" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="fill" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/fill.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+          <div class="pk-jdec"><small>Design decision</small><div><b>If a prompt needs twenty-eight variables, a file should fill twenty-eight variables.</b><p>We never wanted to ask a designer to fill one form field per variable. Detail belongs in the output, not the input.</p></div></div>
+        </div>
+        <div class="pk-jstep" id="j4">
+          <div class="pk-jhead"><div class="pk-jnum">04</div><h3>Tune the prompt for the AI you’re pasting into</h3></div>
+          <p class="pk-lede-s">Our research showed the same prompt reads differently in ChatGPT, Claude and Figma Make. Each enhancement shows its source, updates the token estimate, and lands in the prompt where you can see it, and remove it.</p>
+          <div class="pk-stage"><div class="pk-frame"><iframe src="assets/promptkit/demo/optimize.html" title="PromptKit: optimise for your AI tool" loading="lazy" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="optimize" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/optimize.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+          <div class="pk-jdec"><small>Design decision</small><div><b>Every enhancement is reversible, and cites its source.</b><p>Designers don’t trust a black box. Each change you add has a clear origin (OpenAI guide, Anthropic docs) and can be removed with one click, so you stay the author of the prompt.</p></div></div>
+        </div>
+        <div class="pk-jstep" id="j5">
+          <div class="pk-jhead"><div class="pk-jnum">05</div><h3>Save what works into a collection for your project</h3></div>
+          <p class="pk-lede-s">A designer comes back to the same handful of prompts across a project. Collections keep a project’s prompts together and are easy to share with the rest of the team.</p>
+          <div class="pk-stage"><div class="pk-frame"><iframe src="assets/promptkit/demo/save.html" title="PromptKit: save a prompt, build a collection" loading="lazy" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="save" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/save.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+          <div class="pk-jdec"><small>Design decision</small><div><b>Collections are per project, not per topic.</b><p>Designers organise by what they’re building, not by category. A “Banking Dashboard” collection beats a “Dashboards” folder, every time.</p></div></div>
+        </div>
+        <div class="pk-jstep" id="j6">
+          <div class="pk-jhead"><div class="pk-jnum">06</div><h3>Duplicate, edit and create your own prompts</h3></div>
+          <p class="pk-lede-s">Teams adapt prompts to their product. A copy keeps the original safe, version history lets you undo, and you can write new prompts from scratch into your own library.</p>
+          <div class="pk-stage"><div class="pk-frame pk-tall"><iframe src="assets/promptkit/demo/create.html" title="PromptKit: duplicate, edit and create prompts" loading="lazy" tabindex="-1"></iframe><div class="pk-ctl"><button type="button" class="pk-ico" data-replay-demo="create" aria-label="Replay the animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></button><a class="pk-ico" href="assets/promptkit/demo/create.html" target="_blank" rel="noopener" aria-label="Open the animation full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></a></div></div></div>
+          <div class="pk-jdec"><small>Design decision</small><div><b>The original never changes. Your version is your own.</b><p>Prompt libraries fail when people are afraid to edit. Duplication and version history give designers the safety to experiment, while the shared source stays intact.</p></div></div>
+        </div>
+      </section>
+
+      <section class="cs-group" id="impact" data-phase="reflect" data-title="Impact">
+        <h2 class="cs-about__h">Impact</h2>
+        <h3 class="pk-hd">Minutes saved on every prompt add up to days every month.</h3>
+        <p class="cs-define__lead">We didn’t measure usage during the internship, so this is an estimate. Move the sliders to match a real team.</p>
+        <div class="pk-calc">
+          <div class="pk-sl">
+            <label><span>Designers on the team <output id="pk-oD">8</output></span><input type="range" id="pk-iD" min="1" max="50" value="8"></label>
+            <label><span>Prompts each designer uses a week <output id="pk-oP">5</output></span><input type="range" id="pk-iP" min="1" max="20" value="5"></label>
+            <label><span>Minutes saved per prompt <output id="pk-oM">12</output></span><input type="range" id="pk-iM" min="2" max="30" value="12"></label>
+            <p class="pk-est">Minutes saved = time to write, test and rewrite a prompt from scratch, minus picking and customising one from PromptKit.</p>
+          </div>
+          <div class="pk-res" aria-live="polite">
+            <small>Estimated time saved</small>
+            <b id="pk-oH">35</b>
+            <p>hours a month · about <span id="pk-oDays">4</span> working days</p>
+            <div class="pk-days" id="pk-daysVis" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-group" id="reflect" data-phase="reflect" data-title="Reflection">
+        <h2 class="cs-about__h">Reflection</h2>
+        <h3 class="pk-hd">What I’m taking into the next project.</h3>
+        <div class="pk-learn">
+          <div><span class="pk-em">📏</span><b>Detail beats brevity</b><p>Short prompts look friendly but give unreliable results. The interface should hide the length, not the prompt.</p></div>
+          <div><span class="pk-em">🔁</span><b>Design for the second visit</b><p>Saving, duplicating and versioning are why people come back. Finding a prompt is only the first visit.</p></div>
+          <div><span class="pk-em">🧰</span><b>Tools aren’t interchangeable</b><p>Each AI reads a prompt differently, so tuning for the tool is a core feature, not an extra.</p></div>
+        </div>
+        <p class="pk-take">Next, I’d measure real usage: which prompts get copied, saved and edited, and how long a first draft takes with and without PromptKit.</p>
+      </section>
+    </main>
+
+    <button class="cs-tldr-btn cs-tldr-fab" type="button" aria-haspopup="dialog" aria-controls="tldr"><span>TL;DR</span></button>
+    <div class="cs-tldr" id="tldr" role="dialog" aria-modal="true" aria-labelledby="tldr-h" hidden>
+      <div class="cs-tldr__page">
+        <button class="cs-tldr__x" type="button" aria-label="Close TL;DR"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <h2 class="cs-tldr__title" id="tldr-h">TL;DR</h2>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Overview</h3>
+            <p>PromptKit is a prompt library organised around the design process, so the right prompt is three clicks away: pick it, customise it, copy it.</p>
+            <ol class="cs-tldr__ul">
+              <li>Studied four existing prompt libraries and found none built for designers, sorted by workflow or comparing AI tools.</li>
+              <li>Tested the same brief with a detailed and a short prompt to see what detail was worth.</li>
+              <li>Mapped 39 prompt ideas across 10 stages, then kept a focused first set of 16.</li>
+              <li>Designed the wireframes and the features that make a prompt yours.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Problem</h3>
+            <p>Prompts lived in docs, chats and memory. Every project started from a blank box, and each AI tool gave a different result.</p>
+            <ul class="cs-tldr__ul">
+              <li>Finding a good prompt took longer than writing a new one.</li>
+              <li>The same prompt reads differently in ChatGPT, Claude and Figma Make.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/promptkit/img/idea1.svg" width="1032" height="518" alt="A designer sitting with a question mark" decoding="async">
+        </section>
+
+        <section class="cs-tldr__row">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Solution</h3>
+            <p>A library that follows how designers work: pick a step in the design process, customise the variables, copy the prompt.</p>
+            <ul class="cs-tldr__ul">
+              <li>Filter by design stage and by industry.</li>
+              <li>Fill every variable by dropping in your own data.</li>
+              <li>Tune a prompt for ChatGPT, Claude, Gemini, Perplexity or Figma Make.</li>
+              <li>Save to collections, duplicate, edit and create your own prompts.</li>
+            </ul>
+          </div>
+          <img class="cs-tldr__img" src="assets/promptkit/img/wf2.webp" width="1887" height="989" alt="The PromptKit library in high fidelity, with industry as a filter across every prompt" decoding="async">
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Key design decisions</h3>
+            <ul class="cs-tldr__ul">
+              <li><b>Workflow first:</b> The design process is the home page, not search.</li>
+              <li><b>Detail belongs in the output:</b> A file fills the variables, not one form field each.</li>
+              <li><b>Reversible and sourced:</b> Every enhancement cites its source and can be removed.</li>
+              <li><b>Your version is your own:</b> The original never changes when you edit.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Result</h3>
+            <div class="cs-tldr__stats">
+              <p class="cs-tldr__stat"><strong>16</strong><span>Prompts in the first set</span></p>
+              <p class="cs-tldr__stat"><strong>9</strong><span>Design stages covered</span></p>
+              <p class="cs-tldr__stat"><strong>10</strong><span>Industry filters</span></p>
+            </div>
+            <p>Built for ChatGPT, Claude, Gemini, Perplexity and Figma Make. Usage was not measured during the internship; the time saved is an estimate.</p>
+          </div>
+        </section>
+
+        <section class="cs-tldr__row cs-tldr__row--solo">
+          <div class="cs-tldr__text">
+            <h3 class="cs-tldr__h">Learnings</h3>
+            <ul class="cs-tldr__ul">
+              <li>Detail beats brevity: the interface should hide the length, not the prompt.</li>
+              <li>Design for the second visit: saving, duplicating and versioning bring people back.</li>
+              <li>Tools aren’t interchangeable: tuning for the tool is a core feature.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="resume.js?v=20261130i"></script>
+  <script src="case-study.js?v=20261237a"></script>
+  <script src="promptkit.js?v=20261239a"></script>
+  <script src="tabbar.js?v=2"></script>
+</body>
+</html>
